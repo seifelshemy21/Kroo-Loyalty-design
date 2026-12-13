@@ -1,0 +1,145 @@
+/* KROO Loyalty Design System — Core & Semantic Tokens */
+
+:root {
+  /* ==========================================================================
+     1. Official KROO Brand Kit Primitives
+     ========================================================================== */
+  --kroo-terracotta: #e4562e;
+  --kroo-burnt-umber: #a52517;
+  --kroo-off-white: #f4f1ed;
+  --kroo-charcoal: #141214;
+
+  --kroo-moss: #7ea172;
+  --kroo-apricot: #f2a36b;
+  --kroo-mineral: #26547c;
+  --kroo-clay: #ed9494;
+  --kroo-saffron: #f6b33c;
+  --kroo-stone: #b9b3ad;
+
+  /* Typography Families */
+  --kroo-font: "Red Hat Display", system-ui, -apple-system, sans-serif;
+  --kroo-font-arabic: "Rubik", system-ui, sans-serif;
+  --kroo-font-editorial: "Young Serif", Georgia, serif;
+  --kroo-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ==========================================================================
+     2. Semantic Surface, Text & Border Tokens
+     ========================================================================== */
+  --bg-canvas: var(--kroo-off-white);
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #faf8f5;
+  --bg-surface-muted: #ece7e1;
+  --bg-surface-tint: #f8ebe5;
+  --bg-surface-dark: var(--kroo-charcoal);
+  --bg-surface-dark-elevated: #211e21;
+
+  --text-primary: var(--kroo-charcoal);
+  --text-secondary: #534d4a;
+  --text-muted: #6f6864;
+  --text-accent: var(--kroo-burnt-umber);
+  --text-on-dark: #f4f1ed;
+  --text-on-terracotta: #ffffff;
+  --text-disabled: #8f8883;
+
+  --border-subtle: rgba(20, 18, 20, 0.08);
+  --border-default: rgba(20, 18, 20, 0.13);
+  --border-strong: rgba(20, 18, 20, 0.22);
+  --border-stone: var(--kroo-stone);
+  --border-accent: rgba(165, 37, 23, 0.28);
+  --focus-ring: rgba(228, 86, 46, 0.35);
+
+  /* Semantic Status Tints */
+  --status-success-bg: #eef4ec;
+  --status-success-text: #35582a;
+  --status-success-border: rgba(126, 161, 114, 0.35);
+
+  --status-warning-bg: #fdf5e6;
+  --status-warning-text: #7b4f08;
+  --status-warning-border: rgba(246, 179, 60, 0.45);
+
+  --status-info-bg: #ebf1f6;
+  --status-info-text: #1c4263;
+  --status-info-border: rgba(38, 84, 124, 0.28);
+
+  --status-error-bg: #f9ebe9;
+  --status-error-text: var(--kroo-burnt-umber);
+  --status-error-border: rgba(165, 37, 23, 0.32);
+
+  /* Tier Accent Mapping (Secondary colours as small accents only) */
+  --tier-visitor: var(--kroo-stone);
+  --tier-resident: var(--kroo-apricot);
+  --tier-collaborator: var(--kroo-moss);
+  --tier-visionary: var(--kroo-mineral);
+
+  /* ==========================================================================
+     3. Type Scale
+     ========================================================================== */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-display: 2.75rem; /* 44px */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  /* ==========================================================================
+     4. Spacing Scale (4px base unit)
+     ========================================================================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ==========================================================================
+     5. Radii & Borders
+     ========================================================================== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+
+  /* ==========================================================================
+     6. Editorial Minimal Elevation
+     ========================================================================== */
+  --shadow-xs: 0 1px 2px rgba(20, 18, 20, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 18, 20, 0.05), 0 1px 2px rgba(20, 18, 20, 0.03);
+  --shadow-md: 0 8px 24px rgba(20, 18, 20, 0.07), 0 2px 6px rgba(20, 18, 20, 0.04);
+  --shadow-lg: 0 18px 40px rgba(20, 18, 20, 0.14);
+
+  /* ==========================================================================
+     7. Layout, Breakpoints & Motion
+     ========================================================================== */
+  --sidebar-width: 248px;
+  --content-max-width: 1120px;
+  --studio-bar-height: 50px;
+  --mobile-nav-height: 68px;
+
+  /* Breakpoint Reference:
+     Desktop: 1440px | Laptop: 1280px | Tablet: 768px | Mobile: 390px */
+  --bp-desktop: 1440px;
+  --bp-laptop: 1280px;
+  --bp-tablet: 768px;
+  --bp-mobile: 390px;
+
+  /* Short, functional motion; nothing bouncy */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

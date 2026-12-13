@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--kroo-off-white);
+    color: var(--kroo-charcoal);
+    font-family: var(--kroo-font);
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kroo-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.kroo-editorial-quote {
+  font-family: var(--kroo-font-editorial);
+}
+
+.kroo-arabic {
+  font-family: var(--kroo-font-arabic);
+  direction: rtl;
+}

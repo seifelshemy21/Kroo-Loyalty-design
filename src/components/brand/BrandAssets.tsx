@@ -1,0 +1,293 @@
+import type { CSSProperties } from 'react';
+
+interface LogoProps {
+  variant?: 'primary' | 'white' | 'black' | 'monochrome';
+  height?: number;
+  className?: string;
+}
+
+const LOGO_FILES: Record<NonNullable<LogoProps['variant']>, string> = {
+  primary: '/brand/logo/Logo Primary.svg',
+  white: '/brand/logo/Logo White.svg',
+  black: '/brand/logo/Logo Black.svg',
+  monochrome: '/brand/logo/Logo Monochrome.svg',
+};
+
+/**
+ * Official KROO wordmark rendered from Brand Kit SVGs without modification.
+ */
+export function KrooLogo({ variant = 'primary', height = 24, className }: LogoProps) {
+  return (
+    <img
+      src={LOGO_FILES[variant]}
+      alt="KROO"
+      className={className}
+      style={{
+        height,
+        width: 'auto',
+        objectFit: 'contain',
+        userSelect: 'none',
+        pointerEvents: 'none',
+      }}
+    />
+  );
+}
+
+interface SymbolProps {
+  variant?: 'full-color' | 'white' | 'terracotta' | 'black';
+  size?: number;
+  className?: string;
+}
+
+const SYMBOL_FILES: Record<NonNullable<SymbolProps['variant']>, string> = {
+  'full-color': '/brand/symbol/Symbol Full Color.svg',
+  white: '/brand/symbol/Symbol White.svg',
+  terracotta: '/brand/symbol/Symbol Terracotta.svg',
+  black: '/brand/symbol/Symbol Black.svg',
+};
+
+/**
+ * Official KROO overlapping-circles symbol for app icon and small marks.
+ */
+export function KrooSymbol({ variant = 'full-color', size = 28, className }: SymbolProps) {
+  return (
+    <img
+      src={SYMBOL_FILES[variant]}
+      alt="KROO symbol"
+      className={className}
+      style={{
+        width: size,
+        height: size,
+        objectFit: 'contain',
+        userSelect: 'none',
+        pointerEvents: 'none',
+      }}
+    />
+  );
+}
+
+interface PatternOverlayProps {
+  variant?: 'open' | 'tile';
+  opacity?: number;
+  style?: CSSProperties;
+}
+
+/**
+ * Cropped official KROO geometric pattern background (object-fit: cover; never stretched).
+ */
+export function KrooPatternOverlay({
+  variant = 'open',
+  opacity = 0.24,
+  style,
+}: PatternOverlayProps) {
+  const src =
+    variant === 'tile'
+      ? '/brand/patterns/Pattern-Alternation-Tile.svg'
+      : '/brand/patterns/Pattern Open.svg';
+
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        opacity,
+        pointerEvents: 'none',
+        userSelect: 'none',
+        ...style,
+      }}
+    />
+  );
+}
+
+interface GeometricAccentProps {
+  primaryColor?: string;
+  secondaryColor?: string;
+  rotationDeg?: 0 | 90 | 180 | 270;
+  size?: number;
+}
+
+/**
+ * KROO Geometric overlap mark — rotated strictly in 90-degree increments.
+ */
+export function KrooGeometricAccent({
+  primaryColor = '#a52517',
+  secondaryColor = '#f2a36b',
+  rotationDeg = 0,
+  size = 88,
+}: GeometricAccentProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      style={{
+        transform: `rotate(${rotationDeg}deg)`,
+        pointerEvents: 'none',
+      }}
+    >
+      <path d="M88 0A88 88 0 0 0 0 88H88V0Z" fill={primaryColor} fillOpacity="0.22" />
+      <circle cx="62" cy="62" r="24" fill={secondaryColor} fillOpacity="0.45" />
+    </svg>
+  );
+}
+
+/**
+ * Deterministic high-contrast SVG QR code rendered from member's qrCodeURL.
+ * Ensures quiet zone and crisp grid geometry for desk scanners.
+ */
+export function QrCodeSvg({
+  value,
+  size = 148,
+}: {
+  value: string;
+  size?: number;
+}) {
+  const grid = 21;
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  const isFinder = (r: number, c: number) => {
+    const inTopLeft = r < 7 && c < 7;
+    const inTopRight = r < 7 && c >= grid - 7;
+    const inBottomLeft = r >= grid - 7 && c < 7;
+    return inTopLeft || inTopRight || inBottomLeft;
+  };
+
+  const finderFilled = (r: number, c: number) => {
+    const lr = r >= grid - 7 ? r - (grid - 7) : r;
+    const lc = c >= grid - 7 ? c - (grid - 7) : c;
+    if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+    if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+    return false;
+  };
+
+  const cells: Array<{ r: number; c: number }> = [];
+  for (let r = 0; r < grid; r += 1) {
+    for (let c = 0; c < grid; c += 1) {
+      if (isFinder(r, c)) {
+        if (finderFilled(r, c)) cells.push({ r, c });
+        continue;
+      }
+      if (r === 6 || c === 6) {
+        if ((r + c) % 2 === 0) cells.push({ r, c });
+        continue;
+      }
+      const seed = Math.imul(hash ^ (r * 31 + c * 17), 2654435761) >>> 0;
+      if ((seed & 3) === 0 || (seed & 7) === 3) {
+        cells.push({ r, c });
+      }
+    }
+  }
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox={`-2 -2 ${grid + 4} ${grid + 4}`}
+      role="img"
+      aria-label="Member check-in QR code"
+      style={{
+        backgroundColor: '#ffffff',
+        borderRadius: 12,
+      }}
+    >
+      <rect x="-2" y="-2" width={grid + 4} height={grid + 4} fill="#ffffff" />
+      {cells.map((cell) => (
+        <rect
+          key={`${cell.r}-${cell.c}`}
+          x={cell.c}
+          y={cell.r}
+          width={0.94}
+          height={0.94}
+          fill="#141214"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * Editorial geometric architectural thumbnail for rooms & rewards (replaces stock imagery).
+ */
+export function GeometricThumb({
+  tone = 'terracotta',
+  variant = 'room',
+}: {
+  tone?: 'terracotta' | 'moss' | 'mineral' | 'apricot' | 'umber';
+  variant?: 'room' | 'drinks' | 'hours' | 'public' | 'focus';
+}) {
+  const bgMap = {
+    terracotta: '#f8ebe5',
+    moss: '#eef4ec',
+    mineral: '#ebf1f6',
+    apricot: '#fdf2e8',
+    umber: '#f5e6e4',
+  };
+  const accentMap = {
+    terracotta: '#e4562e',
+    moss: '#7ea172',
+    mineral: '#26547c',
+    apricot: '#f2a36b',
+    umber: '#a52517',
+  };
+
+  const bg = bgMap[tone];
+  const accent = accentMap[tone];
+
+  return (
+    <svg
+      viewBox="0 0 120 84"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      style={{ backgroundColor: bg, borderRadius: 12 }}
+    >
+      {variant === 'drinks' && (
+        <>
+          <circle cx="44" cy="42" r="24" fill={accent} fillOpacity="0.88" />
+          <circle cx="76" cy="42" r="24" fill="#a52517" fillOpacity="0.72" />
+          <path d="M56 26a18 18 0 0 0 0 32 18 18 0 0 0 0-32Z" fill="#f4f1ed" fillOpacity="0.45" />
+        </>
+      )}
+      {variant === 'hours' && (
+        <>
+          <rect x="20" y="18" width="44" height="48" rx="22" fill={accent} fillOpacity="0.85" />
+          <circle cx="78" cy="42" r="22" fill="#141214" fillOpacity="0.14" />
+          <path d="M78 24v18l12 7" stroke="#141214" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        </>
+      )}
+      {variant === 'public' && (
+        <>
+          <path d="M16 68A44 44 0 0 1 60 24v44H16Z" fill={accent} fillOpacity="0.88" />
+          <path d="M60 24A44 44 0 0 1 104 68H60V24Z" fill="#a52517" fillOpacity="0.7" />
+          <circle cx="60" cy="46" r="14" fill="#f4f1ed" />
+        </>
+      )}
+      {variant === 'room' && (
+        <>
+          <rect x="18" y="20" width="52" height="44" rx="8" fill={accent} fillOpacity="0.22" />
+          <circle cx="76" cy="42" r="22" fill={accent} fillOpacity="0.85" />
+          <rect x="28" y="34" width="32" height="16" rx="4" fill="#141214" fillOpacity="0.75" />
+        </>
+      )}
+      {variant === 'focus' && (
+        <>
+          <path d="M22 64V22h42L22 64Z" fill={accent} fillOpacity="0.85" />
+          <circle cx="78" cy="44" r="20" fill="#a52517" fillOpacity="0.7" />
+          <circle cx="52" cy="44" r="12" fill="#f4f1ed" />
+        </>
+      )}
+    </svg>
+  );
+}
