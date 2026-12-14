@@ -14,21 +14,21 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#e4562e] text-white border-transparent hover:bg-[#d24822]',
+    'bg-brand-umber text-white border-transparent hover:bg-[#8a1e12]',
   secondary:
-    'bg-white text-[#141214] border-[#141214]/15 hover:bg-[#faf8f5] hover:border-[#141214]/25',
+    'bg-surface text-ink border-token-default hover:bg-surface-subtle hover:border-token-strong',
   dark:
-    'bg-[#141214] text-[#f4f1ed] border-transparent hover:bg-[#272427]',
+    'bg-surface-dark text-on-dark border-transparent hover:bg-[#272427]',
   ghost:
-    'bg-transparent text-[#a52517] border-transparent hover:bg-[#f8ebe5]',
+    'bg-transparent text-accent border-transparent hover:bg-surface-tint',
   subtle:
-    'bg-[#ece7e1] text-[#141214] border-transparent hover:bg-[#e2dcd4]',
+    'bg-surface-muted text-ink border-transparent hover:bg-[#e2dcd4]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-[34px] px-3 text-xs',
-  md: 'h-[42px] px-[18px] text-sm',
-  lg: 'h-12 px-[22px] text-base',
+  sm: 'min-h-[38px] px-3.5 text-xs',
+  md: 'min-h-[44px] px-[18px] text-sm',
+  lg: 'min-h-[48px] px-[22px] text-base',
 };
 
 export function Button({
@@ -50,7 +50,7 @@ export function Button({
       disabled={disabled || loading}
       className={[
         'inline-flex items-center justify-center gap-2 font-semibold rounded-[10px] border whitespace-nowrap transition-colors duration-150',
-        'disabled:bg-[#ece7e1] disabled:text-[#8f8883] disabled:border-[#141214]/10 disabled:cursor-not-allowed',
+        'disabled:bg-surface-muted disabled:text-ink-muted disabled:border-token-subtle disabled:cursor-not-allowed',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         fullWidth ? 'w-full' : '',

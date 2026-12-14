@@ -1,5 +1,4 @@
 import { createContext, useContext } from 'react';
-import type { PerkCode } from '../types/api';
 import type {
   LabStateOverride,
   LatencyMode,
@@ -12,8 +11,7 @@ import type {
 
 export interface LabContextValue {
   activeScreen: ScreenId;
-  previousScreen: ScreenId;
-  selectedPerk: PerkCode;
+  pathname: string;
   viewportPreset: ViewportPreset;
   stateOverride: LabStateOverride;
   latencyMode: LatencyMode;
@@ -21,9 +19,7 @@ export interface LabContextValue {
   personasMeta: SamplePersonaMeta[];
   studioBarExpanded: boolean;
   toast: ToastNotice | null;
-  navigate: (screen: ScreenId) => void;
-  goBack: () => void;
-  openRedeemPreview: (perk: PerkCode) => void;
+  navigateScreen: (screen: ScreenId, search?: string) => void;
   setViewportPreset: (preset: ViewportPreset) => void;
   setStateOverride: (override: LabStateOverride) => void;
   setLatencyMode: (mode: LatencyMode) => void;

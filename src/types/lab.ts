@@ -1,22 +1,25 @@
 import type { TierName } from './api';
 
 export type ScreenId =
-  | 'design-review'
-  | 'design-system'
+  | 'home'
+  | 'rewards'
+  | 'cafe'
+  | 'cafe-product'
+  | 'bookings'
+  | 'account'
+  | 'activity'
   | 'auth-email'
   | 'auth-otp'
-  | 'overview'
-  | 'membership-card'
-  | 'loyalty-tiers'
-  | 'points-history'
-  | 'rewards'
-  | 'redeem-preview'
-  | 'bookings'
-  | 'activity'
-  | 'payments'
-  | 'profile';
+  | 'design-review'
+  | 'design-system';
 
-export type ViewportPreset = 'auto' | 'desktop' | 'laptop' | 'tablet' | 'mobile';
+export type ViewportPreset =
+  | 'auto'
+  | 'desktop'
+  | 'laptop'
+  | 'tablet'
+  | 'mobile'
+  | 'mobile-sm';
 
 export type SamplePersonaId = 'nour' | 'karim' | 'salma' | 'omar';
 
@@ -28,7 +31,8 @@ export type LabStateOverride =
   | 'error_403'
   | 'error_404'
   | 'error_422'
-  | 'error_offline';
+  | 'error_offline'
+  | 'error_offline_nocache';
 
 export type LatencyMode = 'realistic' | 'slow' | 'instant';
 

@@ -1,61 +1,36 @@
-# KROO Loyalty Design System
+# KROO Loyalty Design System — Editorial Minimal
 
-Direction: **Editorial Minimal** — calm, geometric, and deliberate, built around KROO's core overlap concept ("shapes that share space without merging").
+All tokens live in [`src/styles/tokens.css`](./src/styles/tokens.css) and semantic utility classes live in [`src/index.css`](./src/index.css).
 
-All tokens are centralized in [src/styles/tokens.css](./src/styles/tokens.css), bundled fonts in [src/styles/fonts.css](./src/styles/fonts.css), and applied via Tailwind CSS v3 utility classes initialized in [src/index.css](./src/index.css).
+## 1. Official Brand Color Palette
 
-## 1. Color Tokens
+- **Terracotta:** `#e4562e` (`--kroo-terracotta`) — Hero card surface, progress indicators, focus outlines, large display numbers
+- **Burnt Umber:** `#a52517` (`--kroo-burnt-umber`) — Primary AA buttons (`#ffffff` text, 6.34:1 contrast), links, active nav items, small accent labels
+- **Off-white:** `#f4f1ed` (`--kroo-off-white`) — Structural canvas background
+- **Charcoal:** `#141214` (`--kroo-charcoal`) — Primary ink, dark surfaces, secondary hero badges
 
-### Primary Palette
+Secondary accent palette:
+- **Moss:** `#7ea172` (Collaborator tier, earned indicators)
+- **Apricot:** `#f2a36b` (Resident tier, geometric overlap marks)
+- **Mineral:** `#26547c` (Visionary tier, hour packages, front-desk notices)
+- **Clay:** `#ed9494`
+- **Saffron:** `#f6b33c` (Pending/open invoice indicators)
+- **Stone:** `#b9b3ad` (Dividers & Visitor marker only — never text)
 
-| Token | Hex | Usage |
-| --- | --- | --- |
-| `--kroo-terracotta` | `#e4562e` | Primary buttons, hero cards, large KPI numbers |
-| `--kroo-burnt-umber` | `#a52517` | Links, small colored text, overlap accents |
-| `--kroo-off-white` | `#f4f1ed` | Primary structural canvas background |
-| `--kroo-charcoal` | `#141214` | Primary body/heading text, dark Studio Bar, dark cards |
-
-### Secondary Palette (Small Accents Only)
-
-| Token | Hex | Assigned Usage |
-| --- | --- | --- |
-| `--kroo-moss` | `#7ea172` | Collaborator tier accent, earned points badges, positive status |
-| `--kroo-apricot` | `#f2a36b` | Resident tier accent, warm geometric corner accents |
-| `--kroo-mineral` | `#26547c` | Visionary tier accent, hour package badges |
-| `--kroo-clay` | `#ed9494` | Subtle secondary geometric accent |
-| `--kroo-saffron` | `#f6b33c` | Attention/warning accents |
-| `--kroo-stone` | `#b9b3ad` | Visitor tier dot, borders/dividers, disabled state cues (never text) |
-
-**Contrast Rule**: Terracotta (`#e4562e`) is never used for small text on Off-white (`#f4f1ed`). Small copy always uses Charcoal (`#141214`), secondary neutral (`#534d4a`), or Burnt Umber (`#a52517`).
+Muted text token (`--text-muted`) is `#635c58` for WCAG 2.2 AA contrast on both `#f4f1ed` and `#ffffff`.
 
 ## 2. Typography
 
-| Role | Family | Token | Notes |
-| --- | --- | --- | --- |
-| Primary UI & Numbers | Red Hat Display (Variable 300–900) | `--kroo-font` | Used across titles, body, buttons, and KPI numerals |
-| Arabic Localization | Rubik (400–700) | `--kroo-font-arabic` | Bundled locally for upcoming RTL Arabic support |
-| Rare Editorial Accent | Young Serif (400) | `--kroo-font-editorial` | Reserved for rare editorial quotes in the Design System |
+Configured locally in [`src/styles/fonts.css`](./src/styles/fonts.css):
+- **English UI & Numerals:** `Red Hat Display` (variable weight 300–900, `.tabular-nums` for points, currency, dates, and IDs)
+- **Arabic Localization Ready:** `Rubik` (400–700)
+- **Rare Editorial Accent:** `Young Serif` (400)
+- `LOT` is excluded (licensed font unavailable).
 
-Numeric displays (points, EGP balances, dates, member IDs, OTP digits) apply `.tabular-nums` (`font-variant-numeric: tabular-nums`).
+## 3. Accessibility & Motion
 
-## 3. Spacing, Borders, Radii & Elevation
-
-- **Spacing Scale** (`4px` base unit): `--space-1` (`4px`), `--space-2` (`8px`), `--space-3` (`12px`), `--space-4` (`16px`), `--space-5` (`20px`), `--space-6` (`24px`), `--space-8` (`32px`), `--space-10` (`40px`), `--space-12` (`48px`), `--space-16` (`64px`).
-- **Radii**: `--radius-xs` (`6px`), `--radius-sm` (`10px`), `--radius-md` (`14px`), `--radius-lg` (`20px`), `--radius-xl` (`26px`), `--radius-pill` (`9999px`).
-- **Borders**: `1px solid var(--border-subtle)` (`rgba(20, 18, 20, 0.08)`), `--border-default` (`0.13`), `--border-strong` (`0.22`).
-- **Shadows**: Soft editorial elevation (`--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`).
-
-## 4. Breakpoints & Container-Responsive Layout
-
-Implemented with Tailwind CSS responsive breakpoints (`sm`, `md`, `lg`) and `useViewportClasses` in [src/utils/responsive.ts](./src/utils/responsive.ts) so both native viewport resizing and Design Lab viewport presets render authentically:
-
-- **Desktop (`1440px`)**: `248px` left sidebar + `1120px` max-width workspace + 2-column dashboard split (`1fr` + `316px`).
-- **Laptop (`1280px`)**: `248px` left sidebar + compact spacing + `286px` right card column.
-- **Tablet (`768px`)**: Left sidebar collapses into slide-over drawer; top bar menu trigger appears; grids stack to 1–2 columns.
-- **Mobile (`390px`)**: Sticky mobile header + single-column touch layout + sticky 5-item bottom navigation (`Home`, `Card`, `Rewards`, `Activity`, `Profile`).
-
-## 5. Motion & Tone of Voice
-
-- **Motion**: Short, functional transitions only (`--duration-fast: 120ms`, `--duration-base: 180ms`, `cubic-bezier(0.2, 0, 0, 1)`). No bouncy springs or celebratory confetti.
-- **Tone of Voice**: Calm, specific, no exclamation marks, no emojis, no buzzwords (`premium`, `luxury`, `next-level`, `hustle`, `grind`, `vibe`, `community hub`).
-- **Brand Assets**: Wordmarks and symbols are rendered directly from SVG files in `public/brand/` without recoloring, stretching, or drop shadows. Geometric marks rotate strictly in `90°` increments.
+- **WCAG 2.2 AA Contrast:** Small `<18px` white text is never placed directly on Terracotta `#e4562e`; hero secondary elements use Charcoal `#141214` or crisp white pill badges.
+- **Skip Link & Landmarks:** `<a href="#main-content" class="skip-link">` targets focusable `<main id="main-content">`. Every screen renders a visible `<h1>` at mobile and desktop widths.
+- **Keyboard & Dialogs:** `Modal` traps focus (`Tab`/`Shift+Tab`), supports `Escape` to close, and restores focus to its opener. `SegmentedControl` implements `tablist`/`tab` roving `tabIndex` with `ArrowLeft`/`ArrowRight`/`Home`/`End`.
+- **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` disables non-essential transitions and animations and enforces `scroll-behavior: auto`.
+- **Touch Targets:** Buttons, inputs, switches, modal close controls, and nav links maintain `>= 40–44px` interactive height.

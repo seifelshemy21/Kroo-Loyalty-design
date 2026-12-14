@@ -63,7 +63,7 @@ export function ProgressRing({
       className="relative inline-flex items-center justify-center"
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -88,14 +88,14 @@ export function ProgressRing({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-3">
         <span
-          className={`tabular-nums font-bold leading-none text-[#141214] ${
+          className={`tabular-nums font-bold leading-none text-ink ${
             size >= 140 ? 'text-[1.75rem]' : 'text-xl'
           }`}
         >
           {centerLabel ?? `${Math.round(clamped)}%`}
         </span>
         {centerSublabel && (
-          <span className="text-xs text-[#6f6864] mt-0.5">{centerSublabel}</span>
+          <span className="text-xs text-ink-muted mt-0.5">{centerSublabel}</span>
         )}
       </div>
     </div>

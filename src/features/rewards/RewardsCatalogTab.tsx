@@ -1,0 +1,181 @@
+import { GeometricThumb } from '../../components/brand/BrandAssets';
+import { IconArrowRight } from '../../components/icons/Icons';
+import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { useLab } from '../../context/labState';
+import { useViewportClasses } from '../../lib/responsive';
+import type { PointsPerkOption, SpendMatrixRow } from '../../types/api';
+
+export function RewardsCatalogTab({
+  perks,
+  spendMatrix,
+  currentSpend,
+  onSelectPerk,
+}: {
+  perks: PointsPerkOption[];
+  spendMatrix: SpendMatrixRow[];
+  currentSpend: number;
+  onSelectPerk: (perk: PointsPerkOption) => void;
+}) {
+  const { viewportPreset } = useLab();
+  const vp = useViewportClasses(viewportPreset);
+
+  return (
+    <div className="flex flex-col gap-5 sm:gap-6">
+      <div className={vp.grid2}>
+        {perks.map((perk) => {
+          const thumbVariant =
+            perk.perk === 'All Drinks'
+              ? 'drinks'
+              : perk.perk === 'Free Hours'
+                ? 'hours'
+                : perk.perk === 'Public Area'
+                  ? 'public'
+                  : 'room';
+
+          return (
+            <Card
+              key={perk.perk}
+              variant="elevated"
+              className="p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+            >
+              <div className="flex gap-3 items-start">
+                <div className="w-16 h-12 sm:w-[84px] sm:h-[60px] shrink-0">
+                  <GeometricThumb
+                    variant={thumbVariant}
+                    tone={perk.redeemChannel === 'in_app' ? 'terracotta' : 'mineral'}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2 flex-wrap">
+                    <h2 className="text-base font-bold text-ink leading-snug">
+                      {perk.title}
+                    </h2>
+                    <Badge tone={perk.redeemChannel === 'in_app' ? 'moss' : 'mineral'}>
+                      {perk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
+                    {perk.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-token-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-ink">{perk.valueLabel}</div>
+                  <div className="text-xs text-ink-muted tabular-nums mt-0.5">
+                    {perk.pointsToSpend > 0
+                      ? `Uses ${perk.pointsToSpend} pts (max 10 per redemption)`
+                      : perk.ineligibleReason}
+                  </div>
+                </div>
+
+                <Button
+                  variant={perk.eligible ? 'primary' : 'secondary'}
+                  size="sm"
+                  className="w-full sm:w-auto shrink-0"
+                  rightIcon={<IconArrowRight size={14} />}
+                  onClick={() => onSelectPerk(perk)}
+                >
+                  {perk.eligible ? 'Preview' : 'Details'}
+                </Button>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Points Redemption Matrix (1–10 rule) */}
+      <Card variant="default" className="p-0 overflow-hidden">
+        <div className="px-4 sm:px-5 py-4 border-b border-token-subtle flex items-start sm:items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 className="text-base font-bold text-ink">1–10 Points Value Matrix</h2>
+            <p className="text-xs text-ink-muted mt-0.5">
+              Each redemption spends up to 10 available points in one step.
+            </p>
+          </div>
+          {currentSpend > 0 && (
+            <Badge tone="terracotta" className="tabular-nums self-start sm:self-center">
+              Current redemption: {currentSpend} pts
+            </Badge>
+          )}
+        </div>
+
+        {/* Mobile stacked rows — no clipped columns */}
+        <ul className={`${vp.isMobile ? 'divide-y' : 'md:hidden divide-y'} divide-[#141214]/10 tabular-nums`}>
+          {spendMatrix.map((row) => {
+            const highlighted = row.points === currentSpend;
+            return (
+              <li
+                key={row.points}
+                className={`px-4 py-3 ${highlighted ? 'bg-surface-tint' : ''}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-ink">{row.points} pts</span>
+                    {highlighted && (
+                      <Badge tone="terracotta" className="text-[10px] px-2 py-0.5">
+                        Your tier spend
+                      </Badge>
+                    )}
+                  </div>
+                  <span className="text-xs font-semibold text-ink">
+                    Public Area: {row.publicAreaLabel}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 mt-1.5 text-xs text-ink-secondary">
+                  <div>
+                    <span className="text-ink-muted block text-[11px]">Rooms</span>
+                    <span className="font-semibold text-ink">{row.roomHoursLabel}</span>
+                  </div>
+                  <div>
+                    <span className="text-ink-muted block text-[11px]">Drinks</span>
+                    <span className="font-semibold text-ink">{row.freeDrinksCount}</span>
+                  </div>
+                  <div>
+                    <span className="text-ink-muted block text-[11px]">Hours</span>
+                    <span className="font-semibold text-ink">{row.freeHoursCount}h</span>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Tablet & Desktop full 5-column table */}
+        <div className={`${vp.isMobile ? 'hidden' : 'hidden md:block'} overflow-x-auto`}>
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="bg-surface-subtle text-ink-muted border-b border-token-subtle">
+                <th scope="col" className="py-2.5 px-4 font-semibold">Points</th>
+                <th scope="col" className="py-2.5 px-4 font-semibold">Public Area</th>
+                <th scope="col" className="py-2.5 px-4 font-semibold">Room Hours</th>
+                <th scope="col" className="py-2.5 px-4 font-semibold">Free Drinks</th>
+                <th scope="col" className="py-2.5 px-4 font-semibold">Free Hours</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#141214]/10 tabular-nums">
+              {spendMatrix.map((row) => {
+                const highlighted = row.points === currentSpend;
+                return (
+                  <tr
+                    key={row.points}
+                    className={highlighted ? 'bg-surface-tint font-semibold text-ink' : 'text-ink-secondary'}
+                  >
+                    <td className="py-2.5 px-4 font-bold text-ink">{row.points} pts</td>
+                    <td className="py-2.5 px-4">{row.publicAreaLabel}</td>
+                    <td className="py-2.5 px-4">{row.roomHoursLabel}</td>
+                    <td className="py-2.5 px-4">{row.freeDrinksCount}</td>
+                    <td className="py-2.5 px-4">{row.freeHoursCount}h</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
+  );
+}

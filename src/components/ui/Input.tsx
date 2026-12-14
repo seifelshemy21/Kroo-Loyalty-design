@@ -1,66 +1,97 @@
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { IconClose } from '../icons/Icons';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  hideLabel?: boolean;
   hint?: string;
   error?: string;
   leftIcon?: ReactNode;
   rightSlot?: ReactNode;
+  onClear?: () => void;
+  clearLabel?: string;
 }
 
 export function Input({
   label,
+  hideLabel = false,
   hint,
   error,
   leftIcon,
   rightSlot,
+  onClear,
+  clearLabel = 'Clear input',
   disabled,
   id,
+  value,
   className = '',
   ...rest
 }: InputProps) {
-  const inputId =
-    id ?? (label ? `kroo-input-${label.toLowerCase().replace(/\s+/g, '-')}` : undefined);
+  const autoId = useId();
+  const inputId = id ?? `kroo-input-${autoId}`;
+  const errorId = `${inputId}-error`;
+  const hintId = `${inputId}-hint`;
+
+  const describedBy = error ? errorId : hint ? hintId : undefined;
+  const hasValue = typeof value === 'string' ? value.length > 0 : Boolean(value);
 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
         <label
           htmlFor={inputId}
-          className="text-xs font-semibold text-[#534d4a] tracking-[0.02em]"
+          className={
+            hideLabel
+              ? 'sr-only'
+              : 'text-xs font-semibold text-ink-secondary tracking-[0.02em]'
+          }
         >
           {label}
         </label>
       )}
       <div
         className={[
-          'flex items-center gap-2.5 h-11 px-3.5 rounded-[10px] border transition duration-150',
+          'flex items-center gap-2 min-h-[44px] px-3.5 rounded-[10px] border transition duration-150',
           'focus-within:border-[#e4562e] focus-within:ring-2 focus-within:ring-[#e4562e]/30',
-          error ? 'border-[#a52517]' : 'border-[#141214]/15',
-          disabled ? 'bg-[#ece7e1] border-[#141214]/10 text-[#8f8883]' : 'bg-white',
+          error ? 'border-[#a52517]' : 'border-token-default',
+          disabled ? 'bg-surface-muted border-token-subtle text-disabled' : 'bg-surface',
           className,
         ]
           .filter(Boolean)
           .join(' ')}
       >
         {leftIcon && (
-          <span className="text-[#6f6864] inline-flex shrink-0">{leftIcon}</span>
+          <span className="text-ink-muted inline-flex shrink-0">{leftIcon}</span>
         )}
         <input
           id={inputId}
-          className="flex-1 min-w-0 border-0 bg-transparent outline-none text-sm text-[#141214] placeholder:text-[#6f6864]"
+          value={value}
+          className="flex-1 min-w-0 border-0 bg-transparent outline-none text-sm text-ink placeholder:text-ink-muted py-2"
           disabled={disabled}
           aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
           {...rest}
         />
+        {onClear && hasValue && !disabled && (
+          <button
+            type="button"
+            onClick={onClear}
+            aria-label={clearLabel}
+            className="w-8 h-8 -mr-1 rounded-full inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors shrink-0"
+          >
+            <IconClose size={14} />
+          </button>
+        )}
         {rightSlot}
       </div>
       {error ? (
-        <span className="text-xs text-[#a52517] font-medium" role="alert">
+        <span id={errorId} className="text-xs text-accent font-medium" role="alert">
           {error}
         </span>
       ) : hint ? (
-        <span className="text-xs text-[#6f6864]">{hint}</span>
+        <span id={hintId} className="text-xs text-ink-muted">
+          {hint}
+        </span>
       ) : null}
     </div>
   );

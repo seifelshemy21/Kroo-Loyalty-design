@@ -1,45 +1,32 @@
-# KROO Loyalty — Mock API Contract & Phase 2 Migration Guide
+# KROO Loyalty Design Lab — Mock API Contract
 
-## Architecture Separation
+All mock services live in `src/services/mock/` and are consumed exclusively through feature hooks in `src/hooks/`. UI components never import from `src/mocks/` directly.
 
-```text
-Screens & Components (src/screens/, src/components/)
-        │  async calls only (no direct mock imports)
-        ▼
-Service Interfaces & Implementations (src/services/)
-        │  simulated latency + state overrides
-        ▼
-Isolated Mock Store & Rules Engine (src/mocks/)
-```
+## Core Member API (`krooApiService`)
 
-In Phase 2 (`/app`), replace the implementations inside `src/services/authService.ts` and `src/services/krooApiService.ts` with `@supabase/supabase-js` and `fetch()` against `https://shgdlnjxztofsbjderpd.supabase.co/functions/v1/api` while keeping `src/services/types.ts` and `src/types/api.ts` intact.
+- `getMe(): Promise<MeResponse>`
+- `getMemberProfile(email: string): Promise<MemberProfileResponse>`
+- `getMemberPoints(email: string): Promise<PointsSummaryResponse>` — Applies the 10-point maximum per redemption and returns dynamically calculated perks (`All Drinks`, `Free Hours`, `Public Area`, `Room Hours`).
+- `getPointsHistory(email: string): Promise<PointsHistoryItem[]>`
+- `getMemberPage(email: string): Promise<MemberPageResponse>`
+- `getUnifiedActivity(email: string): Promise<UnifiedActivityItem[]>` — Combines `pointsHistory`, `visits`, `cafeOrders`, and `invoices` sorted newest-first so Home preview and `/activity` match identically.
+- `getBookings(email: string): Promise<BookingRecord[]>`
+- `getPayments(email: string): Promise<PaymentRecord[]>`
+- `getInvoices(email: string): Promise<InvoiceRecord[]>`
+- `getOpenBalance(email: string): Promise<OpenBalanceResponse>`
+- `redeemPoints(request: RedeemPointsRequest): Promise<RedeemPointsResponse>`
+  - When `preview: true`, computes new points & credits **without mutating store state**.
+  - When `preview: false`, deducts points (`min(availablePoints, 10)`), updates drink/hour credits, and prepends a `spent` record to `pointsHistory` (or returns HTTP `422` for front-desk-only perks lacking an active visit link).
 
-## Auth Service (`AuthService`)
+## Read-Only Café Menu Service (`cafeService`)
 
-- `sendOtp(email)` — validates email format (`422` on invalid), simulates `supabase.auth.signInWithOtp({ email })`.
-- `verifyOtp(email, code)` — validates 6 digits (`422` on incomplete, `401` for `000000`), establishes mock session token, then verifies membership via `GET /me`.
-- `getSession()` / `signOut()` / `switchSampleSession(personaId)` — manages active prototype session.
+- `getCategories(): Promise<CafeCategory[]>` — Data-driven menu categories (`All`, `Hot Coffee`, `Cold Coffee`, `Tea`, `Fresh Drinks`, `Bakery`, `Snacks`).
+- `getProducts(query?: CafeMenuQuery): Promise<CafeProduct[]>` — Filters illustrative Café items by category and search query.
+- `getProductById(id: string): Promise<CafeProduct>` — Returns full item details or throws HTTP `404`.
 
-## Member API Service (`KrooApiService`)
+> **Café Boundary:** No cart, checkout, order submission, pickup branch, or payment endpoints exist in `cafeService`.
 
-| Method | Endpoint | Behavior & Rules |
-| --- | --- | --- |
-| `getMe()` | `GET /me` | Returns `{ role, email, fullName, branch, branchName }`. Throws `401` if unregistered or signed out. |
-| `getMemberProfile(email)` | `GET /members/{email}` | Enforces self-email (`403` otherwise). Returns profile, credits, `qrCodeURL`, rolling `tier` progress, `activePlans`, `hourPackages`, `openBalance`. |
-| `getMemberPoints(email)` | `GET /members/{email}/points` | Dynamically computes `spend` (`min(points, 10)`) and eligibility/values for all 4 perks from exact Developer Guide lookup matrix. |
-| `getPointsHistory(email)` | `GET /members/{email}/points/history` | Returns newest-first events across all 9 official types (`checkin`, `referral_given`, `referral_received`, `opening_balance`, `adjustment`, `public_area`, `room_hours`, `drinks`, `hours`). |
-| `getMemberPage(email)` | `GET /members/{email}/page` | Returns member visits, café orders, and invoices. |
-| `getBookings(email)` | `GET /members/{email}/bookings` | Returns room reservations with tier discount breakdown. |
-| `getPayments(email)` | `GET /members/{email}/payments` | Returns settled payment records. |
-| `getInvoices(email)` | `GET /members/{email}/invoices` | Returns invoices with line items and tier discounts. |
-| `getOpenBalance(email)` | `GET /members/{email}/open-balance` | Returns current EGP amount due and unpaid invoice count. |
-| `redeemPoints(req)` | `POST /charges/redeem-points` | With `preview: true`, computes points cost and updated balances without mutating. Without `preview`, mutates live store for `All Drinks` / `Free Hours` and prepends a `spent` item to history. Throws `422` on `0` points or ineligible perk. |
+## Mock Auth (`authService`)
 
-## Error Handling Contract
-
-All errors throw `KrooApiError(status, error, cachedAt?)`:
-- `401`: Unauthenticated, expired code, or email not registered as a KROO member.
-- `403`: Requesting another member's email or staff-only action.
-- `404`: Resource not found (displays calm empty state).
-- `422`: Validation or loyalty-rule block (displays `error` message directly).
-- `503`: Simulated offline state showing cached timestamp fallback.
+- `sendOtp(email)` — Validates email format (`422` on invalid) and simulates sending a 6-digit OTP.
+- `verifyOtp(email, code)` — Accepts any 6-digit code except `000000` (which throws `401` to test error handling). Registered sample personas resolve to full member datasets (`nour.sample@kroo.test`, `karim.sample@kroo.test`, `salma.sample@kroo.test`, `omar.sample@kroo.test`).

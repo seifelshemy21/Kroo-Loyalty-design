@@ -1,20 +1,21 @@
 import type { ReactNode } from 'react';
+import { formatDateTime } from '../../lib/formatters';
 import { KrooApiError } from '../../types/api';
 import { KrooGeometricAccent } from '../brand/BrandAssets';
-import { IconAlert, IconLock, IconRefresh } from '../icons/Icons';
+import { IconAlert, IconLock, IconRefresh, IconWifiOff } from '../icons/Icons';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 
 export function SampleDataBanner({
-  label = 'Sample prototype data · No live KROO database connected',
+  label = 'Sample prototype · No live API connected',
 }: {
   label?: string;
 }) {
   return (
     <Badge tone="neutral">
       <span
-        className="w-1.5 h-1.5 rounded-full bg-[#e4562e] inline-block"
+        className="w-1.5 h-1.5 rounded-full bg-brand-terracotta inline-block"
         aria-hidden="true"
       />
       {label}
@@ -39,8 +40,8 @@ export function EmptyState({
     <Card variant="subtle" className="text-center py-10 px-6">
       <div className="flex flex-col items-center gap-3 max-w-[420px] mx-auto">
         <KrooGeometricAccent rotationDeg={rotation} size={72} />
-        <h3 className="text-lg font-bold text-[#141214]">{title}</h3>
-        <p className="text-sm text-[#534d4a]">{description}</p>
+        <h2 className="text-lg font-bold text-ink">{title}</h2>
+        <p className="text-sm text-ink-secondary">{description}</p>
         {actionLabel && onAction && (
           <div className="mt-1.5">
             <Button variant="secondary" size="sm" onClick={onAction}>
@@ -75,34 +76,50 @@ export function ErrorState({
   const isAuth = apiError.status === 401;
   const isForbidden = apiError.status === 403;
   const isOffline = apiError.status === 503;
+  const hasRenderedCache = Boolean(fallbackContent);
 
-  const titleMap: Record<number, string> = {
-    401: 'Sign in required',
-    403: 'Access restricted',
-    404: 'Nothing found here',
-    422: 'Action could not be completed',
-    503: 'Showing cached information',
-  };
+  const title = isOffline
+    ? hasRenderedCache
+      ? 'Offline — showing last synced data'
+      : 'Unable to reach KROO right now'
+    : isAuth
+      ? 'Sign in required'
+      : isForbidden
+        ? 'Access restricted'
+        : apiError.status === 404
+          ? 'Nothing found here'
+          : 'Action could not be completed';
+
+  const message =
+    isOffline && hasRenderedCache && apiError.cachedAt
+      ? `Couldn't refresh live data. Displaying saved snapshot from ${formatDateTime(apiError.cachedAt)}.`
+      : isOffline && !hasRenderedCache
+        ? 'You appear to be offline and no local snapshot is available for this view. Check your connection and try again.'
+        : apiError.error;
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card variant={isOffline ? 'subtle' : 'tinted'} className="p-6">
+    <div className="flex flex-col gap-5" role="region" aria-label="Status notice">
+      <Card variant={isOffline ? 'subtle' : 'tinted'} className="p-5 sm:p-6">
         <div className="flex items-start gap-3.5 flex-wrap">
           <div
-            className={`w-[38px] h-[38px] rounded-[10px] bg-white inline-flex items-center justify-center shrink-0 ${
-              isOffline ? 'text-[#534d4a]' : 'text-[#a52517]'
+            className={`w-10 h-10 rounded-[10px] bg-surface inline-flex items-center justify-center shrink-0 ${
+              isOffline ? 'text-ink-secondary' : 'text-accent'
             }`}
           >
-            {isAuth || isForbidden ? <IconLock size={18} /> : <IconAlert size={18} />}
+            {isAuth || isForbidden ? (
+              <IconLock size={18} />
+            ) : isOffline ? (
+              <IconWifiOff size={18} />
+            ) : (
+              <IconAlert size={18} />
+            )}
           </div>
-          <div className="flex-1 min-w-[220px]">
+          <div className="flex-1 min-w-[200px]">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-base font-bold text-[#141214]">
-                {titleMap[apiError.status] ?? 'Unable to load data'}
-              </h3>
+              <h2 className="text-base font-bold text-ink">{title}</h2>
               <Badge tone={isOffline ? 'neutral' : 'umber'}>HTTP {apiError.status}</Badge>
             </div>
-            <p className="text-sm text-[#534d4a] mt-1.5">{apiError.error}</p>
+            <p className="text-sm text-ink-secondary mt-1.5">{message}</p>
             <div className="flex gap-2.5 mt-3.5 flex-wrap">
               {isAuth && onSignIn && (
                 <Button variant="primary" size="sm" onClick={onSignIn}>

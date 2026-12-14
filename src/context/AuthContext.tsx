@@ -4,8 +4,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { authService } from '../services/authService';
-import { krooApiService } from '../services/krooApiService';
+import { authService, krooApiService } from '../services/mock';
 import { KrooApiError, type MeResponse } from '../types/api';
 import type { SamplePersonaId } from '../types/lab';
 import { AuthContext } from './authState';

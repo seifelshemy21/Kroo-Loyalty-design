@@ -23,6 +23,14 @@ function BaseIcon({ size = 18, children, ...rest }: IconProps) {
   );
 }
 
+export function IconHome(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+    </BaseIcon>
+  );
+}
+
 export function IconOverview(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -124,15 +132,6 @@ export function IconSignOut(props: IconProps) {
   );
 }
 
-export function IconBell(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-    </BaseIcon>
-  );
-}
-
 export function IconArrowLeft(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -173,6 +172,20 @@ export function IconAlert(props: IconProps) {
       <circle cx="12" cy="12" r="9" />
       <line x1="12" y1="8" x2="12" y2="12" />
       <circle cx="12" cy="16" r="0.5" fill="currentColor" />
+    </BaseIcon>
+  );
+}
+
+export function IconWifiOff(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <line x1="2" y1="2" x2="22" y2="22" />
+      <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65" />
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" />
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" />
+      <path d="M5 12.86a10 10 0 0 1 5.17-2.89" />
+      <circle cx="12" cy="20" r="0.7" fill="currentColor" />
     </BaseIcon>
   );
 }
@@ -316,12 +329,19 @@ export function IconLock(props: IconProps) {
   );
 }
 
-export function IconInfo(props: IconProps) {
+export function IconCopy(props: IconProps) {
   return (
     <BaseIcon {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <line x1="12" y1="16" x2="12" y2="12" />
-      <circle cx="12" cy="8" r="0.6" fill="currentColor" />
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </BaseIcon>
+  );
+}
+
+export function IconShield(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
     </BaseIcon>
   );
 }

@@ -248,6 +248,18 @@ export interface OpenBalanceResponse {
 
 export type KrooErrorStatus = 401 | 403 | 404 | 422 | 503;
 
+export interface UnifiedActivityItem {
+  id: string;
+  at: string;
+  category: 'points' | 'visit' | 'cafe' | 'invoice';
+  title: string;
+  subtitle: string;
+  branch: string;
+  amountLabel: string;
+  amountTone: 'moss' | 'umber' | 'neutral' | 'mineral';
+  meta?: string;
+}
+
 export class KrooApiError extends Error {
   status: KrooErrorStatus;
   error: string;

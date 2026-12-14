@@ -16,12 +16,104 @@
     color: var(--kroo-charcoal);
     font-family: var(--kroo-font);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   :focus-visible {
     outline: 2px solid var(--kroo-terracotta);
     outline-offset: 2px;
   }
+}
+
+@layer utilities {
+  .bg-canvas {
+    background-color: var(--bg-canvas);
+  }
+  .bg-surface {
+    background-color: var(--bg-surface);
+  }
+  .bg-surface-subtle {
+    background-color: var(--bg-surface-subtle);
+  }
+  .bg-surface-muted {
+    background-color: var(--bg-surface-muted);
+  }
+  .bg-surface-tint {
+    background-color: var(--bg-surface-tint);
+  }
+  .bg-surface-dark {
+    background-color: var(--bg-surface-dark);
+  }
+  .bg-brand-terracotta {
+    background-color: var(--kroo-terracotta);
+  }
+  .bg-brand-umber {
+    background-color: var(--kroo-burnt-umber);
+  }
+
+  .text-ink {
+    color: var(--text-primary);
+  }
+  .text-ink-secondary {
+    color: var(--text-secondary);
+  }
+  .text-ink-muted {
+    color: var(--text-muted);
+  }
+  .text-accent {
+    color: var(--text-accent);
+  }
+  .text-on-dark {
+    color: var(--text-on-dark);
+  }
+  .text-disabled {
+    color: var(--text-disabled);
+  }
+
+  .border-token-subtle {
+    border-color: var(--border-subtle);
+  }
+  .border-token-default {
+    border-color: var(--border-default);
+  }
+  .border-token-strong {
+    border-color: var(--border-strong);
+  }
+  .border-token-accent {
+    border-color: var(--border-accent);
+  }
+
+  .shadow-token-xs {
+    box-shadow: var(--shadow-xs);
+  }
+  .shadow-token-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  .shadow-token-md {
+    box-shadow: var(--shadow-md);
+  }
+  .shadow-token-lg {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: var(--kroo-charcoal);
+  color: var(--kroo-off-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
 }
 
 .tabular-nums {
@@ -35,4 +127,15 @@
 .kroo-arabic {
   font-family: var(--kroo-font-arabic);
   direction: rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

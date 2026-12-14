@@ -15,12 +15,12 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
-  default: 'bg-white border border-[#141214]/10 shadow-xs',
-  elevated: 'bg-white border border-[#141214]/10 shadow-sm',
-  subtle: 'bg-[#faf8f5] border border-[#141214]/10',
-  tinted: 'bg-[#f8ebe5] border border-[#a52517]/25',
-  terracotta: 'bg-[#e4562e] text-white border border-white/15 shadow-sm',
-  charcoal: 'bg-[#141214] text-[#f4f1ed] border border-white/10 shadow-sm',
+  default: 'bg-surface border border-token-subtle shadow-token-xs',
+  elevated: 'bg-surface border border-token-subtle shadow-token-sm',
+  subtle: 'bg-surface-subtle border border-token-subtle',
+  tinted: 'bg-surface-tint border border-token-accent',
+  terracotta: 'bg-brand-terracotta text-ink border border-white/15 shadow-token-sm',
+  charcoal: 'bg-surface-dark text-on-dark border border-white/10 shadow-token-sm',
 };
 
 export function Card({
@@ -35,7 +35,7 @@ export function Card({
       className={[
         'rounded-[20px] p-5 relative overflow-hidden transition duration-150',
         VARIANT_CLASSES[variant],
-        interactive ? 'cursor-pointer hover:border-[#141214]/25 hover:shadow-md' : '',
+        interactive ? 'hover:border-token-strong hover:shadow-token-md' : '',
         className,
       ]
         .filter(Boolean)

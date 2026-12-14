@@ -1,51 +1,37 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAuth } from '../../context/authState';
 import { useLab } from '../../context/labState';
-import type { ScreenId } from '../../types/lab';
-import { getInitials } from '../../utils/formatters';
+import { getInitials } from '../../lib/formatters';
+import { Link } from '../../lib/router';
+import { useNavigate } from '../../lib/routerState';
 import { KrooLogo } from '../brand/BrandAssets';
 import {
-  IconActivity,
-  IconBell,
   IconCalendar,
-  IconCard,
   IconClose,
+  IconCoffee,
   IconGift,
-  IconHistory,
+  IconHome,
   IconMenu,
-  IconOverview,
-  IconReceipt,
   IconSignOut,
-  IconTier,
   IconUser,
 } from '../icons/Icons';
 import { SampleDataBanner } from '../ui/StateViews';
 
+type NavKey = 'home' | 'rewards' | 'cafe' | 'bookings' | 'account';
+
 interface NavEntry {
-  id: ScreenId;
+  key: NavKey;
+  to: string;
   label: string;
-  shortLabel: string;
   icon: (props: { size?: number }) => ReactNode;
 }
 
 const NAV_ITEMS: NavEntry[] = [
-  { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: (p) => <IconOverview {...p} /> },
-  { id: 'membership-card', label: 'Membership Card', shortLabel: 'Card', icon: (p) => <IconCard {...p} /> },
-  { id: 'loyalty-tiers', label: 'Loyalty & Tiers', shortLabel: 'Tiers', icon: (p) => <IconTier {...p} /> },
-  { id: 'points-history', label: 'Points History', shortLabel: 'History', icon: (p) => <IconHistory {...p} /> },
-  { id: 'rewards', label: 'Rewards', shortLabel: 'Rewards', icon: (p) => <IconGift {...p} /> },
-  { id: 'bookings', label: 'Bookings', shortLabel: 'Bookings', icon: (p) => <IconCalendar {...p} /> },
-  { id: 'activity', label: 'Activity', shortLabel: 'Activity', icon: (p) => <IconActivity {...p} /> },
-  { id: 'payments', label: 'Payments & Invoices', shortLabel: 'Payments', icon: (p) => <IconReceipt {...p} /> },
-  { id: 'profile', label: 'Profile', shortLabel: 'Profile', icon: (p) => <IconUser {...p} /> },
-];
-
-const MOBILE_BOTTOM_IDS: ScreenId[] = [
-  'overview',
-  'membership-card',
-  'rewards',
-  'activity',
-  'profile',
+  { key: 'home', to: '/', label: 'Home', icon: (p) => <IconHome {...p} /> },
+  { key: 'rewards', to: '/rewards', label: 'Rewards', icon: (p) => <IconGift {...p} /> },
+  { key: 'cafe', to: '/cafe', label: 'Café', icon: (p) => <IconCoffee {...p} /> },
+  { key: 'bookings', to: '/bookings', label: 'Bookings', icon: (p) => <IconCalendar {...p} /> },
+  { key: 'account', to: '/account', label: 'Account', icon: (p) => <IconUser {...p} /> },
 ];
 
 export function AppShell({
@@ -53,41 +39,58 @@ export function AppShell({
   subtitle,
   children,
 }: {
-  title?: string;
+  title: string;
   subtitle?: string;
   children: ReactNode;
 }) {
   const { me, signOut } = useAuth();
-  const { activeScreen, viewportPreset, navigate, showToast } = useLab();
+  const { pathname, viewportPreset, showToast } = useLab();
+  const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const isMobilePreset = viewportPreset === 'mobile';
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const drawerTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const isMobilePreset = viewportPreset === 'mobile' || viewportPreset === 'mobile-sm';
   const isTabletPreset = viewportPreset === 'tablet';
   const isDesktopPreset = viewportPreset === 'desktop' || viewportPreset === 'laptop';
 
-  const isActive = (id: ScreenId) => {
-    if (id === 'rewards' && activeScreen === 'redeem-preview') return true;
-    return activeScreen === id;
+  const isActive = (key: NavKey) => {
+    if (key === 'home') return pathname === '/' || pathname === '/activity';
+    if (key === 'cafe') return pathname === '/cafe' || pathname.startsWith('/cafe/product/');
+    return pathname === `/${key}`;
   };
 
-  const handleNav = (id: ScreenId) => {
-    navigate(id);
-    setDrawerOpen(false);
-  };
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const panel = drawerRef.current;
+    const closeBtn = panel?.querySelector<HTMLElement>('button[aria-label="Close navigation menu"]');
+    closeBtn?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setDrawerOpen(false);
+        drawerTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
 
   const handleSignOut = async () => {
     await signOut();
     setDrawerOpen(false);
-    navigate('auth-email');
+    showToast('Signed out of KROO Loyalty', 'info');
+    navigate('/auth');
   };
 
-  const mobileNavEntries = NAV_ITEMS.filter((n) => MOBILE_BOTTOM_IDS.includes(n.id));
-
-  const sidebarVisibility = isMobilePreset || isTabletPreset
-    ? 'hidden'
-    : isDesktopPreset
-      ? 'flex'
-      : 'hidden lg:flex';
+  const sidebarVisibility =
+    isMobilePreset || isTabletPreset
+      ? 'hidden'
+      : isDesktopPreset
+        ? 'flex'
+        : 'hidden lg:flex';
 
   const mobileHeaderVisibility = isMobilePreset
     ? 'flex'
@@ -100,6 +103,9 @@ export function AppShell({
     : isTabletPreset || isDesktopPreset
       ? 'flex'
       : 'hidden md:flex';
+
+  const bottomNavPosition =
+    viewportPreset === 'auto' ? 'fixed bottom-0 inset-x-0 z-30' : 'sticky bottom-0 z-20';
 
   const tabletMenuVisibility = isTabletPreset
     ? 'inline-flex'
@@ -114,49 +120,48 @@ export function AppShell({
       : 'grid md:hidden';
 
   return (
-    <div className="flex min-h-[calc(100vh-50px)] bg-[#f4f1ed]">
-      {/* Desktop & Laptop Left Sidebar */}
+    <div className="flex min-h-[calc(100vh-50px)] bg-canvas relative">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      {/* Desktop & Laptop Left Sidebar — 5 Main Destinations */}
       <aside
         aria-label="Member navigation"
-        className={`${sidebarVisibility} w-[248px] shrink-0 bg-white border-r border-[#141214]/10 flex-col py-6 px-4 gap-6`}
+        className={`${sidebarVisibility} w-[248px] shrink-0 bg-surface border-r border-token-subtle flex-col py-6 px-4 gap-6`}
       >
-        <div className="px-2.5 py-1">
-          <button
-            type="button"
-            onClick={() => handleNav('overview')}
-            aria-label="KROO Overview"
-          >
+        <div className="px-2 py-1">
+          <Link to="/" aria-label="KROO Home" className="inline-flex items-center py-1">
             <KrooLogo variant="primary" height={26} />
-          </button>
+          </Link>
         </div>
 
-        <nav className="flex flex-col gap-1 flex-1">
+        <nav aria-label="Main navigation" className="flex flex-col gap-1 flex-1">
           {NAV_ITEMS.map((item) => {
-            const active = isActive(item.id);
+            const active = isActive(item.key);
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm text-left w-full transition-colors ${
+              <Link
+                key={item.key}
+                to={item.to}
+                className={`flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm w-full transition-colors ${
                   active
-                    ? 'bg-[#f8ebe5] text-[#a52517] font-semibold'
-                    : 'text-[#534d4a] font-medium hover:bg-[#f4f1ed] hover:text-[#141214]'
+                    ? 'bg-surface-tint text-accent font-semibold'
+                    : 'text-ink-secondary font-medium hover:bg-canvas hover:text-ink'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
                 {item.icon({ size: 18 })}
                 <span>{item.label}</span>
-              </button>
+              </Link>
             );
           })}
         </nav>
 
-        <div className="border-t border-[#141214]/10 pt-3.5 flex flex-col gap-2">
+        <div className="border-t border-token-subtle pt-3.5">
           <button
             type="button"
             onClick={() => void handleSignOut()}
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-[#6f6864] hover:bg-[#f4f1ed] hover:text-[#141214] w-full text-left transition-colors"
+            className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-ink-muted hover:bg-canvas hover:text-ink w-full text-left transition-colors"
           >
             <IconSignOut size={18} />
             <span>Sign out</span>
@@ -167,171 +172,160 @@ export function AppShell({
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Mobile Top Header */}
-        <div
-          className={`${mobileHeaderVisibility} items-center justify-between px-4 py-3.5 bg-[#f4f1ed] border-b border-[#141214]/10 sticky top-0 z-20`}
+        <header
+          className={`${mobileHeaderVisibility} items-center justify-between px-4 py-2.5 bg-canvas border-b border-token-subtle sticky top-0 z-20`}
         >
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              aria-label="Open menu"
-              onClick={() => setDrawerOpen(true)}
-              className="w-9 h-9 rounded-[10px] bg-white border border-[#141214]/10 inline-flex items-center justify-center"
-            >
-              <IconMenu size={18} />
-            </button>
+          <Link to="/" aria-label="KROO Home" className="inline-flex items-center min-h-[44px]">
             <KrooLogo variant="primary" height={20} />
-          </div>
+          </Link>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={() =>
-                showToast('No new front-desk notices at this time', 'info')
-              }
-              className="w-9 h-9 rounded-full bg-white border border-[#141214]/10 inline-flex items-center justify-center"
-            >
-              <IconBell size={17} />
-            </button>
-            <button
-              type="button"
-              aria-label="Open profile"
-              onClick={() => handleNav('profile')}
-              className="w-9 h-9 rounded-full bg-[#141214] text-[#f4f1ed] text-xs font-bold inline-flex items-center justify-center"
-            >
-              {getInitials(me?.fullName ?? 'KROO Member')}
-            </button>
-          </div>
-        </div>
+          <Link
+            to="/account"
+            aria-label="Open Account"
+            className="w-11 h-11 rounded-full bg-surface-dark text-on-dark text-xs font-bold inline-flex items-center justify-center"
+          >
+            {getInitials(me?.fullName ?? 'KROO Member')}
+          </Link>
+        </header>
 
         {/* Desktop & Tablet Topbar */}
-        <div
-          className={`${desktopTopbarVisibility} items-center justify-between gap-4 px-6 lg:px-8 pt-5 pb-3`}
+        <header
+          className={`${desktopTopbarVisibility} items-center justify-between gap-4 px-6 lg:px-8 pt-6 pb-3`}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <button
+              ref={drawerTriggerRef}
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setDrawerOpen(true)}
-              className={`${tabletMenuVisibility} w-[38px] h-[38px] rounded-[10px] bg-white border border-[#141214]/10 items-center justify-center`}
+              className={`${tabletMenuVisibility} w-11 h-11 rounded-[10px] bg-surface border border-token-subtle items-center justify-center shrink-0`}
             >
               <IconMenu size={18} />
             </button>
-            <div>
-              {title && (
-                <h1 className="text-2xl font-bold leading-tight text-[#141214]">
-                  {title}
-                </h1>
-              )}
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold leading-tight text-ink truncate">
+                {title}
+              </h1>
               {subtitle && (
-                <p className="text-sm text-[#534d4a] mt-0.5">{subtitle}</p>
+                <p className="text-sm text-ink-secondary mt-0.5 truncate">{subtitle}</p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <SampleDataBanner label="Sample member session" />
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={() =>
-                showToast('No new front-desk notices at this time', 'info')
-              }
-              className="w-[38px] h-[38px] rounded-full bg-white border border-[#141214]/10 inline-flex items-center justify-center hover:bg-[#faf8f5]"
+          <div className="flex items-center gap-3 shrink-0">
+            <SampleDataBanner label="Sample session" />
+            <Link
+              to="/account"
+              className="inline-flex items-center gap-2 min-h-[44px] py-1 pl-1.5 pr-3 rounded-full bg-surface border border-token-subtle hover:bg-surface-subtle transition-colors"
             >
-              <IconBell size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('profile')}
-              className="inline-flex items-center gap-2 py-1 pl-1 pr-2.5 rounded-full bg-white border border-[#141214]/10 hover:bg-[#faf8f5]"
-            >
-              <span className="w-[30px] h-[30px] rounded-full bg-[#141214] text-[#f4f1ed] text-[11px] font-bold inline-flex items-center justify-center">
+              <span className="w-[30px] h-[30px] rounded-full bg-surface-dark text-on-dark text-[11px] font-bold inline-flex items-center justify-center">
                 {getInitials(me?.fullName ?? 'KROO')}
               </span>
-              <span className="text-[13px] font-semibold text-[#141214]">
-                {me?.fullName ?? 'Member'}
+              <span className="text-[13px] font-semibold text-ink">
+                {me?.fullName ?? 'Account'}
               </span>
-            </button>
+            </Link>
           </div>
-        </div>
+        </header>
 
         {/* Screen Body */}
         <main
-          className={`w-full max-w-[1120px] mx-auto flex-1 ${
+          id="main-content"
+          tabIndex={-1}
+          className={`w-full max-w-[1120px] mx-auto flex-1 outline-none ${
             isMobilePreset
               ? 'px-4 pt-4 pb-24'
               : 'px-4 pt-4 pb-24 md:px-6 md:pt-3 md:pb-12 lg:px-8'
           }`}
         >
+          {/* Mobile Visible Page Heading */}
+          <div className={`${mobileHeaderVisibility} flex-col mb-4`}>
+            <h1 className="text-xl font-bold leading-tight text-ink">{title}</h1>
+            {subtitle && (
+              <p className="text-xs text-ink-secondary mt-0.5">{subtitle}</p>
+            )}
+          </div>
+
           {children}
         </main>
 
-        {/* Mobile Bottom Navigation */}
+        {/* Mobile Fixed Bottom Navigation — 5 Destinations */}
         <nav
           aria-label="Mobile navigation"
-          className={`${bottomNavVisibility} grid-cols-5 items-center h-[68px] bg-white border-t border-[#141214]/15 sticky bottom-0 z-20 px-1.5 py-1`}
+          className={`${bottomNavVisibility} grid-cols-5 items-center h-[68px] bg-surface border-t border-token-default ${bottomNavPosition} px-1 py-1`}
         >
-          {mobileNavEntries.map((item) => {
-            const active = isActive(item.id);
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.key);
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-1.5 px-0.5 rounded-[10px] text-[11px] ${
+              <Link
+                key={item.key}
+                to={item.to}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-1 px-0.5 rounded-[10px] text-[11px] transition-colors ${
                   active
-                    ? 'text-[#a52517] font-semibold'
-                    : 'text-[#6f6864] font-medium'
+                    ? 'text-accent font-semibold bg-surface-tint/60'
+                    : 'text-ink-muted font-medium hover:text-ink'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
                 {item.icon({ size: 19 })}
-                <span>{item.shortLabel}</span>
-              </button>
+                <span className="truncate max-w-full">{item.label}</span>
+              </Link>
             );
           })}
         </nav>
       </div>
 
-      {/* Tablet / Mobile Slide-Over Navigation Drawer */}
+      {/* Tablet Slide-Over Navigation Drawer */}
       {drawerOpen && (
         <div
           className="fixed inset-0 bg-[#141214]/55 flex justify-start z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setDrawerOpen(false);
+            if (e.target === e.currentTarget) {
+              setDrawerOpen(false);
+              drawerTriggerRef.current?.focus();
+            }
           }}
         >
-          <div className="w-[280px] h-full bg-white p-5 flex flex-col gap-5 shadow-2xl">
+          <div
+            ref={drawerRef}
+            className="w-[280px] h-full bg-surface p-5 flex flex-col gap-5 shadow-token-lg"
+          >
             <div className="flex items-center justify-between">
               <KrooLogo variant="primary" height={24} />
               <button
                 type="button"
-                aria-label="Close menu"
-                onClick={() => setDrawerOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#ece7e1] inline-flex items-center justify-center"
+                aria-label="Close navigation menu"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  drawerTriggerRef.current?.focus();
+                }}
+                className="w-11 h-11 rounded-full bg-surface-muted inline-flex items-center justify-center text-ink"
               >
                 <IconClose size={16} />
               </button>
             </div>
 
-            <nav className="flex flex-col gap-1 flex-1 overflow-y-auto">
+            <nav aria-label="Tablet navigation" className="flex flex-col gap-1 flex-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
-                const active = isActive(item.id);
+                const active = isActive(item.key);
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNav(item.id)}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm text-left w-full ${
+                  <Link
+                    key={item.key}
+                    to={item.to}
+                    onClick={() => setDrawerOpen(false)}
+                    className={`flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm text-left w-full ${
                       active
-                        ? 'bg-[#f8ebe5] text-[#a52517] font-semibold'
-                        : 'text-[#534d4a] font-medium hover:bg-[#f4f1ed]'
+                        ? 'bg-surface-tint text-accent font-semibold'
+                        : 'text-ink-secondary font-medium hover:bg-canvas'
                     }`}
+                    aria-current={active ? 'page' : undefined}
                   >
                     {item.icon({ size: 18 })}
                     <span>{item.label}</span>
-                  </button>
+                  </Link>
                 );
               })}
             </nav>
@@ -339,7 +333,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-[#6f6864] hover:bg-[#f4f1ed] w-full text-left"
+              className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-ink-muted hover:bg-canvas w-full text-left"
             >
               <IconSignOut size={18} />
               <span>Sign out</span>

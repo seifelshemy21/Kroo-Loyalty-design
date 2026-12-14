@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { IconClose } from '../icons/Icons';
 
 interface ModalProps {
@@ -10,6 +10,9 @@ interface ModalProps {
   maxWidth?: number;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function Modal({
   open,
   onClose,
@@ -18,13 +21,62 @@ export function Modal({
   children,
   maxWidth = 520,
 }: ModalProps) {
+  const titleId = useId();
+  const descId = useId();
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
+
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const panel = panelRef.current;
+    if (panel) {
+      const focusables = panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      const first = focusables[0] ?? panel;
+      first.focus();
+    }
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusables = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+
+        if (focusables.length === 0) {
+          e.preventDefault();
+          panelRef.current.focus();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      if (openerRef.current && openerRef.current.isConnected) {
+        openerRef.current.focus();
+      }
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -34,34 +86,39 @@ export function Modal({
       className="fixed inset-0 bg-[#141214]/55 flex items-center justify-center p-4 z-50"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="kroo-modal-title"
+      aria-labelledby={titleId}
+      aria-describedby={subtitle ? descId : undefined}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className="w-full max-h-[90vh] overflow-y-auto bg-white rounded-[26px] border border-[#141214]/10 shadow-xl p-6"
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-h-[90vh] overflow-y-auto bg-surface rounded-[26px] border border-token-subtle shadow-token-lg p-5 sm:p-6 outline-none"
         style={{ maxWidth }}
       >
         <div className="flex items-start justify-between gap-3 mb-4">
-          <div>
+          <div className="min-w-0">
             <h2
-              id="kroo-modal-title"
-              className="text-xl font-bold leading-tight text-[#141214]"
+              id={titleId}
+              className="text-xl font-bold leading-tight text-ink"
             >
               {title}
             </h2>
             {subtitle && (
-              <p className="text-sm text-[#6f6864] mt-1">{subtitle}</p>
+              <p id={descId} className="text-sm text-ink-muted mt-1">
+                {subtitle}
+              </p>
             )}
           </div>
           <button
             type="button"
             aria-label="Close modal"
             onClick={onClose}
-            className="w-[34px] h-[34px] rounded-full bg-[#ece7e1] inline-flex items-center justify-center text-[#141214] shrink-0 hover:bg-[#e2dcd4] transition-colors"
+            className="w-11 h-11 -mr-1 -mt-1 rounded-full bg-surface-muted inline-flex items-center justify-center text-ink shrink-0 hover:bg-[#e2dcd4] transition-colors"
           >
-            <IconClose size={16} />
+            <IconClose size={18} />
           </button>
         </div>
         {children}

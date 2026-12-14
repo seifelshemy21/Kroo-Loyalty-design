@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 interface LogoProps {
   variant?: 'primary' | 'white' | 'black' | 'monochrome';
@@ -15,12 +15,29 @@ const LOGO_FILES: Record<NonNullable<LogoProps['variant']>, string> = {
 
 /**
  * Official KROO wordmark rendered from Brand Kit SVGs without modification.
+ * Includes a clean text fallback if private brand assets are not bundled.
  */
 export function KrooLogo({ variant = 'primary', height = 24, className }: LogoProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imgFailed) {
+    return (
+      <span
+        className={`inline-flex items-center font-extrabold tracking-tight select-none ${
+          variant === 'white' ? 'text-white' : 'text-ink'
+        } ${className ?? ''}`}
+        style={{ fontSize: Math.max(16, Math.round(height * 0.85)), lineHeight: 1 }}
+      >
+        KROO
+      </span>
+    );
+  }
+
   return (
     <img
       src={LOGO_FILES[variant]}
       alt="KROO"
+      onError={() => setImgFailed(true)}
       className={className}
       style={{
         height,
@@ -50,10 +67,27 @@ const SYMBOL_FILES: Record<NonNullable<SymbolProps['variant']>, string> = {
  * Official KROO overlapping-circles symbol for app icon and small marks.
  */
 export function KrooSymbol({ variant = 'full-color', size = 28, className }: SymbolProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imgFailed) {
+    return (
+      <span
+        aria-label="KROO"
+        className={`inline-flex items-center justify-center rounded-full font-extrabold text-[10px] select-none ${
+          variant === 'white' ? 'bg-white text-ink' : 'bg-brand-terracotta text-white'
+        } ${className ?? ''}`}
+        style={{ width: size, height: size }}
+      >
+        K
+      </span>
+    );
+  }
+
   return (
     <img
       src={SYMBOL_FILES[variant]}
       alt="KROO symbol"
+      onError={() => setImgFailed(true)}
       className={className}
       style={{
         width: size,
@@ -80,16 +114,20 @@ export function KrooPatternOverlay({
   opacity = 0.24,
   style,
 }: PatternOverlayProps) {
+  const [imgFailed, setImgFailed] = useState(false);
   const src =
     variant === 'tile'
       ? '/brand/patterns/Pattern-Alternation-Tile.svg'
       : '/brand/patterns/Pattern Open.svg';
+
+  if (imgFailed) return null;
 
   return (
     <img
       src={src}
       alt=""
       aria-hidden="true"
+      onError={() => setImgFailed(true)}
       style={{
         position: 'absolute',
         inset: 0,
@@ -116,8 +154,8 @@ interface GeometricAccentProps {
  * KROO Geometric overlap mark — rotated strictly in 90-degree increments.
  */
 export function KrooGeometricAccent({
-  primaryColor = '#a52517',
-  secondaryColor = '#f2a36b',
+  primaryColor = 'var(--kroo-burnt-umber)',
+  secondaryColor = 'var(--kroo-apricot)',
   rotationDeg = 0,
   size = 88,
 }: GeometricAccentProps) {
@@ -218,7 +256,7 @@ export function QrCodeSvg({
 }
 
 /**
- * Editorial geometric architectural thumbnail for rooms & rewards (replaces stock imagery).
+ * Editorial geometric architectural thumbnail for rooms & rewards.
  */
 export function GeometricThumb({
   tone = 'terracotta',

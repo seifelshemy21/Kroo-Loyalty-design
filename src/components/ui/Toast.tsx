@@ -10,26 +10,28 @@ export function Toast({
 }) {
   if (!notice) return null;
 
+  const isError = notice.tone === 'error';
+
   return (
     <div
       className={[
-        'fixed right-5 bottom-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-[14px] text-sm font-medium shadow-xl max-w-[380px]',
-        notice.tone === 'error'
-          ? 'bg-[#a52517] text-white'
-          : 'bg-[#141214] text-[#f4f1ed]',
+        'fixed right-4 left-4 sm:left-auto sm:right-5 bottom-[82px] md:bottom-6 z-50 flex items-center gap-3 px-4 py-3 rounded-[14px] text-sm font-medium shadow-token-lg sm:max-w-[400px]',
+        isError ? 'bg-brand-umber text-white' : 'bg-surface-dark text-on-dark',
       ].join(' ')}
-      role="status"
-      aria-live="polite"
+      role={isError ? 'alert' : 'status'}
+      aria-live={isError ? 'assertive' : 'polite'}
     >
-      {notice.tone === 'error' ? <IconAlert size={16} /> : <IconCheck size={16} />}
-      <span className="flex-1">{notice.message}</span>
+      <span className="shrink-0">
+        {isError ? <IconAlert size={17} /> : <IconCheck size={17} />}
+      </span>
+      <span className="flex-1 min-w-0">{notice.message}</span>
       <button
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="opacity-75 hover:opacity-100 inline-flex"
+        className="w-9 h-9 -mr-1.5 rounded-full inline-flex items-center justify-center opacity-85 hover:opacity-100 hover:bg-white/10 transition-colors shrink-0"
       >
-        <IconClose size={14} />
+        <IconClose size={15} />
       </button>
     </div>
   );

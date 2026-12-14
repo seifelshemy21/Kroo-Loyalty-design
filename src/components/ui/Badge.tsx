@@ -19,15 +19,15 @@ interface BadgeProps {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-[#ece7e1] text-[#534d4a] border-transparent',
-  terracotta: 'bg-[#f8ebe5] text-[#a52517] border-[#a52517]/20',
+  neutral: 'bg-surface-muted text-ink-secondary border-transparent',
+  terracotta: 'bg-surface-tint text-accent border-token-accent',
   moss: 'bg-[#eef4ec] text-[#35582a] border-[#7ea172]/35',
   mineral: 'bg-[#ebf1f6] text-[#1c4263] border-[#26547c]/30',
   saffron: 'bg-[#fdf5e6] text-[#7b4f08] border-[#f6b33c]/45',
   apricot: 'bg-[#fdf5e6] text-[#7b4f08] border-[#f6b33c]/45',
-  clay: 'bg-[#f9ebe9] text-[#a52517] border-[#a52517]/30',
-  umber: 'bg-[#f9ebe9] text-[#a52517] border-[#a52517]/30',
-  dark: 'bg-[#141214] text-[#f4f1ed] border-transparent',
+  clay: 'bg-[#f9ebe9] text-accent border-[#a52517]/30',
+  umber: 'bg-[#f9ebe9] text-accent border-[#a52517]/30',
+  dark: 'bg-surface-dark text-on-dark border-transparent',
 };
 
 export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps) {
