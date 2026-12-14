@@ -32,22 +32,20 @@ function RewardsContent({
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       {/* Contextual balance & credits summary */}
-      <Card variant="default" className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center justify-between sm:justify-start gap-3">
-          <div>
-            <div className="text-xs text-ink-muted">Available</div>
-            <div className="text-xl sm:text-2xl font-extrabold text-ink tabular-nums">
-              {points.availablePoints} pts
-            </div>
+      <Card
+        variant="default"
+        className="p-4 sm:p-5 flex flex-row items-center justify-between gap-3 flex-wrap"
+      >
+        <div>
+          <div className="text-xs text-ink-muted">Available</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-ink tabular-nums">
+            {points.availablePoints} pts
           </div>
-          <span className="h-7 w-px bg-[#141214]/10 hidden sm:block" aria-hidden="true" />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <Badge tone="neutral" className="tabular-nums">
-            {profile.freeDrinksCredit} drinks · {profile.freeHoursCredit}h credits
-          </Badge>
-        </div>
+        <Badge tone="neutral" className="tabular-nums shrink-0">
+          {profile.freeDrinksCredit} drinks · {profile.freeHoursCredit}h credits
+        </Badge>
       </Card>
 
       {/* URL-synced tabs outside padded card for full mobile width */}
