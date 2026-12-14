@@ -24,16 +24,16 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
         <div className="flex flex-col gap-4 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <Badge tone="neutral">{product.categoryLabel}</Badge>
-            <Badge tone={product.available ? 'moss' : 'umber'}>
+            <Badge tone={product.available ? 'success' : 'neutral'}>
               {product.available ? 'Available today' : 'Currently unavailable'}
             </Badge>
           </div>
 
           <div>
-            <h2 className="text-2xl font-extrabold text-ink leading-tight">
+            <h2 className="text-2xl font-bold text-ink leading-tight">
               {product.name}
             </h2>
-            <div className="text-lg font-extrabold text-accent tabular-nums mt-1">
+            <div className="text-lg font-bold text-accent tabular-nums mt-1">
               {formatCurrencyEgp(product.priceEgp)}
             </div>
           </div>
@@ -77,7 +77,7 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
           {product.dietaryTags && product.dietaryTags.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {product.dietaryTags.map((tag) => (
-                <Badge key={tag} tone="terracotta">
+                <Badge key={tag} tone="neutral">
                   {tag}
                 </Badge>
               ))}

@@ -256,7 +256,7 @@ export interface UnifiedActivityItem {
   subtitle: string;
   branch: string;
   amountLabel: string;
-  amountTone: 'moss' | 'umber' | 'neutral' | 'mineral';
+  amountTone: 'success' | 'warning' | 'error' | 'neutral';
   meta?: string;
 }
 

@@ -16,7 +16,7 @@ export function TierSummaryCard({ profile }: { profile: MemberProfileResponse })
   const hourPkg = hourPackages[0];
 
   return (
-    <Card variant="elevated" className="p-4 sm:p-5 flex flex-col gap-3.5">
+    <Card variant="default" className="flex flex-col gap-3.5">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2.5 flex-wrap">
           <TierBadge tier={tier.tierName} />
@@ -62,9 +62,9 @@ export function TierSummaryCard({ profile }: { profile: MemberProfileResponse })
 
       {(activePlan || hourPkg) && (
         <div className="pt-2.5 border-t border-token-subtle flex flex-wrap gap-2">
-          {activePlan && <Badge tone="moss">{activePlan.name}</Badge>}
+          {activePlan && <Badge tone="neutral">{activePlan.name}</Badge>}
           {hourPkg && (
-            <Badge tone="mineral">
+            <Badge tone="neutral">
               {hourPkg.name}: {hourPkg.hoursRemaining}h left
             </Badge>
           )}

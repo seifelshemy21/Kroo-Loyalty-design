@@ -94,11 +94,11 @@ export function OtpInput({
             disabled={disabled}
             aria-label={`Digit ${index + 1}`}
             className={[
-              'h-[52px] w-full text-center text-xl font-bold tabular-nums rounded-[10px] border-[1.5px] transition duration-150',
-              'focus:outline-none focus:border-[#e4562e] focus:ring-2 focus:ring-[#e4562e]/30',
+              'h-[52px] w-full text-center text-xl font-bold tabular-nums rounded-token-md border-[1.5px] transition duration-150',
+              'focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus/30',
               error
-                ? 'border-[#a52517] bg-[#f9ebe9]'
-                : 'border-[#141214]/15 bg-white',
+                ? 'border-status-error-solid bg-status-error-bg text-status-error-text'
+                : 'border-token-default bg-surface text-ink',
             ].join(' ')}
             onChange={(e) => handleDigitChange(index, e.target.value)}
             onKeyDown={(e) => handleKeyDown(index, e)}
@@ -107,7 +107,7 @@ export function OtpInput({
         ))}
       </div>
       {error && (
-        <span className="text-xs text-[#a52517] font-medium" role="alert">
+        <span className="text-xs text-status-error-text font-medium" role="alert">
           {error}
         </span>
       )}

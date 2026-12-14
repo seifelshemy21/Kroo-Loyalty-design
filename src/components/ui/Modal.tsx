@@ -83,7 +83,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-[#141214]/55 flex items-center justify-center p-4 z-50"
+      className="fixed inset-0 bg-backdrop flex items-center justify-center p-4 z-50"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -95,14 +95,14 @@ export function Modal({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="w-full max-h-[90vh] overflow-y-auto bg-surface rounded-[26px] border border-token-subtle shadow-token-lg p-5 sm:p-6 outline-none"
+        className="w-full max-h-[90vh] overflow-y-auto bg-surface rounded-token-xl border border-token-subtle shadow-token-lg p-5 sm:p-6 outline-none"
         style={{ maxWidth }}
       >
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="text-xl font-bold leading-tight text-ink"
+              className="text-lg sm:text-xl font-bold leading-tight text-ink"
             >
               {title}
             </h2>
@@ -116,7 +116,7 @@ export function Modal({
             type="button"
             aria-label="Close modal"
             onClick={onClose}
-            className="w-11 h-11 -mr-1 -mt-1 rounded-full bg-surface-muted inline-flex items-center justify-center text-ink shrink-0 hover:bg-[#e2dcd4] transition-colors"
+            className="w-11 h-11 -mr-1 -mt-1 rounded-full bg-surface-muted inline-flex items-center justify-center text-ink shrink-0 hover:bg-surface-muted-hover transition-colors"
           >
             <IconClose size={18} />
           </button>

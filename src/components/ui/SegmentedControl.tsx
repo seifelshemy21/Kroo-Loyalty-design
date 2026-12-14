@@ -29,7 +29,9 @@ export function SegmentedControl<T extends string>({
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const { viewportPreset } = useLab();
   const isConstrainedMobile =
-    viewportPreset === 'mobile' || viewportPreset === 'mobile-sm';
+    viewportPreset === 'mobile' ||
+    viewportPreset === 'mobile-sm' ||
+    viewportPreset === 'mobile-lg';
 
   const handleKeyDown = (index: number, e: KeyboardEvent<HTMLButtonElement>) => {
     let nextIndex: number | null = null;
@@ -82,8 +84,8 @@ export function SegmentedControl<T extends string>({
               'min-h-[38px] rounded-full font-semibold whitespace-nowrap transition duration-150 inline-flex items-center justify-center',
               fullWidthMobile
                 ? isConstrainedMobile
-                  ? 'flex-1 px-2 py-1.5 text-[11px]'
-                  : 'flex-1 sm:flex-none px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-xs'
+                  ? 'flex-1 px-2 py-1.5 text-xs'
+                  : 'flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 text-xs'
                 : 'px-3.5 py-1.5 text-xs',
               active
                 ? 'bg-surface text-ink shadow-token-xs'
@@ -143,14 +145,24 @@ export function FilterPills<T extends string>({
   value,
   onChange,
   ariaLabel = 'Filter options',
+  scrollable = false,
 }: {
   options: Array<SegmentOption<T>>;
   value: T;
   onChange: (next: T) => void;
   ariaLabel?: string;
+  scrollable?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label={ariaLabel}>
+    <div
+      className={
+        scrollable
+          ? 'flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1'
+          : 'flex flex-wrap gap-2'
+      }
+      role="group"
+      aria-label={ariaLabel}
+    >
       {options.map((opt) => {
         const active = opt.value === value;
         return (
@@ -159,9 +171,9 @@ export function FilterPills<T extends string>({
             type="button"
             aria-pressed={active}
             className={[
-              'min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition duration-150 whitespace-nowrap',
+              'min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition duration-150 whitespace-nowrap shrink-0',
               active
-                ? 'bg-surface-dark text-on-dark border-[#141214]'
+                ? 'bg-surface-dark text-on-dark border-surface-dark'
                 : 'bg-surface text-ink-secondary border-token-default hover:border-token-strong hover:text-ink',
             ].join(' ')}
             onClick={() => onChange(opt.value)}

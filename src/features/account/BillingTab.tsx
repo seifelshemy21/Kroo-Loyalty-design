@@ -13,10 +13,10 @@ import type {
 } from '../../types/api';
 import { InvoiceDetailModal } from './InvoiceDetailModal';
 
-const INV_TONE: Record<InvoiceRecord['status'], 'moss' | 'saffron' | 'umber'> = {
-  paid: 'moss',
-  open: 'saffron',
-  overdue: 'umber',
+const INV_TONE: Record<InvoiceRecord['status'], 'success' | 'warning' | 'error'> = {
+  paid: 'success',
+  open: 'warning',
+  overdue: 'error',
 };
 
 export function BillingTab({
@@ -35,12 +35,12 @@ export function BillingTab({
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       <Card
-        variant={openBalance.openBalance > 0 ? 'tinted' : 'default'}
-        className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+        variant="default"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
       >
         <div className="min-w-0">
           <div className="text-xs font-semibold text-ink-muted">Open balance</div>
-          <div className="text-2xl font-extrabold text-ink tabular-nums mt-0.5">
+          <div className="text-2xl font-bold text-ink tabular-nums mt-0.5">
             {formatCurrencyEgp(openBalance.openBalance)}
           </div>
           <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
@@ -51,7 +51,7 @@ export function BillingTab({
         </div>
 
         <Badge
-          tone={openBalance.openBalance > 0 ? 'saffron' : 'moss'}
+          tone={openBalance.openBalance > 0 ? 'warning' : 'success'}
           className="self-start sm:self-center shrink-0"
         >
           {openBalance.openBalance > 0 ? 'Balance due' : 'Settled'}
@@ -59,7 +59,7 @@ export function BillingTab({
       </Card>
 
       <div className={vp.grid2}>
-        <Card variant="default" className="p-0 overflow-hidden">
+        <Card variant="default" padding="none" className="overflow-hidden">
           <div className="px-4 sm:px-5 py-4 border-b border-token-subtle">
             <h2 className="text-base font-bold text-ink">Invoices ({invoices.length})</h2>
           </div>
@@ -72,7 +72,7 @@ export function BillingTab({
               />
             </div>
           ) : (
-            <ul className="divide-y divide-[#141214]/10">
+            <ul className="divide-y divide-divider">
               {invoices.map((inv) => (
                 <li key={inv.id}>
                   <button
@@ -104,7 +104,7 @@ export function BillingTab({
           )}
         </Card>
 
-        <Card variant="default" className="p-0 overflow-hidden">
+        <Card variant="default" padding="none" className="overflow-hidden">
           <div className="px-4 sm:px-5 py-4 border-b border-token-subtle">
             <h2 className="text-base font-bold text-ink">
               Recent Payments ({payments.length})
@@ -119,7 +119,7 @@ export function BillingTab({
               />
             </div>
           ) : (
-            <ul className="divide-y divide-[#141214]/10">
+            <ul className="divide-y divide-divider">
               {payments.map((pay) => (
                 <li
                   key={pay.id}
@@ -137,7 +137,7 @@ export function BillingTab({
                     <div className="text-sm font-bold text-ink tabular-nums">
                       {formatCurrencyEgp(pay.amountEgp)}
                     </div>
-                    <div className="text-xs text-[#35582a] font-semibold">
+                    <div className="text-xs text-status-success-text font-semibold">
                       {pay.status}
                     </div>
                   </div>

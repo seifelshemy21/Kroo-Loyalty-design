@@ -104,7 +104,7 @@ function buildUnifiedActivity(dataset: MockMemberDataset): UnifiedActivityItem[]
       subtitle: ph.note ?? (ph.kind === 'earned' ? 'Points earned' : 'Points spent'),
       branch: ph.branch,
       amountLabel: `${ph.points > 0 ? '+' : ''}${ph.points} pts`,
-      amountTone: ph.kind === 'earned' ? 'moss' : 'umber',
+      amountTone: ph.kind === 'earned' ? 'success' : 'neutral',
     });
   }
 
@@ -117,7 +117,7 @@ function buildUnifiedActivity(dataset: MockMemberDataset): UnifiedActivityItem[]
       subtitle: `${vis.durationLabel}${vis.discountApplied ? ` · ${vis.discountApplied}` : ''}`,
       branch: vis.branch,
       amountLabel: vis.pointsEarned > 0 ? `+${vis.pointsEarned} pts` : 'Checked in',
-      amountTone: vis.pointsEarned > 0 ? 'moss' : 'neutral',
+      amountTone: vis.pointsEarned > 0 ? 'success' : 'neutral',
     });
   }
 
@@ -146,7 +146,12 @@ function buildUnifiedActivity(dataset: MockMemberDataset): UnifiedActivityItem[]
       subtitle: inv.lineItems[0]?.label ?? 'Membership statement',
       branch: inv.branch,
       amountLabel: `${inv.totalEgp.toLocaleString('en-US')} EGP · ${inv.status}`,
-      amountTone: inv.status === 'paid' ? 'mineral' : 'umber',
+      amountTone:
+        inv.status === 'paid'
+          ? 'neutral'
+          : inv.status === 'open'
+            ? 'warning'
+            : 'error',
     });
   }
 

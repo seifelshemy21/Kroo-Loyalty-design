@@ -13,14 +13,14 @@ export function QrQuickAccessCard({
   onOpenQr: () => void;
 }) {
   return (
-    <Card variant="elevated" className="p-4 sm:p-5 flex flex-col gap-3.5">
+    <Card variant="default" className="flex flex-col gap-3.5">
       <div className="flex items-center gap-3.5">
-        <div className="p-1.5 rounded-[12px] bg-surface-subtle border border-token-subtle shrink-0">
+        <div className="p-1.5 rounded-token-md bg-surface-subtle border border-token-subtle shrink-0">
           <QrCodeSvg value={profile.qrCodeURL} size={68} />
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-bold text-ink">Check-In QR</div>
+          <div className="text-sm font-semibold text-ink">Check-In QR</div>
           <div className="text-xs text-ink-muted mt-0.5 tabular-nums truncate">
             {profile.memberId} · {profile.branchName}
           </div>

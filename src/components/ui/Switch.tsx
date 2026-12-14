@@ -39,18 +39,18 @@ export function Switch({
         aria-describedby={description ? descId : undefined}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className="w-12 h-11 inline-flex items-center justify-center shrink-0 rounded-full focus-visible:outline"
+        className="w-12 h-11 inline-flex items-center justify-center shrink-0 rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <span
           aria-hidden="true"
           className={[
             'w-11 h-6 rounded-full p-0.5 flex items-center transition-colors duration-150 border',
             checked
-              ? 'bg-brand-umber border-transparent justify-end'
+              ? 'bg-accent-primary border-transparent justify-end'
               : 'bg-surface-muted border-token-default justify-start',
           ].join(' ')}
         >
-          <span className="w-4 h-4 rounded-full bg-white shadow-token-xs block" />
+          <span className="w-4 h-4 rounded-full bg-surface shadow-token-xs block" />
         </span>
       </button>
     </div>

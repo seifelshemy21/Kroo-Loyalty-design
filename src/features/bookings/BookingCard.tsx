@@ -6,10 +6,10 @@ import { Card } from '../../components/ui/Card';
 import { formatCurrencyEgp } from '../../lib/formatters';
 import type { BookingRecord } from '../../types/api';
 
-const STATUS_TONE: Record<BookingRecord['status'], 'moss' | 'neutral' | 'umber'> = {
-  confirmed: 'moss',
+const STATUS_TONE: Record<BookingRecord['status'], 'success' | 'neutral' | 'error'> = {
+  confirmed: 'success',
   completed: 'neutral',
-  cancelled: 'umber',
+  cancelled: 'error',
 };
 
 export function BookingCard({
@@ -20,12 +20,12 @@ export function BookingCard({
   onSelect: (bk: BookingRecord) => void;
 }) {
   return (
-    <Card variant="elevated" className="flex flex-col justify-between gap-3.5">
+    <Card variant="default" className="flex flex-col justify-between gap-3.5">
       <div className="flex gap-3.5 items-start">
         <div className="w-[88px] h-[64px] shrink-0">
           <GeometricThumb
             variant={booking.roomCategory === 'Focus Room' ? 'focus' : 'room'}
-            tone={booking.status === 'confirmed' ? 'terracotta' : 'mineral'}
+            tone={booking.status === 'confirmed' ? 'accent' : 'neutral'}
           />
         </div>
         <div className="flex-1 min-w-0">

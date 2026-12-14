@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { KrooLogo } from '../../components/brand/BrandAssets';
-import { IconAlert, IconArrowLeft, IconMail } from '../../components/icons/Icons';
+import { IconArrowLeft, IconMail } from '../../components/icons/Icons';
+import { AlertBanner } from '../../components/ui/AlertBanner';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { OtpInput } from '../../components/ui/OtpInput';
@@ -94,15 +95,7 @@ export function AuthOtpScreen() {
               disabled={authLoading}
             />
 
-            {authError && (
-              <div
-                role="alert"
-                className="flex items-start gap-2.5 px-3.5 py-3 rounded-[10px] bg-[#f9ebe9] border border-[#a52517]/30 text-accent text-xs font-semibold"
-              >
-                <IconAlert size={16} className="shrink-0 mt-0.5" />
-                <span>{authError}</span>
-              </div>
-            )}
+            {authError && <AlertBanner tone="error">{authError}</AlertBanner>}
 
             <Button
               type="submit"

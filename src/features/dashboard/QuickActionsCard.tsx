@@ -10,10 +10,10 @@ export function QuickActionsCard({
     <section aria-label="Quick actions" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <Link
         to="/cafe"
-        className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-[16px] bg-surface border border-token-subtle shadow-token-xs hover:border-token-strong hover:shadow-token-sm transition"
+        className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-token-lg bg-surface border border-token-subtle shadow-token-xs hover:border-token-strong hover:shadow-token-sm transition"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-10 h-10 rounded-[10px] bg-surface-tint text-accent inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-token-md bg-surface-tint text-accent inline-flex items-center justify-center shrink-0">
             <IconCoffee size={19} />
           </span>
           <div className="min-w-0">
@@ -26,10 +26,10 @@ export function QuickActionsCard({
 
       <Link
         to="/bookings"
-        className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-[16px] bg-surface border border-token-subtle shadow-token-xs hover:border-token-strong hover:shadow-token-sm transition"
+        className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-token-lg bg-surface border border-token-subtle shadow-token-xs hover:border-token-strong hover:shadow-token-sm transition"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-10 h-10 rounded-[10px] bg-[#ebf1f6] text-[#1c4263] inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-token-md bg-surface-tint text-accent inline-flex items-center justify-center shrink-0">
             <IconCalendar size={19} />
           </span>
           <div className="min-w-0">

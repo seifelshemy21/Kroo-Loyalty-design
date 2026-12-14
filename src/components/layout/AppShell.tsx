@@ -41,7 +41,10 @@ export function AppShell({
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const isMobilePreset = viewportPreset === 'mobile' || viewportPreset === 'mobile-sm';
+  const isMobilePreset =
+    viewportPreset === 'mobile' ||
+    viewportPreset === 'mobile-sm' ||
+    viewportPreset === 'mobile-lg';
   const isTabletPreset = viewportPreset === 'tablet';
   const isDesktopPreset = viewportPreset === 'desktop' || viewportPreset === 'laptop';
 
@@ -133,13 +136,19 @@ export function AppShell({
               <Link
                 key={item.key}
                 to={item.to}
-                className={`flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm w-full transition-colors ${
+                className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm w-full transition-colors ${
                   active
                     ? 'bg-surface-tint text-accent font-semibold'
                     : 'text-ink-secondary font-medium hover:bg-canvas hover:text-ink'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
+                {active && (
+                  <span
+                    className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-accent-primary"
+                    aria-hidden="true"
+                  />
+                )}
                 {item.icon({ size: 18 })}
                 <span>{item.label}</span>
               </Link>
@@ -267,7 +276,7 @@ export function AppShell({
       {/* Tablet Slide-Over Navigation Drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 bg-[#141214]/55 flex justify-start z-50"
+          className="fixed inset-0 bg-backdrop flex justify-start z-50"
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
@@ -305,13 +314,19 @@ export function AppShell({
                     key={item.key}
                     to={item.to}
                     onClick={() => setDrawerOpen(false)}
-                    className={`flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm text-left w-full ${
+                    className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm text-left w-full ${
                       active
                         ? 'bg-surface-tint text-accent font-semibold'
                         : 'text-ink-secondary font-medium hover:bg-canvas'
                     }`}
                     aria-current={active ? 'page' : undefined}
                   >
+                    {active && (
+                      <span
+                        className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-accent-primary"
+                        aria-hidden="true"
+                      />
+                    )}
                     {item.icon({ size: 18 })}
                     <span>{item.label}</span>
                   </Link>

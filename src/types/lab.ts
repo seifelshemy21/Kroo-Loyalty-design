@@ -18,6 +18,7 @@ export type ViewportPreset =
   | 'desktop'
   | 'laptop'
   | 'tablet'
+  | 'mobile-lg'
   | 'mobile'
   | 'mobile-sm';
 

@@ -115,6 +115,7 @@ const VIEWPORTS: Array<{ id: ViewportPreset; label: string; width: string }> = [
   { id: 'desktop', label: 'Desktop', width: '1440px' },
   { id: 'laptop', label: 'Laptop', width: '1024px' },
   { id: 'tablet', label: 'Tablet', width: '768px' },
+  { id: 'mobile-lg', label: 'Large Mobile', width: '430px' },
   { id: 'mobile', label: 'Mobile', width: '375px' },
   { id: 'mobile-sm', label: 'Small Mobile', width: '320px' },
 ];
@@ -154,10 +155,10 @@ export function DesignReviewScreen() {
           <div className="flex flex-col gap-3 max-w-[680px]">
             <div className="flex items-center gap-3 flex-wrap">
               <KrooLogo variant="primary" height={28} />
-              <Badge tone="terracotta">Phase 1 · Design Lab</Badge>
+              <Badge tone="accent">Phase 1 · Design Lab</Badge>
               <SampleDataBanner label="Editorial Minimal Prototype" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight mt-1 text-ink">
+            <h1 className="text-2xl sm:text-3xl font-bold leading-tight mt-1 text-ink">
               KROO Loyalty Design Review Hub
             </h1>
             <p className="text-sm text-ink-secondary">
@@ -198,9 +199,9 @@ export function DesignReviewScreen() {
               return (
                 <div
                   key={p.id}
-                  className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[10px] border ${
+                  className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-token-md border ${
                     active
-                      ? 'bg-surface-tint border-[#e4562e]'
+                      ? 'bg-surface-tint border-accent-primary'
                       : 'bg-surface-subtle border-token-subtle'
                   }`}
                 >
@@ -254,7 +255,7 @@ export function DesignReviewScreen() {
               Responsive Breakpoint Preview
             </h2>
             <p className="text-xs text-ink-secondary mb-3">
-              Test 1440px, 1024px, 768px, 375px, and 320px viewports cleanly.
+              Test 1440px, 1024px, 768px, 430px, 375px, and 320px viewports cleanly.
             </p>
             <div className="flex flex-wrap gap-2">
               {VIEWPORTS.map((item) => {
@@ -269,7 +270,7 @@ export function DesignReviewScreen() {
                         <IconMonitor size={13} />
                       ) : item.id === 'tablet' ? (
                         <IconTablet size={13} />
-                      ) : item.id === 'mobile' || item.id === 'mobile-sm' ? (
+                      ) : item.id === 'mobile' || item.id === 'mobile-sm' || item.id === 'mobile-lg' ? (
                         <IconSmartphone size={13} />
                       ) : undefined
                     }
@@ -301,8 +302,8 @@ export function DesignReviewScreen() {
                     className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       active
                         ? st.id === 'normal'
-                          ? 'bg-surface-dark text-white border-[#141214]'
-                          : 'bg-brand-umber text-white border-[#a52517]'
+                          ? 'bg-surface-dark text-on-dark border-surface-dark'
+                          : 'bg-accent-strong text-on-accent border-accent-strong'
                         : 'bg-surface-subtle text-ink border-token-default hover:border-token-strong'
                     }`}
                   >

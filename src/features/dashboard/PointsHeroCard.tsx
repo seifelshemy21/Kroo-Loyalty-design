@@ -1,16 +1,17 @@
 import { KrooGeometricAccent } from '../../components/brand/BrandAssets';
 import { IconArrowRight, IconClock, IconCoffee } from '../../components/icons/Icons';
+import { buttonClassName } from '../../components/ui/buttonStyles';
 import { Card } from '../../components/ui/Card';
 import { Link } from '../../lib/router';
 import type { MemberProfileResponse } from '../../types/api';
 
 export function PointsHeroCard({ profile }: { profile: MemberProfileResponse }) {
   return (
-    <Card variant="terracotta" className="p-5 sm:p-6">
-      <div className="absolute -right-3 -bottom-3 opacity-90" aria-hidden="true">
+    <Card variant="terracotta" padding="lg">
+      <div className="absolute -right-3 -bottom-3 opacity-60" aria-hidden="true">
         <KrooGeometricAccent
-          primaryColor="#a52517"
-          secondaryColor="#f4f1ed"
+          primaryColor="var(--kroo-burnt-umber)"
+          secondaryColor="var(--kroo-off-white)"
           rotationDeg={90}
           size={112}
         />
@@ -19,20 +20,20 @@ export function PointsHeroCard({ profile }: { profile: MemberProfileResponse }) 
       <div className="relative flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-ink bg-surface px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink">
               Points balance
             </span>
-            <div className="mt-2.5 flex items-baseline gap-2">
-              <span className="text-[2.75rem] font-extrabold leading-none tracking-tight text-white tabular-nums">
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-4xl sm:text-[2.75rem] font-bold leading-none tracking-tight text-on-accent tabular-nums">
                 {profile.points}
               </span>
-              <span className="text-lg font-bold text-ink">pts</span>
+              <span className="text-xl font-bold text-on-accent">pts</span>
             </div>
           </div>
 
           <Link
             to="/rewards"
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] bg-surface-dark text-on-dark text-sm font-semibold hover:bg-[#272427] transition-colors shrink-0"
+            className={buttonClassName({ variant: 'dark', size: 'md', className: 'shrink-0' })}
           >
             <span>Redeem</span>
             <IconArrowRight size={15} />

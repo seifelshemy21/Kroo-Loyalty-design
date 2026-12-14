@@ -51,9 +51,9 @@ export function Input({
       )}
       <div
         className={[
-          'flex items-center gap-2 min-h-[44px] px-3.5 rounded-[10px] border transition duration-150',
-          'focus-within:border-[#e4562e] focus-within:ring-2 focus-within:ring-[#e4562e]/30',
-          error ? 'border-[#a52517]' : 'border-token-default',
+          'flex items-center gap-2 min-h-[44px] px-3.5 rounded-token-md border transition duration-150',
+          'focus-within:border-focus focus-within:ring-2 focus-within:ring-focus/30',
+          error ? 'border-status-error-solid' : 'border-token-default',
           disabled ? 'bg-surface-muted border-token-subtle text-disabled' : 'bg-surface',
           className,
         ]
@@ -85,7 +85,7 @@ export function Input({
         {rightSlot}
       </div>
       {error ? (
-        <span id={errorId} className="text-xs text-accent font-medium" role="alert">
+        <span id={errorId} className="text-xs text-status-error-text font-medium" role="alert">
           {error}
         </span>
       ) : hint ? (

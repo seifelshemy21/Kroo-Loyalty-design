@@ -24,13 +24,14 @@ export function MembershipCardTab({
     <div className={vp.grid2}>
       <Card
         variant="charcoal"
-        className="p-5 sm:p-6 min-h-[240px] flex flex-col justify-between"
+        padding="lg"
+        className="min-h-[240px] flex flex-col justify-between"
       >
         <KrooPatternOverlay variant="tile" opacity={0.14} />
 
         <div className="relative flex items-start justify-between gap-3">
           <KrooLogo variant="white" height={22} />
-          <Badge tone="dark" className="border border-white/20 shrink-0">
+          <Badge tone="dark" className="shrink-0">
             {profile.tier.tierName}
           </Badge>
         </div>
@@ -40,25 +41,23 @@ export function MembershipCardTab({
             <div className="text-lg sm:text-xl font-bold text-on-dark truncate">
               {profile.fullName}
             </div>
-            <div className="text-xs text-[#d6d0ca] mt-1 tabular-nums">
+            <div className="text-xs text-on-dark-muted mt-1 tabular-nums">
               {profile.memberId} · {profile.branchName}
             </div>
-            <div className="text-xs text-[#d6d0ca] mt-0.5">
+            <div className="text-xs text-on-dark-muted mt-0.5">
               {profile.tier.publicAreaDiscountPercent}% Public Area ·{' '}
               {profile.tier.roomsDiscountPercent}% Rooms
             </div>
           </div>
 
-          <div className="p-2.5 rounded-[14px]  self-center sm:self-end shrink-0 shadow-token-sm">
-            <Button
-              variant="primary"
-              fullWidth
-              leftIcon={<IconQr size={16} />}
-              onClick={onOpenFullQr}
-            >
-              Open Full-Screen QR
-            </Button>
-          </div>
+          <Button
+            variant="primary"
+            className="w-full sm:w-auto shrink-0"
+            leftIcon={<IconQr size={16} />}
+            onClick={onOpenFullQr}
+          >
+            Open Full-Screen QR
+          </Button>
         </div>
       </Card>
     </div>

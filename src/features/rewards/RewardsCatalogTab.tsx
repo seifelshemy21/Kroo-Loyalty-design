@@ -39,14 +39,14 @@ export function RewardsCatalogTab({
           return (
             <Card
               key={perk.perk}
-              variant="elevated"
-              className="p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+              variant="default"
+              className="flex flex-col justify-between gap-3.5"
             >
               <div className="flex gap-3 items-start">
                 <div className="w-16 h-12 sm:w-[84px] sm:h-[60px] shrink-0">
                   <GeometricThumb
                     variant={thumbVariant}
-                    tone={perk.redeemChannel === 'in_app' ? 'terracotta' : 'mineral'}
+                    tone={perk.redeemChannel === 'in_app' ? 'accent' : 'neutral'}
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -54,7 +54,7 @@ export function RewardsCatalogTab({
                     <h2 className="text-base font-bold text-ink leading-snug">
                       {perk.title}
                     </h2>
-                    <Badge tone={perk.redeemChannel === 'in_app' ? 'moss' : 'mineral'}>
+                    <Badge tone="neutral">
                       {perk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
                     </Badge>
                   </div>
@@ -90,7 +90,7 @@ export function RewardsCatalogTab({
       </div>
 
       {/* Collapsible 1–10 Points Guide (progressive disclosure) */}
-      <Card variant="default" className="p-0 overflow-hidden">
+      <Card variant="default" padding="none" className="overflow-hidden">
         <button
           type="button"
           aria-expanded={matrixOpen}
@@ -119,7 +119,7 @@ export function RewardsCatalogTab({
             <ul
               className={`${
                 vp.isMobile ? 'divide-y' : 'md:hidden divide-y'
-              } divide-[#141214]/10 tabular-nums`}
+              } divide-divider tabular-nums`}
             >
               {spendMatrix.map((row) => {
                 const highlighted = row.points === currentSpend;
@@ -132,7 +132,7 @@ export function RewardsCatalogTab({
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-ink">{row.points} pts</span>
                         {highlighted && (
-                          <Badge tone="terracotta" className="text-[10px] px-2 py-0.5">
+                          <Badge tone="accent" className="px-2 py-0.5">
                             Current
                           </Badge>
                         )}
@@ -143,15 +143,15 @@ export function RewardsCatalogTab({
                     </div>
                     <div className="grid grid-cols-3 gap-2 mt-1.5 text-xs text-ink-secondary">
                       <div>
-                        <span className="text-ink-muted block text-[11px]">Rooms</span>
+                        <span className="text-ink-muted block text-xs">Rooms</span>
                         <span className="font-semibold text-ink">{row.roomHoursLabel}</span>
                       </div>
                       <div>
-                        <span className="text-ink-muted block text-[11px]">Drinks</span>
+                        <span className="text-ink-muted block text-xs">Drinks</span>
                         <span className="font-semibold text-ink">{row.freeDrinksCount}</span>
                       </div>
                       <div>
-                        <span className="text-ink-muted block text-[11px]">Hours</span>
+                        <span className="text-ink-muted block text-xs">Hours</span>
                         <span className="font-semibold text-ink">{row.freeHoursCount}h</span>
                       </div>
                     </div>
@@ -171,7 +171,7 @@ export function RewardsCatalogTab({
                     <th scope="col" className="py-2.5 px-4 font-semibold">Free Hours</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141214]/10 tabular-nums">
+                <tbody className="divide-y divide-divider tabular-nums">
                   {spendMatrix.map((row) => {
                     const highlighted = row.points === currentSpend;
                     return (

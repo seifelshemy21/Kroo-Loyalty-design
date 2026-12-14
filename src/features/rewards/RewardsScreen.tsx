@@ -38,7 +38,7 @@ function RewardsContent({
       >
         <div>
           <div className="text-xs text-ink-muted">Available</div>
-          <div className="text-xl sm:text-2xl font-extrabold text-ink tabular-nums">
+          <div className="text-xl sm:text-2xl font-bold text-ink tabular-nums">
             {points.availablePoints} pts
           </div>
         </div>

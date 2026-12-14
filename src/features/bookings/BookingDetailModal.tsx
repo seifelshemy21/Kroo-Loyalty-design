@@ -4,10 +4,10 @@ import { Modal } from '../../components/ui/Modal';
 import { formatCurrencyEgp } from '../../lib/formatters';
 import type { BookingRecord } from '../../types/api';
 
-const STATUS_TONE: Record<BookingRecord['status'], 'moss' | 'neutral' | 'umber'> = {
-  confirmed: 'moss',
+const STATUS_TONE: Record<BookingRecord['status'], 'success' | 'neutral' | 'error'> = {
+  confirmed: 'success',
   completed: 'neutral',
-  cancelled: 'umber',
+  cancelled: 'error',
 };
 
 export function BookingDetailModal({
@@ -52,7 +52,7 @@ export function BookingDetailModal({
             {booking.tierDiscountPercent > 0 && (
               <div className="flex justify-between gap-2 text-sm">
                 <span className="text-ink-secondary">Member tier discount</span>
-                <span className="tabular-nums text-[#35582a]">
+                <span className="tabular-nums text-status-success-text">
                   -{booking.tierDiscountPercent}%
                 </span>
               </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { GeometricThumb } from '../../components/brand/BrandAssets';
-import { IconAlert, IconCheck, IconQr } from '../../components/icons/Icons';
+import { IconQr } from '../../components/icons/Icons';
+import { AlertBanner } from '../../components/ui/AlertBanner';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
@@ -107,17 +108,17 @@ function RedemptionFlowContent({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-3.5 items-center p-3.5 rounded-[14px] bg-surface-subtle border border-token-subtle">
+      <div className="flex gap-3.5 items-center p-3.5 rounded-token-lg bg-surface-subtle border border-token-subtle">
         <div className="w-20 h-14 shrink-0">
           <GeometricThumb
             variant={thumbVariant}
-            tone={perk.redeemChannel === 'in_app' ? 'terracotta' : 'mineral'}
+            tone={perk.redeemChannel === 'in_app' ? 'accent' : 'neutral'}
           />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm font-bold text-ink">{perk.title}</span>
-            <Badge tone={perk.redeemChannel === 'in_app' ? 'moss' : 'mineral'}>
+            <Badge tone="neutral">
               {perk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
             </Badge>
           </div>
@@ -126,13 +127,13 @@ function RedemptionFlowContent({
       </div>
 
       {!perk.eligible && (
-        <div className="p-4 rounded-[14px] bg-[#f9ebe9] border border-[#a52517]/30 text-sm text-accent">
+        <AlertBanner tone="error">
           {perk.ineligibleReason ?? 'You do not have enough points for this reward yet.'}
-        </div>
+        </AlertBanner>
       )}
 
       {previewLoading && (
-        <div className="flex flex-col gap-2.5 p-4 rounded-[14px] bg-surface-subtle border border-token-subtle">
+        <div className="flex flex-col gap-2.5 p-4 rounded-token-lg bg-surface-subtle border border-token-subtle">
           <SkeletonBlock width="50%" height={14} />
           <SkeletonBlock width="100%" height={20} />
           <SkeletonBlock width="80%" height={16} />
@@ -140,18 +141,12 @@ function RedemptionFlowContent({
       )}
 
       {perk.eligible && previewError && (
-        <div
-          role="alert"
-          className="p-4 rounded-[14px] bg-[#f9ebe9] border border-[#a52517]/30 text-xs font-semibold text-accent flex items-start gap-2"
-        >
-          <IconAlert size={16} className="shrink-0 mt-0.5" />
-          <span>{previewError}</span>
-        </div>
+        <AlertBanner tone="error">{previewError}</AlertBanner>
       )}
 
       {perk.eligible && !previewLoading && previewData && !confirmed && (
         <div className="flex flex-col gap-4">
-          <div className="p-4 rounded-[14px] bg-surface-subtle border border-token-subtle flex flex-col gap-2.5 text-sm">
+          <div className="p-4 rounded-token-lg bg-surface-subtle border border-token-subtle flex flex-col gap-2.5 text-sm">
             <div className="flex justify-between gap-2">
               <span className="text-ink-secondary">Value</span>
               <strong className="text-ink">{previewData.valueLabel}</strong>
@@ -172,7 +167,7 @@ function RedemptionFlowContent({
             {perk.perk === 'All Drinks' && (
               <div className="flex justify-between gap-2 pt-2 border-t border-token-subtle">
                 <span className="text-ink-secondary">Free drinks credit</span>
-                <strong className="text-[#35582a] tabular-nums">
+                <strong className="text-status-success-text tabular-nums">
                   {currentDrinks} → {previewData.freeDrinksCredit}
                 </strong>
               </div>
@@ -181,7 +176,7 @@ function RedemptionFlowContent({
             {perk.perk === 'Free Hours' && (
               <div className="flex justify-between gap-2 pt-2 border-t border-token-subtle">
                 <span className="text-ink-secondary">Free hours credit</span>
-                <strong className="text-[#35582a] tabular-nums">
+                <strong className="text-status-success-text tabular-nums">
                   {currentHours}h → {previewData.freeHoursCredit}h
                 </strong>
               </div>
@@ -189,22 +184,14 @@ function RedemptionFlowContent({
           </div>
 
           {perk.redeemChannel === 'front_desk' && (
-            <div className="p-3.5 rounded-[14px] bg-[#ebf1f6] border border-[#26547c]/25 text-xs text-[#1c4263]">
+            <AlertBanner tone="info" icon={null}>
               <strong>Front-desk check-in required:</strong>{' '}
               {perk.deskInstruction ??
                 'Present your Membership Card QR at the branch front desk so staff can link this discount to your active visit.'}
-            </div>
+            </AlertBanner>
           )}
 
-          {confirmError && (
-            <div
-              role="alert"
-              className="p-3.5 rounded-[12px] bg-[#f9ebe9] border border-[#a52517]/30 text-xs font-semibold text-accent flex items-start gap-2"
-            >
-              <IconAlert size={16} className="shrink-0 mt-0.5" />
-              <span>{confirmError}</span>
-            </div>
-          )}
+          {confirmError && <AlertBanner tone="error">{confirmError}</AlertBanner>}
 
           <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
             <Button variant="secondary" fullWidth onClick={onClose} disabled={confirming}>
@@ -238,22 +225,19 @@ function RedemptionFlowContent({
 
       {confirmed && (
         <div className="flex flex-col gap-4">
-          <div className="p-4 rounded-[14px] bg-[#eef4ec] border border-[#7ea172]/35 flex items-start gap-3">
-            <span className="w-8 h-8 rounded-full bg-[#35582a] text-white inline-flex items-center justify-center shrink-0">
-              <IconCheck size={16} />
-            </span>
-            <div className="min-w-0 text-sm">
-              <div className="font-bold text-ink">{confirmed.valueLabel} added</div>
-              <div className="text-xs text-ink-secondary mt-0.5 tabular-nums">
-                New balance: {confirmed.pointsLeft} pts · Transaction {confirmed.transactionId}
-              </div>
-              {confirmed.redeemedAt && (
-                <div className="text-xs text-ink-muted mt-0.5">
-                  {formatDateTime(confirmed.redeemedAt)}
-                </div>
-              )}
+          <AlertBanner
+            tone="success"
+            title={`${confirmed.valueLabel} added`}
+          >
+            <div className="text-xs text-ink-secondary tabular-nums">
+              New balance: {confirmed.pointsLeft} pts · Transaction {confirmed.transactionId}
             </div>
-          </div>
+            {confirmed.redeemedAt && (
+              <div className="text-xs text-ink-muted mt-0.5">
+                {formatDateTime(confirmed.redeemedAt)}
+              </div>
+            )}
+          </AlertBanner>
 
           <div className="flex flex-col sm:flex-row gap-2.5">
             <Button

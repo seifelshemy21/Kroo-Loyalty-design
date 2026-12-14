@@ -251,11 +251,11 @@ export function QrCodeSvg({
       role="img"
       aria-label="Member check-in QR code"
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--bg-surface)',
         borderRadius: 12,
       }}
     >
-      <rect x="-2" y="-2" width={grid + 4} height={grid + 4} fill="#ffffff" />
+      <rect x="-2" y="-2" width={grid + 4} height={grid + 4} fill="var(--bg-surface)" />
       {cells.map((cell) => (
         <rect
           key={`${cell.r}-${cell.c}`}
@@ -263,7 +263,7 @@ export function QrCodeSvg({
           y={cell.r}
           width={0.94}
           height={0.94}
-          fill="#141214"
+          fill="var(--kroo-charcoal)"
         />
       ))}
     </svg>
@@ -274,29 +274,16 @@ export function QrCodeSvg({
  * Editorial geometric architectural thumbnail for rooms & rewards.
  */
 export function GeometricThumb({
-  tone = 'terracotta',
+  tone = 'accent',
   variant = 'room',
 }: {
-  tone?: 'terracotta' | 'moss' | 'mineral' | 'apricot' | 'umber';
+  tone?: 'accent' | 'neutral';
   variant?: 'room' | 'drinks' | 'hours' | 'public' | 'focus';
 }) {
-  const bgMap = {
-    terracotta: '#f8ebe5',
-    moss: '#eef4ec',
-    mineral: '#ebf1f6',
-    apricot: '#fdf2e8',
-    umber: '#f5e6e4',
-  };
-  const accentMap = {
-    terracotta: '#e4562e',
-    moss: '#7ea172',
-    mineral: '#26547c',
-    apricot: '#f2a36b',
-    umber: '#a52517',
-  };
-
-  const bg = bgMap[tone];
-  const accent = accentMap[tone];
+  const accent =
+    tone === 'accent' ? 'var(--kroo-terracotta)' : 'var(--kroo-stone)';
+  const secondary =
+    tone === 'accent' ? 'var(--kroo-burnt-umber)' : 'var(--kroo-charcoal)';
 
   return (
     <svg
@@ -304,41 +291,45 @@ export function GeometricThumb({
       width="100%"
       height="100%"
       aria-hidden="true"
-      style={{ backgroundColor: bg, borderRadius: 12 }}
+      style={{
+        backgroundColor: 'var(--bg-surface-subtle)',
+        border: '1px solid var(--border-subtle)',
+        borderRadius: 10,
+      }}
     >
       {variant === 'drinks' && (
         <>
           <circle cx="44" cy="42" r="24" fill={accent} fillOpacity="0.88" />
-          <circle cx="76" cy="42" r="24" fill="#a52517" fillOpacity="0.72" />
-          <path d="M56 26a18 18 0 0 0 0 32 18 18 0 0 0 0-32Z" fill="#f4f1ed" fillOpacity="0.45" />
+          <circle cx="76" cy="42" r="24" fill={secondary} fillOpacity="0.72" />
+          <path d="M56 26a18 18 0 0 0 0 32 18 18 0 0 0 0-32Z" fill="var(--kroo-off-white)" fillOpacity="0.55" />
         </>
       )}
       {variant === 'hours' && (
         <>
           <rect x="20" y="18" width="44" height="48" rx="22" fill={accent} fillOpacity="0.85" />
-          <circle cx="78" cy="42" r="22" fill="#141214" fillOpacity="0.14" />
-          <path d="M78 24v18l12 7" stroke="#141214" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+          <circle cx="78" cy="42" r="22" fill="var(--kroo-charcoal)" fillOpacity="0.12" />
+          <path d="M78 24v18l12 7" stroke="var(--kroo-charcoal)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
         </>
       )}
       {variant === 'public' && (
         <>
-          <path d="M16 68A44 44 0 0 1 60 24v44H16Z" fill={accent} fillOpacity="0.88" />
-          <path d="M60 24A44 44 0 0 1 104 68H60V24Z" fill="#a52517" fillOpacity="0.7" />
-          <circle cx="60" cy="46" r="14" fill="#f4f1ed" />
+          <path d="M16 68A44 44 0 0 1 60 24v44H16Z" fill={accent} fillOpacity="0.85" />
+          <path d="M60 24A44 44 0 0 1 104 68H60V24Z" fill={secondary} fillOpacity="0.65" />
+          <circle cx="60" cy="46" r="14" fill="var(--kroo-off-white)" />
         </>
       )}
       {variant === 'room' && (
         <>
           <rect x="18" y="20" width="52" height="44" rx="8" fill={accent} fillOpacity="0.22" />
           <circle cx="76" cy="42" r="22" fill={accent} fillOpacity="0.85" />
-          <rect x="28" y="34" width="32" height="16" rx="4" fill="#141214" fillOpacity="0.75" />
+          <rect x="28" y="34" width="32" height="16" rx="4" fill="var(--kroo-charcoal)" fillOpacity="0.78" />
         </>
       )}
       {variant === 'focus' && (
         <>
           <path d="M22 64V22h42L22 64Z" fill={accent} fillOpacity="0.85" />
-          <circle cx="78" cy="44" r="20" fill="#a52517" fillOpacity="0.7" />
-          <circle cx="52" cy="44" r="12" fill="#f4f1ed" />
+          <circle cx="78" cy="44" r="20" fill={secondary} fillOpacity="0.68" />
+          <circle cx="52" cy="44" r="12" fill="var(--kroo-off-white)" />
         </>
       )}
     </svg>

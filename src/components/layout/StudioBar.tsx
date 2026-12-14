@@ -49,6 +49,7 @@ const VIEWPORT_BUTTONS: Array<{
   { id: 'desktop', label: '1440', title: '1440px Desktop' },
   { id: 'laptop', label: '1024', title: '1024px Desktop' },
   { id: 'tablet', label: '768', title: '768px Tablet' },
+  { id: 'mobile-lg', label: '430', title: '430px Large Mobile' },
   { id: 'mobile', label: '375', title: '375px Mobile' },
   { id: 'mobile-sm', label: '320', title: '320px Small Mobile' },
 ];
@@ -89,7 +90,7 @@ export function StudioBar() {
     <div
       role="region"
       aria-label="KROO Design Lab Controls"
-      className="min-h-[50px] bg-surface-dark text-on-dark border-b border-white/10 px-4 py-2 flex items-center justify-between flex-wrap gap-2.5 sticky top-0 z-40"
+      className="min-h-[50px] bg-surface-dark text-on-dark border-b border-on-dark-subtle px-4 py-2 flex items-center justify-between flex-wrap gap-2.5 sticky top-0 z-40"
     >
       <div className="flex items-center gap-2.5 flex-wrap">
         <button
@@ -107,8 +108,10 @@ export function StudioBar() {
           <button
             type="button"
             onClick={() => navigateScreen('design-review')}
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold text-white transition-colors ${
-              activeScreen === 'design-review' ? 'bg-brand-umber' : 'bg-white/10 hover:bg-white/15'
+            className={`px-2.5 py-1 rounded-full text-xs font-semibold text-on-accent transition-colors ${
+              activeScreen === 'design-review'
+                ? 'bg-accent-strong'
+                : 'bg-surface-dark-elevated hover:bg-surface/15'
             }`}
           >
             Review Hub
@@ -116,8 +119,10 @@ export function StudioBar() {
           <button
             type="button"
             onClick={() => navigateScreen('design-system')}
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold text-white transition-colors ${
-              activeScreen === 'design-system' ? 'bg-brand-umber' : 'bg-white/10 hover:bg-white/15'
+            className={`px-2.5 py-1 rounded-full text-xs font-semibold text-on-accent transition-colors ${
+              activeScreen === 'design-system'
+                ? 'bg-accent-strong'
+                : 'bg-surface-dark-elevated hover:bg-surface/15'
             }`}
           >
             Design System
@@ -130,7 +135,7 @@ export function StudioBar() {
             aria-label="Screen switcher"
             value={activeScreen}
             onChange={(e) => navigateScreen(e.target.value as ScreenId)}
-            className="bg-[#242124] text-on-dark border border-white/15 rounded-lg px-2.5 py-1 text-xs font-medium"
+            className="bg-surface-dark-elevated text-on-dark border border-on-dark-subtle rounded-token-sm px-2.5 py-1 text-xs font-medium"
           >
             {SCREEN_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -145,7 +150,7 @@ export function StudioBar() {
         <div
           role="group"
           aria-label="Viewport preset"
-          className="inline-flex items-center bg-[#242124] rounded-lg p-0.5 border border-white/10"
+          className="inline-flex items-center bg-surface-dark-elevated rounded-token-sm p-0.5 border border-on-dark-subtle"
         >
           {VIEWPORT_BUTTONS.map((vp) => {
             const active = viewportPreset === vp.id;
@@ -155,15 +160,17 @@ export function StudioBar() {
                 type="button"
                 title={vp.title}
                 onClick={() => setViewportPreset(vp.id)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
-                  active ? 'bg-brand-umber text-white' : 'text-[#c9c2bc] hover:text-white'
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-accent-strong text-on-accent'
+                    : 'text-on-dark-muted hover:text-on-dark'
                 }`}
               >
                 {vp.id === 'desktop' || vp.id === 'laptop' ? (
                   <IconMonitor size={12} />
                 ) : vp.id === 'tablet' ? (
                   <IconTablet size={12} />
-                ) : vp.id === 'mobile' || vp.id === 'mobile-sm' ? (
+                ) : vp.id === 'mobile' || vp.id === 'mobile-sm' || vp.id === 'mobile-lg' ? (
                   <IconSmartphone size={12} />
                 ) : null}
                 <span>{vp.label}</span>
@@ -178,7 +185,7 @@ export function StudioBar() {
             aria-label="Sample member persona"
             value={activePersonaId}
             onChange={(e) => void selectPersona(e.target.value as SamplePersonaId)}
-            className="bg-[#242124] text-on-dark border border-white/15 rounded-lg px-2.5 py-1 text-xs font-medium"
+            className="bg-surface-dark-elevated text-on-dark border border-on-dark-subtle rounded-token-sm px-2.5 py-1 text-xs font-medium"
           >
             {personasMeta.map((p) => (
               <option key={p.id} value={p.id}>
@@ -194,8 +201,8 @@ export function StudioBar() {
             aria-label="Global interaction state simulator"
             value={stateOverride}
             onChange={(e) => setStateOverride(e.target.value as LabStateOverride)}
-            className={`text-white border border-white/20 rounded-lg px-2.5 py-1 text-xs font-semibold ${
-              stateOverride === 'normal' ? 'bg-[#242124]' : 'bg-brand-umber'
+            className={`text-on-accent border border-on-dark-subtle rounded-token-sm px-2.5 py-1 text-xs font-semibold ${
+              stateOverride === 'normal' ? 'bg-surface-dark-elevated' : 'bg-accent-strong'
             }`}
           >
             {STATE_OPTIONS.map((opt) => (
@@ -210,7 +217,7 @@ export function StudioBar() {
           type="button"
           onClick={() => void resetDemo()}
           title="Reset all sample balances and history"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-on-dark text-[11px] font-semibold"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-token-sm bg-surface-dark-elevated hover:bg-surface/15 text-on-dark text-xs font-semibold"
         >
           <IconRefresh size={12} />
           <span>Reset</span>
@@ -220,7 +227,7 @@ export function StudioBar() {
           type="button"
           onClick={() => setStudioBarExpanded(false)}
           title="Collapse Design Lab bar"
-          className="px-2 py-1 rounded-lg text-[#c9c2bc] hover:text-white text-[11px] font-semibold"
+          className="px-2 py-1 rounded-token-sm text-on-dark-muted hover:text-on-dark text-xs font-semibold"
         >
           Hide
         </button>

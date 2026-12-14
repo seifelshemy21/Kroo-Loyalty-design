@@ -15,7 +15,7 @@ export function SampleDataBanner({
   return (
     <Badge tone="neutral">
       <span
-        className="w-1.5 h-1.5 rounded-full bg-brand-terracotta inline-block"
+        className="w-1.5 h-1.5 rounded-full bg-accent-primary inline-block"
         aria-hidden="true"
       />
       {label}
@@ -99,11 +99,17 @@ export function ErrorState({
 
   return (
     <div className="flex flex-col gap-5" role="region" aria-label="Status notice">
-      <Card variant={isOffline ? 'subtle' : 'tinted'} className="p-5 sm:p-6">
+      <Card
+        variant="default"
+        padding="lg"
+        className={isOffline ? '' : 'border-status-error-border'}
+      >
         <div className="flex items-start gap-3.5 flex-wrap">
           <div
-            className={`w-10 h-10 rounded-[10px] bg-surface inline-flex items-center justify-center shrink-0 ${
-              isOffline ? 'text-ink-secondary' : 'text-accent'
+            className={`w-10 h-10 rounded-token-md inline-flex items-center justify-center shrink-0 ${
+              isOffline
+                ? 'bg-surface-muted text-ink-secondary'
+                : 'bg-status-error-bg text-status-error-text'
             }`}
           >
             {isAuth || isForbidden ? (
@@ -117,7 +123,7 @@ export function ErrorState({
           <div className="flex-1 min-w-[200px]">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-base font-bold text-ink">{title}</h2>
-              <Badge tone={isOffline ? 'neutral' : 'umber'}>HTTP {apiError.status}</Badge>
+              <Badge tone={isOffline ? 'neutral' : 'error'}>HTTP {apiError.status}</Badge>
             </div>
             <p className="text-sm text-ink-secondary mt-1.5">{message}</p>
             <div className="flex gap-2.5 mt-3.5 flex-wrap">

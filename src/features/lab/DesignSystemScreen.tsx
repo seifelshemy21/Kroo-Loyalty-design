@@ -11,6 +11,7 @@ import {
   IconMail,
   IconSearch,
 } from '../../components/icons/Icons';
+import { AlertBanner } from '../../components/ui/AlertBanner';
 import { Badge, TierBadge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -27,19 +28,19 @@ import { useViewportClasses } from '../../lib/responsive';
 import { KrooApiError } from '../../types/api';
 
 const PRIMARY_COLORS = [
-  { name: 'Terracotta', hex: '#e4562e', token: '--kroo-terracotta', usage: 'Hero surfaces, progress, display figures, focus rings' },
-  { name: 'Burnt Umber', hex: '#a52517', token: '--kroo-burnt-umber', usage: 'Primary AA buttons, links, active nav & small text accents' },
+  { name: 'Terracotta', hex: '#e4562e', token: '--kroo-terracotta', usage: 'Hero surfaces, progress, active switch & focus rings' },
+  { name: 'Burnt Umber', hex: '#a52517', token: '--kroo-burnt-umber', usage: 'Primary AA/AAA CTA buttons, links, active nav & error text' },
   { name: 'Off-white', hex: '#f4f1ed', token: '--kroo-off-white', usage: 'Primary structural canvas background' },
-  { name: 'Charcoal', hex: '#141214', token: '--kroo-charcoal', usage: 'Primary text, dark studio/card backgrounds' },
+  { name: 'Charcoal', hex: '#141214', token: '--kroo-charcoal', usage: 'Primary text, dark studio & membership card surfaces' },
 ];
 
 const SECONDARY_COLORS = [
-  { name: 'Moss', hex: '#7ea172', token: '--kroo-moss', usage: 'Collaborator tier & earned accents' },
-  { name: 'Apricot', hex: '#f2a36b', token: '--kroo-apricot', usage: 'Resident tier & warm overlap accents' },
-  { name: 'Mineral', hex: '#26547c', token: '--kroo-mineral', usage: 'Visionary tier & hour package accents' },
-  { name: 'Clay', hex: '#ed9494', token: '--kroo-clay', usage: 'Subtle secondary accent' },
-  { name: 'Saffron', hex: '#f6b33c', token: '--kroo-saffron', usage: 'Pending & due-soon indicators' },
-  { name: 'Stone', hex: '#b9b3ad', token: '--kroo-stone', usage: 'Borders & dividers only (never text)' },
+  { name: 'Moss', hex: '#7ea172', token: '--kroo-moss', usage: 'Collaborator tier dot & semantic success foundation' },
+  { name: 'Apricot', hex: '#f2a36b', token: '--kroo-apricot', usage: 'Resident tier dot & warm geometric accents' },
+  { name: 'Mineral', hex: '#26547c', token: '--kroo-mineral', usage: 'Visionary tier dot & semantic info foundation' },
+  { name: 'Clay', hex: '#ed9494', token: '--kroo-clay', usage: 'Official secondary token (reserved)' },
+  { name: 'Saffron', hex: '#f6b33c', token: '--kroo-saffron', usage: 'Semantic warning foundation (open/due states)' },
+  { name: 'Stone', hex: '#b9b3ad', token: '--kroo-stone', usage: 'Visitor tier dot, muted artwork & structural neutral' },
 ];
 
 export function DesignSystemScreen() {
@@ -67,11 +68,11 @@ export function DesignSystemScreen() {
           >
             Back to Design Review Hub
           </Button>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink">
             KROO Editorial Minimal Design System
           </h1>
           <p className="text-sm text-ink-secondary mt-1">
-            Centralized CSS tokens, WCAG 2.2 AA contrast pairings, reduced-motion support, and accessible UI primitives.
+            Unified semantic CSS tokens, WCAG 2.2 AA contrast pairings, restrained status feedback, and accessible UI primitives.
           </p>
         </div>
 
@@ -84,10 +85,10 @@ export function DesignSystemScreen() {
       <Card variant="default" className="flex flex-col gap-5">
         <div>
           <h2 className="text-xl font-bold text-ink">
-            1. Color Palette &amp; WCAG 2.2 AA Rules
+            1. Color Palette &amp; Disciplined Usage
           </h2>
           <p className="text-xs text-ink-secondary mt-0.5">
-            Primary CTAs and small accent text use Burnt Umber (#a52517, 6.34:1 on white) or Charcoal (#141214). Terracotta (#e4562e) is reserved for hero fills, large display numerals, and focus outlines.
+            Charcoal and Off-white establish the quiet foundation; Terracotta leads primary brand moments; Burnt Umber carries accessible CTA fills and accent text; supporting colors serve semantic feedback and tier dots only.
           </p>
         </div>
 
@@ -95,7 +96,7 @@ export function DesignSystemScreen() {
           {PRIMARY_COLORS.map((c) => (
             <div
               key={c.hex}
-              className="rounded-[14px] border border-token-subtle overflow-hidden bg-surface-subtle"
+              className="rounded-token-lg border border-token-subtle overflow-hidden bg-surface-subtle"
             >
               <div
                 className="h-[72px] border-b border-token-subtle"
@@ -103,10 +104,10 @@ export function DesignSystemScreen() {
               />
               <div className="p-3">
                 <div className="font-bold text-sm text-ink">{c.name}</div>
-                <div className="font-mono text-[11px] text-accent">
+                <div className="font-mono text-xs text-accent">
                   {c.hex} · {c.token}
                 </div>
-                <div className="text-[11px] text-ink-secondary mt-1">{c.usage}</div>
+                <div className="text-xs text-ink-secondary mt-1">{c.usage}</div>
               </div>
             </div>
           ))}
@@ -116,17 +117,17 @@ export function DesignSystemScreen() {
           {SECONDARY_COLORS.map((c) => (
             <div
               key={c.hex}
-              className="flex items-center gap-3 p-2.5 rounded-[10px] border border-token-subtle bg-surface-subtle"
+              className="flex items-center gap-3 p-2.5 rounded-token-md border border-token-subtle bg-surface-subtle"
             >
               <div
-                className="w-10 h-10 rounded-[10px] shrink-0"
+                className="w-10 h-10 rounded-token-md shrink-0"
                 style={{ backgroundColor: c.hex }}
               />
               <div className="min-w-0">
                 <div className="font-bold text-xs text-ink">
                   {c.name} <span className="font-mono font-medium">{c.hex}</span>
                 </div>
-                <div className="text-[11px] text-ink-muted">{c.usage}</div>
+                <div className="text-xs text-ink-muted">{c.usage}</div>
               </div>
             </div>
           ))}
@@ -138,8 +139,8 @@ export function DesignSystemScreen() {
         <h2 className="text-xl font-bold text-ink">2. Typography</h2>
         <div className={vp.grid3}>
           <Card variant="subtle">
-            <Badge tone="terracotta">Primary · Red Hat Display</Badge>
-            <div className="text-[2.75rem] font-extrabold leading-none mt-3 tabular-nums text-ink">
+            <Badge tone="accent">Primary · Red Hat Display</Badge>
+            <div className="text-[2.75rem] font-bold leading-none mt-3 tabular-nums text-ink">
               24 pts
             </div>
             <div className="text-xl font-bold mt-1.5 text-ink">
@@ -151,7 +152,7 @@ export function DesignSystemScreen() {
           </Card>
 
           <Card variant="subtle">
-            <Badge tone="mineral">Arabic · Rubik</Badge>
+            <Badge tone="neutral">Arabic · Rubik</Badge>
             <div className="kroo-arabic text-2xl font-bold mt-3.5 text-ink">
               مساحتك ونقاطك في كرو
             </div>
@@ -176,27 +177,27 @@ export function DesignSystemScreen() {
       <Card variant="default" className="flex flex-col gap-5">
         <h2 className="text-xl font-bold text-ink">3. Official Brand Assets</h2>
         <div className={vp.grid3}>
-          <div className="p-6 rounded-[14px] bg-canvas border border-token-subtle flex flex-col gap-3 items-start">
+          <div className="p-6 rounded-token-lg bg-canvas border border-token-subtle flex flex-col gap-3 items-start">
             <KrooLogo variant="primary" height={28} />
-            <span className="text-[11px] text-ink-muted">
+            <span className="text-xs text-ink-muted">
               Logo Primary · Light canvas
             </span>
           </div>
 
-          <div className="p-6 rounded-[14px] bg-brand-terracotta flex flex-col gap-3 items-start">
+          <div className="p-6 rounded-token-lg bg-accent-primary flex flex-col gap-3 items-start">
             <KrooLogo variant="white" height={28} />
-            <span className="text-[11px] font-semibold text-ink bg-surface px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-ink">
               Logo White · Terracotta surface
             </span>
           </div>
 
-          <div className="p-6 rounded-[14px] bg-surface-dark flex flex-col gap-3 items-start relative overflow-hidden">
+          <div className="p-6 rounded-token-lg bg-surface-dark flex flex-col gap-3 items-start relative overflow-hidden">
             <KrooPatternOverlay variant="open" opacity={0.22} />
             <div className="relative flex items-center gap-3.5">
               <KrooSymbol variant="white" size={34} />
               <KrooSymbol variant="full-color" size={34} />
             </div>
-            <span className="relative text-[11px] text-on-dark">
+            <span className="relative text-xs text-on-dark">
               Symbol &amp; Cropped Pattern
             </span>
           </div>
@@ -226,8 +227,11 @@ export function DesignSystemScreen() {
           <TierBadge tier="Resident" />
           <TierBadge tier="Collaborator" />
           <TierBadge tier="Visionary" />
-          <Badge tone="moss">+2 pts earned</Badge>
-          <Badge tone="umber">-10 pts spent</Badge>
+          <Badge tone="success">+2 pts earned</Badge>
+          <Badge tone="warning">Open balance</Badge>
+          <Badge tone="error">Overdue</Badge>
+          <Badge tone="info">Front desk</Badge>
+          <Badge tone="neutral">-10 pts spent</Badge>
         </div>
 
         <div className={vp.grid2}>
@@ -252,6 +256,9 @@ export function DesignSystemScreen() {
               </div>
               <OtpInput value={sampleOtp} onChange={setSampleOtp} />
             </div>
+            <AlertBanner tone="info" title="Front-desk notice" icon={null}>
+              Unified AlertBanner supports info, success, warning, and error states.
+            </AlertBanner>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -338,7 +345,7 @@ export function DesignSystemScreen() {
                 <KrooGeometricAccent rotationDeg={270} size={76} />
               </div>
               <div className="text-sm font-bold">Geometric Overlap System</div>
-              <p className="text-xs text-[#c8c1bb] mt-1">
+              <p className="text-xs text-on-dark-muted mt-1">
                 Marks rotate strictly in 90-degree increments.
               </p>
             </Card>

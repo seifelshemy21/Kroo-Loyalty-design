@@ -19,7 +19,7 @@ export function AccountOverviewTab({
 
   return (
     <div className={vp.grid2}>
-      <Card variant="elevated" className="p-4 sm:p-5 flex flex-col justify-between gap-4">
+      <Card variant="default" className="flex flex-col justify-between gap-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-2.5 flex-wrap">
             <div className="min-w-0">
@@ -81,11 +81,11 @@ export function AccountOverviewTab({
             {profile.activePlans.map((plan) => (
               <div
                 key={plan.id}
-                className="p-3.5 rounded-[12px] bg-surface-subtle border border-token-subtle"
+                className="p-3.5 rounded-token-md bg-surface-subtle border border-token-subtle"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <strong className="text-sm text-ink">{plan.name}</strong>
-                  <Badge tone={plan.status === 'active' ? 'moss' : 'saffron'}>
+                  <Badge tone={plan.status === 'active' ? 'success' : 'warning'}>
                     {plan.status}
                   </Badge>
                 </div>
@@ -98,11 +98,11 @@ export function AccountOverviewTab({
             {profile.hourPackages.map((pkg) => (
               <div
                 key={pkg.id}
-                className="p-3.5 rounded-[12px] bg-surface-subtle border border-token-subtle"
+                className="p-3.5 rounded-token-md bg-surface-subtle border border-token-subtle"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <strong className="text-sm text-ink">{pkg.name}</strong>
-                  <Badge tone="mineral" className="tabular-nums">
+                  <Badge tone="neutral" className="tabular-nums">
                     {pkg.hoursRemaining} / {pkg.totalHours}h left
                   </Badge>
                 </div>

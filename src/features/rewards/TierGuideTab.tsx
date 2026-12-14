@@ -78,7 +78,7 @@ export function TierGuideTab({
         </Card>
       </div>
 
-      <Card variant="default" className="p-0 overflow-hidden">
+      <Card variant="default" padding="none" className="overflow-hidden">
         <div className="px-4 sm:px-5 py-4 border-b border-token-subtle">
           <h2 className="text-base font-bold text-ink">Membership Tiers</h2>
           <p className="text-xs text-ink-muted mt-0.5">
@@ -87,7 +87,7 @@ export function TierGuideTab({
         </div>
 
         {/* Mobile stacked tier cards — no clipped Rooms column */}
-        <ul className={`${vp.isMobile ? 'divide-y' : 'md:hidden divide-y'} divide-[#141214]/10 tabular-nums`}>
+        <ul className={`${vp.isMobile ? 'divide-y' : 'md:hidden divide-y'} divide-divider tabular-nums`}>
           {tiersTable.map((row) => {
             const isCurrent = row.tierName === tier.tierName;
             return (
@@ -98,7 +98,7 @@ export function TierGuideTab({
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <TierBadge tier={row.tierName} />
                   {isCurrent && (
-                    <Badge tone="terracotta" className="text-[11px]">
+                    <Badge tone="accent">
                       Current tier
                     </Badge>
                   )}
@@ -110,11 +110,11 @@ export function TierGuideTab({
                 </div>
                 <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-token-subtle text-xs">
                   <div>
-                    <span className="text-ink-muted block text-[11px]">Public Area</span>
+                    <span className="text-ink-muted block text-xs">Public Area</span>
                     <strong className="text-ink">{row.publicAreaDiscountPercent}% off</strong>
                   </div>
                   <div>
-                    <span className="text-ink-muted block text-[11px]">Meeting Rooms</span>
+                    <span className="text-ink-muted block text-xs">Meeting Rooms</span>
                     <strong className="text-ink">{row.roomsDiscountPercent}% off</strong>
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export function TierGuideTab({
                 <th scope="col" className="py-2.5 px-4 font-semibold">Rooms</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#141214]/10 tabular-nums">
+            <tbody className="divide-y divide-divider tabular-nums">
               {tiersTable.map((row) => {
                 const isCurrent = row.tierName === tier.tierName;
                 return (

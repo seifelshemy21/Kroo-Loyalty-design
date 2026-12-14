@@ -23,6 +23,7 @@ const VIEWPORT_WIDTH: Record<ViewportPreset, string | undefined> = {
   desktop: '1440px',
   laptop: '1024px',
   tablet: '768px',
+  'mobile-lg': '430px',
   mobile: '375px',
   'mobile-sm': '320px',
 };
@@ -68,7 +69,7 @@ function LabWorkspace() {
   return (
     <div
       className={`min-h-screen flex flex-col ${
-        isConstrained ? 'bg-[#e7e2dc]' : 'bg-canvas'
+        isConstrained ? 'bg-stage' : 'bg-canvas'
       }`}
     >
       <StudioBar />

@@ -1,7 +1,8 @@
 import type { ViewportPreset } from '../types/lab';
 
 export function useViewportClasses(preset: ViewportPreset) {
-  const isMobile = preset === 'mobile' || preset === 'mobile-sm';
+  const isMobile =
+    preset === 'mobile' || preset === 'mobile-sm' || preset === 'mobile-lg';
   const isTablet = preset === 'tablet';
   const isDesktopLike = preset === 'desktop' || preset === 'laptop';
 

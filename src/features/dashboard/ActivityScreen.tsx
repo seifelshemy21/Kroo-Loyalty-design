@@ -115,8 +115,8 @@ function ActivityList({
           rotation={90}
         />
       ) : (
-        <Card variant="default" className="p-0 overflow-hidden">
-          <ul className="divide-y divide-[#141214]/10">
+        <Card variant="default" padding="none" className="overflow-hidden">
+          <ul className="divide-y divide-divider">
             {filtered.map((item) => (
               <li
                 key={item.id}

@@ -4,10 +4,10 @@ import { Modal } from '../../components/ui/Modal';
 import { formatCurrencyEgp, formatDateShort } from '../../lib/formatters';
 import type { InvoiceRecord } from '../../types/api';
 
-const INV_TONE: Record<InvoiceRecord['status'], 'moss' | 'saffron' | 'umber'> = {
-  paid: 'moss',
-  open: 'saffron',
-  overdue: 'umber',
+const INV_TONE: Record<InvoiceRecord['status'], 'success' | 'warning' | 'error'> = {
+  paid: 'success',
+  open: 'warning',
+  overdue: 'error',
 };
 
 export function InvoiceDetailModal({
@@ -38,7 +38,7 @@ export function InvoiceDetailModal({
             <Badge tone={INV_TONE[invoice.status]}>{invoice.status}</Badge>
           </div>
 
-          <ul className="divide-y divide-[#141214]/10 text-sm">
+          <ul className="divide-y divide-divider text-sm">
             {invoice.lineItems.map((line) => (
               <li
                 key={line.label}
@@ -61,7 +61,7 @@ export function InvoiceDetailModal({
               <span>{formatCurrencyEgp(invoice.subtotalEgp)}</span>
             </div>
             {invoice.discountEgp > 0 && (
-              <div className="flex justify-between text-[#35582a]">
+              <div className="flex justify-between text-status-success-text">
                 <span>{invoice.discountLabel ?? 'Member discount'}</span>
                 <span>-{formatCurrencyEgp(invoice.discountEgp)}</span>
               </div>

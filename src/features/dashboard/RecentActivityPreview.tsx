@@ -30,12 +30,12 @@ export function RecentActivityPreview({
           Your visits and points activity will appear here.
         </p>
       ) : (
-        <ul className="divide-y divide-[#141214]/10">
+        <ul className="divide-y divide-divider">
           {preview.map((item) => (
             <li key={item.id}>
               <Link
                 to={`/activity?category=${item.category}`}
-                className="flex items-center justify-between gap-3 py-2.5 hover:bg-surface-subtle/80 -mx-2 px-2 rounded-[10px] transition-colors"
+                className="flex items-center justify-between gap-3 py-2.5 hover:bg-surface-subtle/80 -mx-2 px-2 rounded-token-md transition-colors"
               >
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-ink truncate">

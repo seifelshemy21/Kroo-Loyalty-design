@@ -87,8 +87,8 @@ export function PointsHistoryTab({
           }}
         />
       ) : (
-        <Card variant="default" className="p-0 overflow-hidden">
-          <ul className="divide-y divide-[#141214]/10">
+        <Card variant="default" padding="none" className="overflow-hidden">
+          <ul className="divide-y divide-divider">
             {filtered.map((item) => (
               <li
                 key={item.id}
@@ -103,7 +103,7 @@ export function PointsHistoryTab({
                     {formatDateTime(item.at)} · {item.branch}
                   </div>
                 </div>
-                <Badge tone={item.kind === 'earned' ? 'moss' : 'umber'} className="tabular-nums shrink-0">
+                <Badge tone={item.kind === 'earned' ? 'success' : 'neutral'} className="tabular-nums shrink-0">
                   {item.points > 0 ? `+${item.points}` : item.points} pts
                 </Badge>
               </li>

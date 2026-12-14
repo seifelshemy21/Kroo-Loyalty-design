@@ -2,19 +2,37 @@
 
 :root {
   /* ==========================================================================
-     1. Official KROO Brand Kit Primitives
+     1. Official KROO Brand Kit Primitives (All 10 approved colors)
      ========================================================================== */
   --kroo-terracotta: #e4562e;
+  --kroo-terracotta-rgb: 228 86 46;
+
   --kroo-burnt-umber: #a52517;
+  --kroo-burnt-umber-rgb: 165 37 23;
+
   --kroo-off-white: #f4f1ed;
+  --kroo-off-white-rgb: 244 241 237;
+
   --kroo-charcoal: #141214;
+  --kroo-charcoal-rgb: 20 18 20;
 
   --kroo-moss: #7ea172;
+  --kroo-moss-rgb: 126 161 114;
+
   --kroo-apricot: #f2a36b;
+  --kroo-apricot-rgb: 242 163 107;
+
   --kroo-mineral: #26547c;
+  --kroo-mineral-rgb: 38 84 124;
+
   --kroo-clay: #ed9494;
+  --kroo-clay-rgb: 237 148 148;
+
   --kroo-saffron: #f6b33c;
+  --kroo-saffron-rgb: 246 179 60;
+
   --kroo-stone: #b9b3ad;
+  --kroo-stone-rgb: 185 179 173;
 
   /* Typography Families */
   --kroo-font: "Red Hat Display", system-ui, -apple-system, sans-serif;
@@ -23,56 +41,99 @@
   --kroo-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* ==========================================================================
-     2. Semantic Surface, Text & Border Tokens
+     2. Semantic Background & Surface Tokens (RGB channels + resolved aliases)
      ========================================================================== */
-  --bg-canvas: var(--kroo-off-white);
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #faf8f5;
-  --bg-surface-muted: #ece7e1;
-  --bg-surface-tint: #f8ebe5;
-  --bg-surface-dark: var(--kroo-charcoal);
-  --bg-surface-dark-elevated: #211e21;
+  --bg-canvas-rgb: 244 241 237;           /* #f4f1ed · Official Off-white */
+  --bg-stage-rgb: 231 226 220;            /* #e7e2dc · Constrained lab stage */
+  --bg-surface-rgb: 255 255 255;          /* #ffffff · Primary card surface */
+  --bg-surface-subtle-rgb: 250 248 245;   /* #faf8f5 · Quiet nested/illustration surface */
+  --bg-surface-muted-rgb: 236 231 225;    /* #ece7e1 · Muted controls & tracks */
+  --bg-surface-muted-hover-rgb: 226 220 212; /* #e2dcd4 · Muted hover */
+  --bg-surface-tint-rgb: 251 240 236;     /* #fbf0ec · Subtle Terracotta tint */
+  --bg-surface-dark-rgb: 20 18 20;        /* #141214 · Official Charcoal */
+  --bg-surface-dark-elevated-rgb: 34 31 34; /* #221f22 · Dark elevated controls */
 
-  --text-primary: var(--kroo-charcoal);
-  --text-secondary: #534d4a;
-  --text-muted: #635c58;
-  --text-accent: var(--kroo-burnt-umber);
-  --text-on-dark: #f4f1ed;
-  --text-on-terracotta: #ffffff;
-  --text-disabled: #8f8883;
+  --bg-canvas: rgb(var(--bg-canvas-rgb));
+  --bg-stage: rgb(var(--bg-stage-rgb));
+  --bg-surface: rgb(var(--bg-surface-rgb));
+  --bg-surface-subtle: rgb(var(--bg-surface-subtle-rgb));
+  --bg-surface-muted: rgb(var(--bg-surface-muted-rgb));
+  --bg-surface-muted-hover: rgb(var(--bg-surface-muted-hover-rgb));
+  --bg-surface-tint: rgb(var(--bg-surface-tint-rgb));
+  --bg-surface-dark: rgb(var(--bg-surface-dark-rgb));
+  --bg-surface-dark-elevated: rgb(var(--bg-surface-dark-elevated-rgb));
+  --bg-backdrop: rgba(20, 18, 20, 0.54);
 
+  /* ==========================================================================
+     3. Semantic Text & Brand Accent Tokens
+     ========================================================================== */
+  --text-primary-rgb: 20 18 20;           /* #141214 · Charcoal */
+  --text-secondary-rgb: 78 72 69;         /* #4e4845 · High-contrast body copy */
+  --text-muted-rgb: 102 95 91;            /* #665f5b · Accessible metadata (>= 5.5:1) */
+  --text-disabled-rgb: 143 136 131;       /* #8f8883 · Disabled state */
+  --text-accent-rgb: 165 37 23;           /* #a52517 · Burnt Umber (AA/AAA text) */
+  --text-on-dark-rgb: 244 241 237;        /* #f4f1ed · Off-white on Charcoal */
+  --text-on-dark-muted-rgb: 200 194 188;  /* #c8c2bc · Muted text on Charcoal */
+  --text-on-accent-rgb: 255 255 255;      /* #ffffff · White on Burnt Umber / large Terracotta */
+
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --text-muted: rgb(var(--text-muted-rgb));
+  --text-disabled: rgb(var(--text-disabled-rgb));
+  --text-accent: rgb(var(--text-accent-rgb));
+  --text-on-dark: rgb(var(--text-on-dark-rgb));
+  --text-on-dark-muted: rgb(var(--text-on-dark-muted-rgb));
+  --text-on-accent: rgb(var(--text-on-accent-rgb));
+
+  --accent-primary-rgb: var(--kroo-terracotta-rgb);
+  --accent-strong-rgb: var(--kroo-burnt-umber-rgb);
+  --accent-strong-hover-rgb: 139 31 19;   /* #8b1f13 · Primary CTA hover */
+
+  --accent-primary: rgb(var(--accent-primary-rgb));
+  --accent-strong: rgb(var(--accent-strong-rgb));
+  --accent-strong-hover: rgb(var(--accent-strong-hover-rgb));
+
+  /* ==========================================================================
+     4. Borders, Dividers & Focus Ring
+     ========================================================================== */
   --border-subtle: rgba(20, 18, 20, 0.08);
-  --border-default: rgba(20, 18, 20, 0.13);
-  --border-strong: rgba(20, 18, 20, 0.22);
-  --border-stone: var(--kroo-stone);
+  --border-default: rgba(20, 18, 20, 0.14);
+  --border-strong: rgba(20, 18, 20, 0.24);
   --border-accent: rgba(165, 37, 23, 0.28);
+  --border-on-dark: rgba(244, 241, 237, 0.14);
+  --divider-default: rgba(20, 18, 20, 0.09);
+  --focus-ring-rgb: var(--kroo-terracotta-rgb);
   --focus-ring: rgba(228, 86, 46, 0.35);
 
-  /* Semantic Status Tints */
+  /* ==========================================================================
+     5. Restrained Semantic Status Tokens (Feedback only — never decorative)
+     ========================================================================== */
   --status-success-bg: #eef4ec;
-  --status-success-text: #35582a;
-  --status-success-border: rgba(126, 161, 114, 0.35);
+  --status-success-text: #2f5225;
+  --status-success-border: rgba(126, 161, 114, 0.38);
+  --status-success-solid: #2f5225;
 
-  --status-warning-bg: #fdf5e6;
-  --status-warning-text: #7b4f08;
+  --status-warning-bg: #fdf6e7;
+  --status-warning-text: #784d06;
   --status-warning-border: rgba(246, 179, 60, 0.45);
 
-  --status-info-bg: #ebf1f6;
-  --status-info-text: #1c4263;
+  --status-error-bg: #faecea;
+  --status-error-text: #a52517;
+  --status-error-border: rgba(165, 37, 23, 0.30);
+  --status-error-solid: #a52517;
+
+  --status-info-bg: #edf2f7;
+  --status-info-text: #1d4363;
   --status-info-border: rgba(38, 84, 124, 0.28);
 
-  --status-error-bg: #f9ebe9;
-  --status-error-text: var(--kroo-burnt-umber);
-  --status-error-border: rgba(165, 37, 23, 0.32);
-
-  /* Tier Accent Mapping (Secondary colours as small accents only) */
+  /* Tier Dot Accents (7px semantic indicator only) */
   --tier-visitor: var(--kroo-stone);
   --tier-resident: var(--kroo-apricot);
   --tier-collaborator: var(--kroo-moss);
   --tier-visionary: var(--kroo-mineral);
 
   /* ==========================================================================
-     3. Type Scale
+     6. Type Scale, Spacing, Consolidated Radii & Quiet Elevation
      ========================================================================== */
   --text-xs: 0.75rem;      /* 12px */
   --text-sm: 0.875rem;     /* 14px */
@@ -88,9 +149,6 @@
   --leading-normal: 1.5;
   --leading-relaxed: 1.6;
 
-  /* ==========================================================================
-     4. Spacing Scale (4px base unit)
-     ========================================================================== */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -102,43 +160,30 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* ==========================================================================
-     5. Radii & Borders
-     ========================================================================== */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 26px;
+  /* Consolidated 4-step radius scale + pill */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-pill: 9999px;
 
   --border-width: 1px;
   --border-width-strong: 1.5px;
 
-  /* ==========================================================================
-     6. Editorial Minimal Elevation
-     ========================================================================== */
+  /* Editorial Minimal Elevation */
   --shadow-xs: 0 1px 2px rgba(20, 18, 20, 0.04);
   --shadow-sm: 0 2px 8px rgba(20, 18, 20, 0.05), 0 1px 2px rgba(20, 18, 20, 0.03);
-  --shadow-md: 0 8px 24px rgba(20, 18, 20, 0.07), 0 2px 6px rgba(20, 18, 20, 0.04);
-  --shadow-lg: 0 18px 40px rgba(20, 18, 20, 0.14);
+  --shadow-md: 0 8px 20px rgba(20, 18, 20, 0.07), 0 2px 6px rgba(20, 18, 20, 0.04);
+  --shadow-lg: 0 16px 36px rgba(20, 18, 20, 0.14);
 
   /* ==========================================================================
-     7. Layout, Breakpoints & Motion
+     7. Layout & Motion
      ========================================================================== */
   --sidebar-width: 248px;
   --content-max-width: 1120px;
   --studio-bar-height: 50px;
   --mobile-nav-height: 68px;
 
-  /* Breakpoint Reference:
-     Desktop: 1440px | Laptop: 1280px | Tablet: 768px | Mobile: 390px */
-  --bp-desktop: 1440px;
-  --bp-laptop: 1280px;
-  --bp-tablet: 768px;
-  --bp-mobile: 390px;
-
-  /* Short, functional motion; nothing bouncy */
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
