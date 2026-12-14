@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { AppShell } from '../../components/layout/AppShell';
-// import { Badge } from '../../components/ui/Badge';
+import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { SegmentedControl, TabPanel } from '../../components/ui/SegmentedControl';
 import { RewardsSkeleton } from '../../components/ui/Skeleton';
@@ -43,11 +43,11 @@ function RewardsContent({
           <span className="h-7 w-px bg-[#141214]/10 hidden sm:block" aria-hidden="true" />
         </div>
 
-        {/* <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <Badge tone="neutral" className="tabular-nums">
             {profile.freeDrinksCredit} drinks · {profile.freeHoursCredit}h credits
           </Badge>
-        </div> */}
+        </div>
       </Card>
 
       {/* URL-synced tabs outside padded card for full mobile width */}
