@@ -37,11 +37,7 @@ export function MembershipCardTab({
         variant="charcoal"
         className="p-5 sm:p-6 min-h-[240px] flex flex-col justify-between"
       >
-        <KrooPatternOverlay
-          variant="open"
-          opacity={0.14}
-          style={{ transform: 'scale(1.25)' }}
-        />
+        <KrooPatternOverlay variant="tile" opacity={0.14} />
 
         <div className="relative flex items-start justify-between gap-3">
           <KrooLogo variant="white" height={22} />

@@ -115,16 +115,31 @@ export function KrooPatternOverlay({
   style,
 }: PatternOverlayProps) {
   const [imgFailed, setImgFailed] = useState(false);
-  const src =
-    variant === 'tile'
-      ? '/brand/patterns/Pattern-Alternation-Tile.svg'
-      : '/brand/patterns/Pattern Open.svg';
+
+  if (variant === 'tile') {
+    return (
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'url("/brand/patterns/Pattern-Alternation-Tile.svg")',
+          backgroundRepeat: 'repeat',
+          backgroundSize: '180px 180px',
+          opacity,
+          pointerEvents: 'none',
+          userSelect: 'none',
+          ...style,
+        }}
+      />
+    );
+  }
 
   if (imgFailed) return null;
 
   return (
     <img
-      src={src}
+      src="/brand/patterns/Pattern Open.svg"
       alt=""
       aria-hidden="true"
       onError={() => setImgFailed(true)}
