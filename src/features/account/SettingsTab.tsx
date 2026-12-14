@@ -23,29 +23,24 @@ export function SettingsTab({ onSignOut }: { onSignOut: () => void }) {
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       <Card variant="default" className="p-4 sm:p-5 flex flex-col gap-2">
-        <div className="mb-1">
-          <h2 className="text-base font-bold text-ink">Notification Preferences</h2>
-          <p className="text-xs text-ink-muted mt-0.5">
-            Control local prototype alerts for points activity, room bookings, and statements.
-          </p>
-        </div>
+        <h2 className="text-base font-bold text-ink mb-1">Notifications</h2>
 
         <div className="divide-y divide-[#141214]/10">
           <Switch
-            label="Points & tier updates"
-            description="Notify when check-ins, referrals, or redemptions update your balance"
+            label="Points & tiers"
+            description="Check-ins, referrals, and redemptions"
             checked={pointsAlerts}
             onChange={(v) => togglePref('Points & tier alerts', setPointsAlerts, v)}
           />
           <Switch
-            label="Room booking reminders"
-            description="Reminders before upcoming meeting or focus room sessions"
+            label="Bookings"
+            description="Upcoming room session reminders"
             checked={bookingAlerts}
             onChange={(v) => togglePref('Booking reminders', setBookingAlerts, v)}
           />
           <Switch
-            label="Billing & invoice notices"
-            description="Alerts when new invoices or settled receipts are posted"
+            label="Billing"
+            description="New invoices and payment receipts"
             checked={billingAlerts}
             onChange={(v) => togglePref('Billing notices', setBillingAlerts, v)}
           />
@@ -54,9 +49,9 @@ export function SettingsTab({ onSignOut }: { onSignOut: () => void }) {
 
       <Card variant="subtle" className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div>
-          <h2 className="text-sm font-bold text-ink">Sign out of this device</h2>
+          <h2 className="text-sm font-bold text-ink">Sign out</h2>
           <p className="text-xs text-ink-muted mt-0.5">
-            Ends your active prototype email session and returns to the OTP sign-in screen.
+            Ends your current session on this device.
           </p>
         </div>
         <Button

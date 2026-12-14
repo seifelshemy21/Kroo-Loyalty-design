@@ -58,7 +58,7 @@ export function PointsHistoryTab({
           <Input
             label="Search points history"
             hideLabel
-            placeholder="Search points events"
+            placeholder="Search history"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onClear={() => setQuery('')}
@@ -70,11 +70,11 @@ export function PointsHistoryTab({
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No points transactions"
+          title="No points activity"
           description={
             items.length === 0
-              ? 'Check in with Daily Plus or invite a fellow member to earn your first points.'
-              : 'No transactions matched this filter or search query.'
+              ? 'Earn +2 pts per Daily Plus check-in or referral.'
+              : 'No events matched your filter.'
           }
           actionLabel={query || filter !== 'all' ? 'Reset filters' : 'Browse rewards'}
           onAction={() => {

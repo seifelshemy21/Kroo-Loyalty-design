@@ -53,7 +53,6 @@ function AccountContent({
         <AccountOverviewTab
           profile={profile}
           onOpenCard={() => onTabChange('card')}
-          onSignOut={onSignOut}
         />
       </TabPanel>
 
@@ -103,10 +102,7 @@ export function AccountScreen() {
   const activeProfile = data?.profile ?? cachedData?.profile ?? null;
 
   return (
-    <AppShell
-      title="Account"
-      subtitle="Membership profile, front-desk card & QR, billing, and preferences"
-    >
+    <AppShell title="Account">
       {loading && <AccountSkeleton />}
 
       {!loading && Boolean(error) && (

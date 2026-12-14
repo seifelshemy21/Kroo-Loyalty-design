@@ -77,7 +77,7 @@ export function AuthOtpScreen() {
 
             <h1 className="text-2xl font-bold text-ink">Check your email</h1>
             <p className="text-sm text-ink-secondary">
-              We sent a 6-digit code to <strong className="text-ink">{pendingOtpEmail}</strong>
+              Enter the 6-digit code sent to <strong className="text-ink">{pendingOtpEmail}</strong>
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export function AuthOtpScreen() {
               loading={authLoading}
               disabled={code.length < 6}
             >
-              Verify and sign in
+              Sign in
             </Button>
           </form>
 
@@ -123,7 +123,7 @@ export function AuthOtpScreen() {
               </span>
             ) : (
               <Button variant="ghost" size="sm" onClick={() => void handleResend()}>
-                Resend 6-digit code
+                Resend code
               </Button>
             )}
 

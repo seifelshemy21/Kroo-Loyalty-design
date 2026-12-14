@@ -166,10 +166,7 @@ export function ActivityScreen() {
   };
 
   return (
-    <AppShell
-      title="Activity"
-      subtitle="Chronological history of your visits, points, café orders, and invoices"
-    >
+    <AppShell title="Activity" subtitle="Visits, points, café, and invoices">
       <div className="mb-4">
         <Link
           to="/"

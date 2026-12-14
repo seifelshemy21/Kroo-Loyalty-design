@@ -107,7 +107,7 @@ export function computePerksForPoints(availablePoints: number): {
       title: 'Free drinks',
       category: 'credit',
       redeemChannel: 'in_app',
-      description: 'Add complimentary barista drink credits directly to your member balance.',
+      description: 'Added directly to your drink credit balance.',
       pointsToSpend: spend,
       valueLabel: row
         ? `${drinksCount} free ${drinksCount === 1 ? 'drink' : 'drinks'}`
@@ -121,7 +121,7 @@ export function computePerksForPoints(availablePoints: number): {
       title: 'Free hours',
       category: 'credit',
       redeemChannel: 'in_app',
-      description: 'Add flexible public-area hours directly to your member credit balance.',
+      description: 'Added directly to your public-area hours balance.',
       pointsToSpend: spend,
       valueLabel: row
         ? `${hoursCount} free ${hoursCount === 1 ? 'hour' : 'hours'}`
@@ -135,20 +135,20 @@ export function computePerksForPoints(availablePoints: number): {
       title: 'Public area discount',
       category: 'visit_discount',
       redeemChannel: 'front_desk',
-      description: 'Apply your points to reduce or cover a Public Area visit at the front desk.',
+      description: 'Applied at the front desk during a Public Area visit.',
       pointsToSpend: spend,
       valueLabel: row ? `${publicLabel} visit` : 'Requires at least 1 point',
       numericValue: row ? row.publicAreaPercent : null,
       eligible: spend >= 1,
       ineligibleReason: spend < 1 ? 'Earn at least 1 point to unlock a Public Area discount.' : undefined,
-      deskInstruction: 'Present your Membership Card QR at the front desk during your Public Area visit so staff can link the discount to your active record.',
+      deskInstruction: 'Show your Membership QR at the front desk to apply this discount.',
     },
     {
       perk: 'Room Hours',
       title: 'Room hours discount',
       category: 'visit_discount',
       redeemChannel: 'front_desk',
-      description: 'Apply your points toward a meeting or focus room booking at the front desk.',
+      description: 'Applied at the front desk to meeting or focus rooms.',
       pointsToSpend: spend,
       valueLabel:
         row && roomPercent !== null
@@ -164,7 +164,7 @@ export function computePerksForPoints(availablePoints: number): {
           : spend === 1
             ? 'Room Hours discounts require at least 2 points in one redemption.'
             : undefined,
-      deskInstruction: 'Ask staff at the front desk to apply your Room Hours discount directly to your room booking charge.',
+      deskInstruction: 'Show your Membership QR at the front desk to apply this discount to a room booking.',
     },
   ];
 

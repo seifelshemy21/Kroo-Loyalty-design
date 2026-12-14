@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { GeometricThumb } from '../../components/brand/BrandAssets';
-import { IconArrowRight } from '../../components/icons/Icons';
+import { IconArrowRight, IconChevronRight } from '../../components/icons/Icons';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -20,9 +21,10 @@ export function RewardsCatalogTab({
 }) {
   const { viewportPreset } = useLab();
   const vp = useViewportClasses(viewportPreset);
+  const [matrixOpen, setMatrixOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-5 sm:gap-6">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <div className={vp.grid2}>
         {perks.map((perk) => {
           const thumbVariant =
@@ -67,7 +69,7 @@ export function RewardsCatalogTab({
                   <div className="text-sm font-bold text-ink">{perk.valueLabel}</div>
                   <div className="text-xs text-ink-muted tabular-nums mt-0.5">
                     {perk.pointsToSpend > 0
-                      ? `Uses ${perk.pointsToSpend} pts (max 10 per redemption)`
+                      ? `${perk.pointsToSpend} pts`
                       : perk.ineligibleReason}
                   </div>
                 </div>
@@ -87,94 +89,109 @@ export function RewardsCatalogTab({
         })}
       </div>
 
-      {/* Points Redemption Matrix (1–10 rule) */}
+      {/* Collapsible 1–10 Points Guide (progressive disclosure) */}
       <Card variant="default" className="p-0 overflow-hidden">
-        <div className="px-4 sm:px-5 py-4 border-b border-token-subtle flex items-start sm:items-center justify-between gap-2 flex-wrap">
-          <div>
-            <h2 className="text-base font-bold text-ink">1–10 Points Value Matrix</h2>
-            <p className="text-xs text-ink-muted mt-0.5">
-              Each redemption spends up to 10 available points in one step.
-            </p>
+        <button
+          type="button"
+          aria-expanded={matrixOpen}
+          onClick={() => setMatrixOpen((open) => !open)}
+          className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-surface-subtle transition-colors"
+        >
+          <div className="min-w-0">
+            <div className="text-sm font-bold text-ink">1–10 Points Guide</div>
+            <div className="text-xs text-ink-muted mt-0.5 tabular-nums">
+              {currentSpend > 0
+                ? `Current redemption tier: ${currentSpend} pts`
+                : 'Spend 1 to 10 points per redemption'}
+            </div>
           </div>
-          {currentSpend > 0 && (
-            <Badge tone="terracotta" className="tabular-nums self-start sm:self-center">
-              Current redemption: {currentSpend} pts
-            </Badge>
-          )}
-        </div>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent shrink-0">
+            <span>{matrixOpen ? 'Hide' : 'View'}</span>
+            <IconChevronRight
+              size={15}
+              className={`transition-transform duration-150 ${matrixOpen ? 'rotate-90' : ''}`}
+            />
+          </span>
+        </button>
 
-        {/* Mobile stacked rows — no clipped columns */}
-        <ul className={`${vp.isMobile ? 'divide-y' : 'md:hidden divide-y'} divide-[#141214]/10 tabular-nums`}>
-          {spendMatrix.map((row) => {
-            const highlighted = row.points === currentSpend;
-            return (
-              <li
-                key={row.points}
-                className={`px-4 py-3 ${highlighted ? 'bg-surface-tint' : ''}`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-ink">{row.points} pts</span>
-                    {highlighted && (
-                      <Badge tone="terracotta" className="text-[10px] px-2 py-0.5">
-                        Your tier spend
-                      </Badge>
-                    )}
-                  </div>
-                  <span className="text-xs font-semibold text-ink">
-                    Public Area: {row.publicAreaLabel}
-                  </span>
-                </div>
-                <div className="grid grid-cols-3 gap-2 mt-1.5 text-xs text-ink-secondary">
-                  <div>
-                    <span className="text-ink-muted block text-[11px]">Rooms</span>
-                    <span className="font-semibold text-ink">{row.roomHoursLabel}</span>
-                  </div>
-                  <div>
-                    <span className="text-ink-muted block text-[11px]">Drinks</span>
-                    <span className="font-semibold text-ink">{row.freeDrinksCount}</span>
-                  </div>
-                  <div>
-                    <span className="text-ink-muted block text-[11px]">Hours</span>
-                    <span className="font-semibold text-ink">{row.freeHoursCount}h</span>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Tablet & Desktop full 5-column table */}
-        <div className={`${vp.isMobile ? 'hidden' : 'hidden md:block'} overflow-x-auto`}>
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="bg-surface-subtle text-ink-muted border-b border-token-subtle">
-                <th scope="col" className="py-2.5 px-4 font-semibold">Points</th>
-                <th scope="col" className="py-2.5 px-4 font-semibold">Public Area</th>
-                <th scope="col" className="py-2.5 px-4 font-semibold">Room Hours</th>
-                <th scope="col" className="py-2.5 px-4 font-semibold">Free Drinks</th>
-                <th scope="col" className="py-2.5 px-4 font-semibold">Free Hours</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#141214]/10 tabular-nums">
+        {matrixOpen && (
+          <div className="border-t border-token-subtle">
+            <ul
+              className={`${
+                vp.isMobile ? 'divide-y' : 'md:hidden divide-y'
+              } divide-[#141214]/10 tabular-nums`}
+            >
               {spendMatrix.map((row) => {
                 const highlighted = row.points === currentSpend;
                 return (
-                  <tr
+                  <li
                     key={row.points}
-                    className={highlighted ? 'bg-surface-tint font-semibold text-ink' : 'text-ink-secondary'}
+                    className={`px-4 py-3 ${highlighted ? 'bg-surface-tint' : ''}`}
                   >
-                    <td className="py-2.5 px-4 font-bold text-ink">{row.points} pts</td>
-                    <td className="py-2.5 px-4">{row.publicAreaLabel}</td>
-                    <td className="py-2.5 px-4">{row.roomHoursLabel}</td>
-                    <td className="py-2.5 px-4">{row.freeDrinksCount}</td>
-                    <td className="py-2.5 px-4">{row.freeHoursCount}h</td>
-                  </tr>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-bold text-ink">{row.points} pts</span>
+                        {highlighted && (
+                          <Badge tone="terracotta" className="text-[10px] px-2 py-0.5">
+                            Current
+                          </Badge>
+                        )}
+                      </div>
+                      <span className="text-xs font-semibold text-ink">
+                        Public Area: {row.publicAreaLabel}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 mt-1.5 text-xs text-ink-secondary">
+                      <div>
+                        <span className="text-ink-muted block text-[11px]">Rooms</span>
+                        <span className="font-semibold text-ink">{row.roomHoursLabel}</span>
+                      </div>
+                      <div>
+                        <span className="text-ink-muted block text-[11px]">Drinks</span>
+                        <span className="font-semibold text-ink">{row.freeDrinksCount}</span>
+                      </div>
+                      <div>
+                        <span className="text-ink-muted block text-[11px]">Hours</span>
+                        <span className="font-semibold text-ink">{row.freeHoursCount}h</span>
+                      </div>
+                    </div>
+                  </li>
                 );
               })}
-            </tbody>
-          </table>
-        </div>
+            </ul>
+
+            <div className={`${vp.isMobile ? 'hidden' : 'hidden md:block'} overflow-x-auto`}>
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-surface-subtle text-ink-muted border-b border-token-subtle">
+                    <th scope="col" className="py-2.5 px-4 font-semibold">Points</th>
+                    <th scope="col" className="py-2.5 px-4 font-semibold">Public Area</th>
+                    <th scope="col" className="py-2.5 px-4 font-semibold">Room Hours</th>
+                    <th scope="col" className="py-2.5 px-4 font-semibold">Free Drinks</th>
+                    <th scope="col" className="py-2.5 px-4 font-semibold">Free Hours</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#141214]/10 tabular-nums">
+                  {spendMatrix.map((row) => {
+                    const highlighted = row.points === currentSpend;
+                    return (
+                      <tr
+                        key={row.points}
+                        className={highlighted ? 'bg-surface-tint font-semibold text-ink' : 'text-ink-secondary'}
+                      >
+                        <td className="py-2.5 px-4 font-bold text-ink">{row.points} pts</td>
+                        <td className="py-2.5 px-4">{row.publicAreaLabel}</td>
+                        <td className="py-2.5 px-4">{row.roomHoursLabel}</td>
+                        <td className="py-2.5 px-4">{row.freeDrinksCount}</td>
+                        <td className="py-2.5 px-4">{row.freeHoursCount}h</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </Card>
     </div>
   );

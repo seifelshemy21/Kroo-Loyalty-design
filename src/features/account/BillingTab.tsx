@@ -45,8 +45,8 @@ export function BillingTab({
           </div>
           <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
             {openBalance.openBalance > 0
-              ? `${openBalance.unpaidInvoicesCount} unpaid statement${openBalance.unpaidInvoicesCount === 1 ? '' : 's'}${openBalance.nextDueAt ? ` · Due ${formatDateShort(openBalance.nextDueAt)}` : ''}. Settle via card or Instapay at the branch front desk.`
-              : 'All membership and room invoices are settled.'}
+              ? `${openBalance.unpaidInvoicesCount} open invoice${openBalance.unpaidInvoicesCount === 1 ? '' : 's'}${openBalance.nextDueAt ? ` · Due ${formatDateShort(openBalance.nextDueAt)}` : ''} · Pay by card or Instapay at the front desk.`
+              : 'No balance due.'}
           </p>
         </div>
 

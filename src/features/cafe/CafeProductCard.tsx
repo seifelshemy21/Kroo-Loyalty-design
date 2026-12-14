@@ -1,3 +1,4 @@
+import { IconChevronRight } from '../../components/icons/Icons';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrencyEgp } from '../../lib/formatters';
 import { Link } from '../../lib/router';
@@ -8,6 +9,7 @@ export function CafeProductCard({ product }: { product: CafeProduct }) {
   return (
     <Link
       to={`/cafe/product/${encodeURIComponent(product.id)}`}
+      aria-label={`${product.name}, ${formatCurrencyEgp(product.priceEgp)}`}
       className={[
         'group flex flex-col justify-between gap-2 rounded-[16px] bg-surface border border-token-subtle shadow-token-xs',
         'p-2.5 sm:p-3 min-w-0 hover:border-token-strong hover:shadow-token-sm transition',
@@ -44,9 +46,7 @@ export function CafeProductCard({ product }: { product: CafeProduct }) {
         <span className="text-xs sm:text-sm font-extrabold text-ink tabular-nums truncate">
           {formatCurrencyEgp(product.priceEgp)}
         </span>
-        <span className="text-[11px] font-semibold text-accent shrink-0">
-          Details
-        </span>
+        <IconChevronRight size={14} className="text-accent shrink-0" />
       </div>
     </Link>
   );

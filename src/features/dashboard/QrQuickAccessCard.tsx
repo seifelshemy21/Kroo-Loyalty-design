@@ -13,37 +13,35 @@ export function QrQuickAccessCard({
   onOpenQr: () => void;
 }) {
   return (
-    <Card variant="elevated" className="flex flex-col items-center text-center gap-3">
-      <div className="text-xs font-bold uppercase tracking-wider text-ink-muted">
-        Front-Desk Check-In
+    <Card variant="elevated" className="p-4 sm:p-5 flex flex-col gap-3.5">
+      <div className="flex items-center gap-3.5">
+        <div className="p-1.5 rounded-[12px] bg-surface-subtle border border-token-subtle shrink-0">
+          <QrCodeSvg value={profile.qrCodeURL} size={68} />
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-bold text-ink">Check-In QR</div>
+          <div className="text-xs text-ink-muted mt-0.5 tabular-nums truncate">
+            {profile.memberId} · {profile.branchName}
+          </div>
+          <Link
+            to="/account?tab=card"
+            className="inline-block text-xs font-semibold text-accent hover:underline mt-1"
+          >
+            Card
+          </Link>
+        </div>
       </div>
 
-      <div className="p-2.5 rounded-[14px] bg-surface-subtle border border-token-subtle">
-        <QrCodeSvg value={profile.qrCodeURL} size={118} />
-      </div>
-
-      <div>
-        <div className="text-sm font-bold text-ink tabular-nums">{profile.memberId}</div>
-        <div className="text-xs text-ink-muted mt-0.5">{profile.branchName} branch</div>
-      </div>
-
-      <div className="w-full flex flex-col gap-2 pt-1">
-        <Button
-          variant="primary"
-          size="md"
-          fullWidth
-          leftIcon={<IconQr size={16} />}
-          onClick={onOpenQr}
-        >
-          Show Check-In QR
-        </Button>
-        <Link
-          to="/account?tab=card"
-          className="inline-flex items-center justify-center min-h-[38px] text-xs font-semibold text-accent hover:underline"
-        >
-          Open Membership Card
-        </Link>
-      </div>
+      <Button
+        variant="primary"
+        size="md"
+        fullWidth
+        leftIcon={<IconQr size={16} />}
+        onClick={onOpenQr}
+      >
+        Show QR
+      </Button>
     </Card>
   );
 }

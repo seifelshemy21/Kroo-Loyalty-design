@@ -44,13 +44,13 @@ export function BookingCard({
           <div className="text-xs text-ink-muted mt-0.5 flex items-center gap-1.5">
             <IconMapPin size={13} className="shrink-0" />
             <span>
-              {booking.branch} · Up to {booking.capacity} people
+              {booking.branch} · {booking.capacity} seats
             </span>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2.5 pt-3 border-t border-token-subtle">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-token-subtle">
         <div className="text-xs text-ink-secondary">
           <strong className="tabular-nums text-ink text-sm">
             {formatCurrencyEgp(booking.finalRateEgp)}
@@ -62,6 +62,7 @@ export function BookingCard({
         <Button
           variant="secondary"
           size="sm"
+          className="w-full sm:w-auto shrink-0"
           onClick={() => onSelect(booking)}
         >
           View details

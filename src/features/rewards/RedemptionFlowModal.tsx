@@ -153,17 +153,17 @@ function RedemptionFlowContent({
         <div className="flex flex-col gap-4">
           <div className="p-4 rounded-[14px] bg-surface-subtle border border-token-subtle flex flex-col gap-2.5 text-sm">
             <div className="flex justify-between gap-2">
-              <span className="text-ink-secondary">Reward value</span>
+              <span className="text-ink-secondary">Value</span>
               <strong className="text-ink">{previewData.valueLabel}</strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-ink-secondary">Points to spend (max 10)</span>
+              <span className="text-ink-secondary">Points to spend</span>
               <strong className="text-accent tabular-nums">
                 -{previewData.pointsSpent} pts
               </strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-ink-secondary">Remaining points balance</span>
+              <span className="text-ink-secondary">Remaining balance</span>
               <strong className="text-ink tabular-nums">
                 {currentPoints} → {previewData.pointsLeft} pts
               </strong>
@@ -301,10 +301,10 @@ export function RedemptionFlowModal({
       title={isConfirmed ? 'Redemption confirmed' : perk?.title ?? 'Reward preview'}
       subtitle={
         isConfirmed
-          ? 'Your member balance and points history have been updated.'
+          ? 'Balance updated.'
           : perk?.redeemChannel === 'front_desk'
-            ? 'Front-desk visit reward · Preview only'
-            : 'Review points impact before confirming'
+            ? 'Front-desk reward preview'
+            : 'Preview before confirming'
       }
       maxWidth={500}
     >

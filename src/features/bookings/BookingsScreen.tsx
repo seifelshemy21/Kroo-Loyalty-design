@@ -1,7 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { IconSearch } from '../../components/icons/Icons';
 import { AppShell } from '../../components/layout/AppShell';
-import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { SegmentedControl, TabPanel } from '../../components/ui/SegmentedControl';
 import { BookingsSkeleton } from '../../components/ui/Skeleton';
@@ -62,9 +61,9 @@ function BookingsContent({
   if (bookings.length === 0) {
     return (
       <EmptyState
-        title="No room bookings yet"
-        description="You have no upcoming or previous meeting room bookings. Present your Membership QR at the front desk to reserve a room."
-        actionLabel="Open Membership QR"
+        title="No bookings yet"
+        description="Reserve a meeting or focus room at any KROO branch front desk."
+        actionLabel="Show Membership QR"
         onAction={() => navigate('/account?tab=card')}
         rotation={180}
       />
@@ -72,11 +71,12 @@ function BookingsContent({
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card variant="default" className="p-4 flex items-center justify-between gap-3 flex-wrap">
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <SegmentedControl
           idPrefix={idPrefix}
           ariaLabel="Booking timeline"
+          fullWidthMobile
           value={activeTab}
           onChange={onTabChange}
           options={[
@@ -89,7 +89,7 @@ function BookingsContent({
           <Input
             label="Search bookings"
             hideLabel
-            placeholder="Search room, branch, or ref"
+            placeholder="Search bookings"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onClear={() => setQuery('')}
@@ -97,7 +97,7 @@ function BookingsContent({
             leftIcon={<IconSearch size={15} />}
           />
         </div>
-      </Card>
+      </div>
 
       <TabPanel idPrefix={idPrefix} value="upcoming" activeValue={activeTab}>
         {upcomingFiltered.length === 0 ? (
@@ -172,10 +172,7 @@ export function BookingsScreen() {
   };
 
   return (
-    <AppShell
-      title="Bookings"
-      subtitle="Upcoming and previous room reservations linked to your membership"
-    >
+    <AppShell title="Bookings">
       {loading && <BookingsSkeleton />}
 
       {!loading && Boolean(error) && (

@@ -1,6 +1,5 @@
 import { IconSearch } from '../../components/icons/Icons';
 import { AppShell } from '../../components/layout/AppShell';
-import { Badge } from '../../components/ui/Badge';
 import { Input } from '../../components/ui/Input';
 import { CafeMenuSkeleton } from '../../components/ui/Skeleton';
 import { EmptyState, ErrorState } from '../../components/ui/StateViews';
@@ -44,20 +43,17 @@ function CafeMenuGrid({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="w-full sm:max-w-[300px]">
-          <Input
-            label="Search café menu"
-            hideLabel
-            placeholder="Search coffee, tea, or bakery"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            onClear={() => onSearchChange('')}
-            clearLabel="Clear café search"
-            leftIcon={<IconSearch size={15} />}
-          />
-        </div>
-        <Badge tone="neutral">Illustrative read-only menu</Badge>
+      <div className="w-full sm:max-w-[320px]">
+        <Input
+          label="Search café menu"
+          hideLabel
+          placeholder="Search menu"
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          onClear={() => onSearchChange('')}
+          clearLabel="Clear café search"
+          leftIcon={<IconSearch size={15} />}
+        />
       </div>
 
       <CafeCategoryBar
@@ -68,18 +64,23 @@ function CafeMenuGrid({
 
       {products.length === 0 ? (
         <EmptyState
-          title="No menu items match"
-          description="Try another category or clear your search term to view all KROO café items."
+          title="No items found"
+          description="Try another category or clear your search."
           actionLabel="Show all items"
           onAction={onClearAll}
           rotation={270}
         />
       ) : (
-        <div className={vp.cafeGrid} data-testid="cafe-product-grid">
-          {products.map((product) => (
-            <CafeProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className={vp.cafeGrid} data-testid="cafe-product-grid">
+            {products.map((product) => (
+              <CafeProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          <p className="text-xs text-ink-muted text-center pt-1">
+            Sample digital menu · Order at the KROO café counter.
+          </p>
+        </>
       )}
     </div>
   );

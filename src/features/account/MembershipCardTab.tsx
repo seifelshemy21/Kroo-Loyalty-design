@@ -66,13 +66,10 @@ export function MembershipCardTab({
         </div>
       </Card>
 
-      <Card variant="default" className="p-4 sm:p-5 flex flex-col gap-4">
-        <div>
-          <h2 className="text-base font-bold text-ink">Front-Desk Check-In Pass</h2>
-          <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
-            Show this QR code when entering any KROO branch or when redeeming Public Area and Room Hours discounts at the front desk.
-          </p>
-        </div>
+      <Card variant="default" className="p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+          Scan at the front desk for branch check-in and visit discounts.
+        </p>
 
         <div className="flex flex-col sm:flex-row gap-2.5">
           <Button

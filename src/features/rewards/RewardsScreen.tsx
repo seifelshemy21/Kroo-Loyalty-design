@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { AppShell } from '../../components/layout/AppShell';
-import { Badge, TierBadge } from '../../components/ui/Badge';
+import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { SegmentedControl, TabPanel } from '../../components/ui/SegmentedControl';
 import { RewardsSkeleton } from '../../components/ui/Skeleton';
@@ -35,13 +35,13 @@ function RewardsContent({
       <Card variant="default" className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center justify-between sm:justify-start gap-3">
           <div>
-            <div className="text-xs text-ink-muted">Available to redeem</div>
+            <div className="text-xs text-ink-muted">Available</div>
             <div className="text-xl sm:text-2xl font-extrabold text-ink tabular-nums">
               {points.availablePoints} pts
             </div>
           </div>
           <span className="h-7 w-px bg-[#141214]/10 hidden sm:block" aria-hidden="true" />
-          <TierBadge tier={profile.tier.tierName} />
+
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -123,10 +123,7 @@ export function RewardsScreen() {
       : null;
 
   return (
-    <AppShell
-      title="Rewards"
-      subtitle="Redeem loyalty points, inspect points history, and compare KROO tiers"
-    >
+    <AppShell title="Rewards">
       {loading && <RewardsSkeleton />}
 
       {!loading && Boolean(error) && (

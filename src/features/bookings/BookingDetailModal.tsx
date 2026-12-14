@@ -78,7 +78,7 @@ export function BookingDetailModal({
 
           <p className="text-xs text-ink-secondary">
             {booking.notes ??
-              'To update a booking or apply Room Hours points, speak with staff at the branch front desk.'}
+              'To change a booking or apply points, ask the front desk.'}
           </p>
 
           <Button variant="secondary" fullWidth onClick={onClose}>

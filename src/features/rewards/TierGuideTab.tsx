@@ -54,7 +54,7 @@ export function TierGuideTab({
         </Card>
 
         <Card variant="default" className="p-4 sm:p-5 flex flex-col justify-center gap-2.5">
-          <h2 className="text-base font-bold text-ink">How Points Are Earned</h2>
+          <h2 className="text-base font-bold text-ink">Earn points</h2>
           <ul className="text-sm text-ink-secondary flex flex-col gap-2">
             <li className="flex justify-between gap-2">
               <span>Daily Plus check-in</span>
@@ -80,9 +80,9 @@ export function TierGuideTab({
 
       <Card variant="default" className="p-0 overflow-hidden">
         <div className="px-4 sm:px-5 py-4 border-b border-token-subtle">
-          <h2 className="text-base font-bold text-ink">KROO Membership Tiers</h2>
+          <h2 className="text-base font-bold text-ink">Membership Tiers</h2>
           <p className="text-xs text-ink-muted mt-0.5">
-            Tier qualification evaluates both rolling window points and active check-in days.
+            Based on rolling points and active days.
           </p>
         </div>
 

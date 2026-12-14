@@ -5,17 +5,7 @@ import { getInitials } from '../../lib/formatters';
 import { Link } from '../../lib/router';
 import { useNavigate } from '../../lib/routerState';
 import { KrooLogo } from '../brand/BrandAssets';
-import {
-  IconCalendar,
-  IconClose,
-  IconCoffee,
-  IconGift,
-  IconHome,
-  IconMenu,
-  IconSignOut,
-  IconUser,
-} from '../icons/Icons';
-import { SampleDataBanner } from '../ui/StateViews';
+import { IconCalendar, IconClose, IconCoffee, IconGift, IconHome, IconMenu, IconSignOut, IconUser } from '../icons/Icons';
 
 type NavKey = 'home' | 'rewards' | 'cafe' | 'bookings' | 'account';
 
@@ -213,7 +203,6 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <SampleDataBanner label="Sample session" />
             <Link
               to="/account"
               className="inline-flex items-center gap-2 min-h-[44px] py-1 pl-1.5 pr-3 rounded-full bg-surface border border-token-subtle hover:bg-surface-subtle transition-colors"

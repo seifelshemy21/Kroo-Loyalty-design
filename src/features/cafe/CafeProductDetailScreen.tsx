@@ -86,7 +86,7 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
 
           <p className="pt-3 border-t border-token-subtle flex items-center gap-2 text-xs text-ink-muted">
             <IconCoffee size={14} className="shrink-0" />
-            <span>Available to order in person at the KROO café counter.</span>
+            <span>Order at the KROO café counter.</span>
           </p>
         </div>
       </div>
@@ -101,7 +101,7 @@ export function CafeProductDetailScreen({ productId }: { productId: string }) {
   const pageTitle = data?.name ?? cachedData?.name ?? 'Café Item';
 
   return (
-    <AppShell title={pageTitle} subtitle="KROO Café digital menu item">
+    <AppShell title={pageTitle}>
       <div className="mb-4">
         <Link
           to="/cafe"

@@ -9,7 +9,6 @@ import { useHomeData, type HomeDataPayload } from '../../hooks/useHomeData';
 import { getFirstName, getTimeGreeting } from '../../lib/formatters';
 import { useViewportClasses } from '../../lib/responsive';
 import { useNavigate } from '../../lib/routerState';
-import { BenefitsSummaryCard } from './BenefitsSummaryCard';
 import { PointsHeroCard } from './PointsHeroCard';
 import { QrQuickAccessCard } from './QrQuickAccessCard';
 import { QuickActionsCard } from './QuickActionsCard';
@@ -27,17 +26,16 @@ function HomeContent({
   const vp = useViewportClasses(viewportPreset);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <div className={vp.dashboardSplit}>
-        <div className="flex flex-col gap-5 min-w-0">
+        <div className="flex flex-col gap-4 sm:gap-5 min-w-0">
           <PointsHeroCard profile={payload.profile} />
-          <TierSummaryCard tier={payload.profile.tier} />
-          <QuickActionsCard upcomingBookingsCount={payload.upcomingBookingsCount} />
+          <TierSummaryCard profile={payload.profile} />
         </div>
 
-        <div className="flex flex-col gap-5 min-w-0">
+        <div className="flex flex-col gap-4 sm:gap-5 min-w-0">
           <QrQuickAccessCard profile={payload.profile} onOpenQr={onOpenQr} />
-          <BenefitsSummaryCard profile={payload.profile} />
+          <QuickActionsCard upcomingBookingsCount={payload.upcomingBookingsCount} />
         </div>
       </div>
 
@@ -54,9 +52,7 @@ export function HomeScreen() {
 
   const greetingName = getFirstName(me?.fullName ?? 'Member');
   const title = `${getTimeGreeting()}, ${greetingName}`;
-  const subtitle = me
-    ? `${me.branchName} · ${me.email}`
-    : 'Your KROO membership summary';
+  const subtitle = me ? `${me.branchName} branch` : undefined;
 
   const activeProfile = data?.profile ?? cachedData?.profile ?? null;
 
