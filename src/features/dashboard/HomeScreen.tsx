@@ -11,7 +11,6 @@ import { useViewportClasses } from '../../lib/responsive';
 import { useNavigate } from '../../lib/routerState';
 import { PointsHeroCard } from './PointsHeroCard';
 import { QrQuickAccessCard } from './QrQuickAccessCard';
-import { QuickActionsCard } from './QuickActionsCard';
 import { RecentActivityPreview } from './RecentActivityPreview';
 import { TierSummaryCard } from './TierSummaryCard';
 
@@ -35,7 +34,6 @@ function HomeContent({
 
         <div className="flex flex-col gap-4 sm:gap-5 min-w-0">
           <QrQuickAccessCard profile={payload.profile} onOpenQr={onOpenQr} />
-          <QuickActionsCard upcomingBookingsCount={payload.upcomingBookingsCount} />
         </div>
       </div>
 

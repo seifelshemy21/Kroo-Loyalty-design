@@ -1,10 +1,8 @@
-import { useState } from 'react';
 import {
   KrooLogo,
   KrooPatternOverlay,
-  QrCodeSvg,
 } from '../../components/brand/BrandAssets';
-import { IconCheck, IconCopy, IconQr } from '../../components/icons/Icons';
+import { IconQr } from '../../components/icons/Icons';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -21,15 +19,6 @@ export function MembershipCardTab({
 }) {
   const { viewportPreset } = useLab();
   const vp = useViewportClasses(viewportPreset);
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(profile.memberId);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <div className={vp.grid2}>
@@ -60,34 +49,16 @@ export function MembershipCardTab({
             </div>
           </div>
 
-          <div className="p-2.5 rounded-[14px] bg-white self-center sm:self-end shrink-0 shadow-token-sm">
-            <QrCodeSvg value={profile.qrCodeURL} size={112} />
+          <div className="p-2.5 rounded-[14px]  self-center sm:self-end shrink-0 shadow-token-sm">
+            <Button
+              variant="primary"
+              fullWidth
+              leftIcon={<IconQr size={16} />}
+              onClick={onOpenFullQr}
+            >
+              Open Full-Screen QR
+            </Button>
           </div>
-        </div>
-      </Card>
-
-      <Card variant="default" className="p-4 sm:p-5 flex flex-col justify-between gap-4">
-        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-          Scan at the front desk for branch check-in and visit discounts.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-2.5">
-          <Button
-            variant="primary"
-            fullWidth
-            leftIcon={<IconQr size={16} />}
-            onClick={onOpenFullQr}
-          >
-            Open Full-Screen QR
-          </Button>
-          <Button
-            variant="secondary"
-            fullWidth
-            leftIcon={copied ? <IconCheck size={15} /> : <IconCopy size={15} />}
-            onClick={handleCopy}
-          >
-            {copied ? 'Copied ID' : 'Copy Member ID'}
-          </Button>
         </div>
       </Card>
     </div>
