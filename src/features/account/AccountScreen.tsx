@@ -50,10 +50,7 @@ function AccountContent({
       </div>
 
       <TabPanel idPrefix={idPrefix} value="overview" activeValue={activeTab}>
-        <AccountOverviewTab
-          profile={profile}
-          onOpenCard={() => onTabChange('card')}
-        />
+        <AccountOverviewTab profile={profile} />
       </TabPanel>
 
       <TabPanel idPrefix={idPrefix} value="card" activeValue={activeTab}>
