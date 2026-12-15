@@ -23,5 +23,3 @@ dist-ssr
 *.sln
 *.sw?
 
-# KROO Brand Kit assets (copyright KROO Creative Collective)
-public/brand/

@@ -7,10 +7,10 @@ interface LogoProps {
 }
 
 const LOGO_FILES: Record<NonNullable<LogoProps['variant']>, string> = {
-  primary: '/brand/logo/Logo Primary.svg',
-  white: '/brand/logo/Logo White.svg',
-  black: '/brand/logo/Logo Black.svg',
-  monochrome: '/brand/logo/Logo Monochrome.svg',
+  primary: '/brand/logo/Logo%20Primary.svg',
+  white: '/brand/logo/Logo%20White.svg',
+  black: '/brand/logo/Logo%20Black.svg',
+  monochrome: '/brand/logo/Logo%20Monochrome.svg',
 };
 
 /**
@@ -24,7 +24,7 @@ export function KrooLogo({ variant = 'primary', height = 24, className }: LogoPr
     return (
       <span
         className={`inline-flex items-center font-extrabold tracking-tight select-none ${
-          variant === 'white' ? 'text-white' : 'text-ink'
+          variant === 'white' ? 'text-on-accent' : 'text-ink'
         } ${className ?? ''}`}
         style={{ fontSize: Math.max(16, Math.round(height * 0.85)), lineHeight: 1 }}
       >
@@ -57,10 +57,10 @@ interface SymbolProps {
 }
 
 const SYMBOL_FILES: Record<NonNullable<SymbolProps['variant']>, string> = {
-  'full-color': '/brand/symbol/Symbol Full Color.svg',
-  white: '/brand/symbol/Symbol White.svg',
-  terracotta: '/brand/symbol/Symbol Terracotta.svg',
-  black: '/brand/symbol/Symbol Black.svg',
+  'full-color': '/brand/symbol/Symbol%20Full%20Color.svg',
+  white: '/brand/symbol/Symbol%20White.svg',
+  terracotta: '/brand/symbol/Symbol%20Terracotta.svg',
+  black: '/brand/symbol/Symbol%20Black.svg',
 };
 
 /**
@@ -74,7 +74,7 @@ export function KrooSymbol({ variant = 'full-color', size = 28, className }: Sym
       <span
         aria-label="KROO"
         className={`inline-flex items-center justify-center rounded-full font-extrabold text-[10px] select-none ${
-          variant === 'white' ? 'bg-white text-ink' : 'bg-brand-terracotta text-white'
+          variant === 'white' ? 'bg-surface text-ink' : 'bg-brand-terracotta text-on-accent'
         } ${className ?? ''}`}
         style={{ width: size, height: size }}
       >
@@ -103,6 +103,8 @@ export function KrooSymbol({ variant = 'full-color', size = 28, className }: Sym
 interface PatternOverlayProps {
   variant?: 'open' | 'tile';
   opacity?: number;
+  backgroundSize?: string;
+  className?: string;
   style?: CSSProperties;
 }
 
@@ -112,6 +114,8 @@ interface PatternOverlayProps {
 export function KrooPatternOverlay({
   variant = 'open',
   opacity = 0.24,
+  backgroundSize = '160px 224px',
+  className,
   style,
 }: PatternOverlayProps) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -120,12 +124,13 @@ export function KrooPatternOverlay({
     return (
       <div
         aria-hidden="true"
+        className={className}
         style={{
           position: 'absolute',
           inset: 0,
           backgroundImage: 'url("/brand/patterns/Pattern-Alternation-Tile.svg")',
           backgroundRepeat: 'repeat',
-          backgroundSize: '180px 180px',
+          backgroundSize,
           opacity,
           pointerEvents: 'none',
           userSelect: 'none',
@@ -139,9 +144,10 @@ export function KrooPatternOverlay({
 
   return (
     <img
-      src="/brand/patterns/Pattern Open.svg"
+      src="/brand/patterns/Pattern%20Open.svg"
       alt=""
       aria-hidden="true"
+      className={className}
       onError={() => setImgFailed(true)}
       style={{
         position: 'absolute',
@@ -250,9 +256,10 @@ export function QrCodeSvg({
       viewBox={`-2 -2 ${grid + 4} ${grid + 4}`}
       role="img"
       aria-label="Member check-in QR code"
+      className="max-w-full h-auto"
       style={{
         backgroundColor: 'var(--bg-surface)',
-        borderRadius: 12,
+        borderRadius: 'var(--radius-md)',
       }}
     >
       <rect x="-2" y="-2" width={grid + 4} height={grid + 4} fill="var(--bg-surface)" />
@@ -294,7 +301,7 @@ export function GeometricThumb({
       style={{
         backgroundColor: 'var(--bg-surface-subtle)',
         border: '1px solid var(--border-subtle)',
-        borderRadius: 10,
+        borderRadius: 'var(--radius-md)',
       }}
     >
       {variant === 'drinks' && (

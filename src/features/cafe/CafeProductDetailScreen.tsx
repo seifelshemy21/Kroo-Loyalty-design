@@ -1,20 +1,27 @@
-import { IconArrowLeft, IconCoffee } from '../../components/icons/Icons';
+import { KrooPatternOverlay, KrooSymbol } from '../../components/brand/BrandAssets';
+import { IconArrowLeft } from '../../components/icons/Icons';
 import { AppShell } from '../../components/layout/AppShell';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { CafeProductSkeleton } from '../../components/ui/Skeleton';
 import { EmptyState, ErrorState } from '../../components/ui/StateViews';
+import { useLab } from '../../context/labState';
 import { useCafeProduct } from '../../hooks/useCafeMenu';
 import { formatCurrencyEgp } from '../../lib/formatters';
+import { useViewportClasses } from '../../lib/responsive';
 import { Link } from '../../lib/router';
-import { useNavigate } from '../../lib/routerState';
+import { useLocation, useNavigate } from '../../lib/routerState';
 import type { CafeProduct } from '../../types/cafe';
 import { CafeIllustration } from './CafeIllustration';
 
 function ProductDetailContent({ product }: { product: CafeProduct }) {
+  const { viewportPreset } = useLab();
+  const vp = useViewportClasses(viewportPreset);
+
   return (
-    <Card variant="elevated" className="p-5 sm:p-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <Card variant="elevated" padding="lg">
+      <KrooPatternOverlay variant="open" opacity={0.05} />
+      <div className={`relative ${vp.detailGrid}`}>
         <CafeIllustration
           type={product.illustrationType}
           tone={product.tone}
@@ -51,7 +58,7 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
                 {product.variations.map((v) => (
                   <li
                     key={v.label}
-                    className="flex items-center justify-between gap-3 py-1.5 px-3 rounded-[10px] bg-surface-subtle border border-token-subtle"
+                    className="flex items-center justify-between gap-3 py-1.5 px-3 rounded-token-md bg-surface-subtle border border-token-subtle"
                   >
                     <span className="text-ink-secondary">{v.label}</span>
                     <strong className="text-ink tabular-nums">
@@ -85,7 +92,7 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
           )}
 
           <p className="pt-3 border-t border-token-subtle flex items-center gap-2 text-xs text-ink-muted">
-            <IconCoffee size={14} className="shrink-0" />
+            <KrooSymbol variant="terracotta" size={16} className="shrink-0" />
             <span>Order at the KROO café counter.</span>
           </p>
         </div>
@@ -96,16 +103,18 @@ function ProductDetailContent({ product }: { product: CafeProduct }) {
 
 export function CafeProductDetailScreen({ productId }: { productId: string }) {
   const navigate = useNavigate();
+  const { search } = useLocation();
   const { data, cachedData, loading, error, reload } = useCafeProduct(productId);
 
+  const backToMenuPath = `/cafe${search}`;
   const pageTitle = data?.name ?? cachedData?.name ?? 'Café Item';
 
   return (
     <AppShell title={pageTitle}>
       <div className="mb-4">
         <Link
-          to="/cafe"
-          className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-semibold text-accent hover:underline"
+          to={backToMenuPath}
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-accent hover:underline"
         >
           <IconArrowLeft size={14} />
           <span>Back to Café menu</span>
@@ -130,7 +139,7 @@ export function CafeProductDetailScreen({ productId }: { productId: string }) {
           title="Menu item not found"
           description="This item is no longer listed on the sample café menu."
           actionLabel="Back to Café menu"
-          onAction={() => navigate('/cafe')}
+          onAction={() => navigate(backToMenuPath)}
         />
       )}
 

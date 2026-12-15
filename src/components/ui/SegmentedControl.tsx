@@ -14,6 +14,7 @@ interface SegmentedControlProps<T extends string> {
   ariaLabel?: string;
   idPrefix?: string;
   fullWidthMobile?: boolean;
+  showCountOnMobile?: boolean;
 }
 
 export function SegmentedControl<T extends string>({
@@ -23,6 +24,7 @@ export function SegmentedControl<T extends string>({
   ariaLabel = 'View options',
   idPrefix,
   fullWidthMobile = false,
+  showCountOnMobile = false,
 }: SegmentedControlProps<T>) {
   const autoPrefix = useId();
   const prefix = idPrefix ?? autoPrefix;
@@ -81,7 +83,7 @@ export function SegmentedControl<T extends string>({
             aria-controls={`${prefix}-panel-${opt.value}`}
             tabIndex={active ? 0 : -1}
             className={[
-              'min-h-[38px] rounded-full font-semibold whitespace-nowrap transition duration-150 inline-flex items-center justify-center',
+              'min-h-[44px] sm:min-h-[40px] rounded-full font-semibold whitespace-nowrap transition duration-150 inline-flex items-center justify-center',
               fullWidthMobile
                 ? isConstrainedMobile
                   ? 'flex-1 px-2 py-1.5 text-xs'
@@ -98,11 +100,11 @@ export function SegmentedControl<T extends string>({
             {typeof opt.count === 'number' && (
               <span
                 className={
-                  fullWidthMobile
+                  fullWidthMobile && !showCountOnMobile
                     ? isConstrainedMobile
                       ? 'hidden'
-                      : 'hidden sm:inline ml-1'
-                    : 'ml-1'
+                      : 'hidden sm:inline ml-1 tabular-nums'
+                    : 'ml-1 tabular-nums'
                 }
               >
                 ({opt.count})
@@ -171,7 +173,7 @@ export function FilterPills<T extends string>({
             type="button"
             aria-pressed={active}
             className={[
-              'min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition duration-150 whitespace-nowrap shrink-0',
+              'min-h-[44px] sm:min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition duration-150 whitespace-nowrap shrink-0',
               active
                 ? 'bg-surface-dark text-on-dark border-surface-dark'
                 : 'bg-surface text-ink-secondary border-token-default hover:border-token-strong hover:text-ink',

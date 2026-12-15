@@ -29,7 +29,7 @@ export function TierSummaryCard({ profile }: { profile: MemberProfileResponse })
 
         <Link
           to="/rewards?tab=tiers"
-          className="inline-flex items-center gap-1 min-h-[32px] text-xs font-semibold text-accent hover:underline"
+          className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px] -my-1.5 text-xs font-semibold text-accent hover:underline"
         >
           <span>Tier details</span>
           <IconChevronRight size={14} />
@@ -39,9 +39,11 @@ export function TierSummaryCard({ profile }: { profile: MemberProfileResponse })
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-semibold text-ink">
-            {tier.nextTier ? `${tier.pointsRemaining} pts to ${tier.nextTier}` : 'Top tier active'}
+            {tier.nextTier
+              ? `Tier progress · ${tier.pointsRemaining} pts to ${tier.nextTier}`
+              : 'Tier progress · Top tier active'}
           </span>
-          <span className="text-ink-muted tabular-nums">{pct}%</span>
+          <span className="text-ink-muted tabular-nums font-medium">{pct}%</span>
         </div>
 
         <ProgressBar
@@ -52,22 +54,25 @@ export function TierSummaryCard({ profile }: { profile: MemberProfileResponse })
         />
 
         <div className="text-xs text-ink-muted tabular-nums">
-          {tier.pointsEarnedInWindow}/{target} pts
+          {tier.pointsEarnedInWindow}/{target} pts earned
           {tier.requiredActiveDaysForNextTier
-            ? ` · ${tier.activeDaysInWindow}/${tier.requiredActiveDaysForNextTier} days`
+            ? ` · ${tier.activeDaysInWindow}/${tier.requiredActiveDaysForNextTier} active days`
             : ''}
-          {tier.windowDays ? ` · ${tier.windowDays}d` : ''}
+          {tier.windowDays ? ` · ${tier.windowDays}-day window` : ''}
         </div>
       </div>
 
       {(activePlan || hourPkg) && (
-        <div className="pt-2.5 border-t border-token-subtle flex flex-wrap gap-2">
-          {activePlan && <Badge tone="neutral">{activePlan.name}</Badge>}
-          {hourPkg && (
-            <Badge tone="neutral">
-              {hourPkg.name}: {hourPkg.hoursRemaining}h left
-            </Badge>
-          )}
+        <div className="pt-2.5 border-t border-token-subtle flex flex-col gap-2">
+          <span className="text-xs font-semibold text-ink-muted">Active plans &amp; packs</span>
+          <div className="flex flex-wrap gap-2">
+            {activePlan && <Badge tone="neutral">{activePlan.name}</Badge>}
+            {hourPkg && (
+              <Badge tone="neutral">
+                {hourPkg.name}: {hourPkg.hoursRemaining}h left
+              </Badge>
+            )}
+          </div>
         </div>
       )}
     </Card>

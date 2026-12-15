@@ -39,5 +39,13 @@ export function useViewportClasses(preset: ViewportPreset) {
       isMobile || isTablet
         ? 'grid grid-cols-1 gap-5 items-start'
         : 'grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_316px]',
+
+    stackRow: isMobile
+      ? 'flex flex-col gap-2.5'
+      : 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5',
+
+    detailGrid: isMobile
+      ? 'grid grid-cols-1 gap-5 items-start'
+      : 'grid grid-cols-1 md:grid-cols-2 gap-6 items-start',
   };
 }

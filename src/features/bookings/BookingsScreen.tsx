@@ -77,6 +77,7 @@ function BookingsContent({
           idPrefix={idPrefix}
           ariaLabel="Booking timeline"
           fullWidthMobile
+          showCountOnMobile
           value={activeTab}
           onChange={onTabChange}
           options={[
@@ -120,6 +121,16 @@ function BookingsContent({
                   ? () => onTabChange('previous')
                   : undefined
             }
+            secondaryActionLabel={
+              q && previousFiltered.length > 0
+                ? `View ${previousFiltered.length} in Previous`
+                : undefined
+            }
+            onSecondaryAction={
+              q && previousFiltered.length > 0
+                ? () => onTabChange('previous')
+                : undefined
+            }
             rotation={180}
           />
         ) : (
@@ -142,6 +153,16 @@ function BookingsContent({
             }
             actionLabel={q ? 'Clear search' : undefined}
             onAction={q ? () => setQuery('') : undefined}
+            secondaryActionLabel={
+              q && upcomingFiltered.length > 0
+                ? `View ${upcomingFiltered.length} in Upcoming`
+                : undefined
+            }
+            onSecondaryAction={
+              q && upcomingFiltered.length > 0
+                ? () => onTabChange('upcoming')
+                : undefined
+            }
             rotation={90}
           />
         ) : (

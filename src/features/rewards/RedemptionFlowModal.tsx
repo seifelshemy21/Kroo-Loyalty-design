@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GeometricThumb } from '../../components/brand/BrandAssets';
 import { IconQr } from '../../components/icons/Icons';
 import { AlertBanner } from '../../components/ui/AlertBanner';
@@ -8,6 +8,7 @@ import { Modal } from '../../components/ui/Modal';
 import { SkeletonBlock } from '../../components/ui/Skeleton';
 import { useLab } from '../../context/labState';
 import { formatDateTime } from '../../lib/formatters';
+import { useViewportClasses } from '../../lib/responsive';
 import { useNavigate } from '../../lib/routerState';
 import { KrooApiError, type PointsPerkOption, type RedeemPointsResponse } from '../../types/api';
 
@@ -31,31 +32,45 @@ function RedemptionFlowContent({
   onPreview,
   onConfirm,
   onViewHistory,
+  onConfirmingChange,
   onConfirmed,
 }: Omit<RedemptionFlowModalProps, 'perk'> & {
   perk: PointsPerkOption;
+  onConfirmingChange: (busy: boolean) => void;
   onConfirmed: () => void;
 }) {
-  const { showToast } = useLab();
+  const { showToast, viewportPreset } = useLab();
+  const vp = useViewportClasses(viewportPreset);
   const navigate = useNavigate();
 
+  // Freeze initial perk & balance snapshot for the active modal session so
+  // refreshing balances after confirmation does not overwrite or flash ineligible errors.
+  const [snapshot] = useState(() => ({
+    perk,
+    points: currentPoints,
+    drinks: currentDrinks,
+    hours: currentHours,
+  }));
+
+  const activePerk = snapshot.perk;
   const [settled, setSettled] = useState<{
     perkCode: string;
     data: RedeemPointsResponse | null;
     error: string | null;
   }>({ perkCode: '', data: null, error: null });
 
+  const submittingRef = useRef(false);
   const [confirming, setConfirming] = useState(false);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<RedeemPointsResponse | null>(null);
 
   useEffect(() => {
-    if (!perk.eligible) return;
+    if (!activePerk.eligible || confirmed) return;
     let cancelled = false;
-    onPreview(perk.perk)
+    onPreview(activePerk.perk)
       .then((res) => {
         if (!cancelled) {
-          setSettled({ perkCode: perk.perk, data: res, error: null });
+          setSettled({ perkCode: activePerk.perk, data: res, error: null });
         }
       })
       .catch((err: unknown) => {
@@ -64,24 +79,28 @@ function RedemptionFlowContent({
             err instanceof KrooApiError
               ? err.error
               : 'Could not calculate redemption preview right now.';
-          setSettled({ perkCode: perk.perk, data: null, error: msg });
+          setSettled({ perkCode: activePerk.perk, data: null, error: msg });
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [onPreview, perk.eligible, perk.perk]);
+  }, [activePerk.eligible, activePerk.perk, confirmed, onPreview]);
 
-  const previewLoading = perk.eligible && settled.perkCode !== perk.perk;
+  const previewLoading =
+    activePerk.eligible && !confirmed && settled.perkCode !== activePerk.perk;
   const previewData = previewLoading ? null : settled.data;
   const previewError = previewLoading ? null : settled.error;
 
   const handleConfirm = async () => {
+    if (submittingRef.current || confirmed) return;
+    submittingRef.current = true;
     setConfirming(true);
+    onConfirmingChange(true);
     setConfirmError(null);
     try {
-      const res = await onConfirm(perk.perk);
+      const res = await onConfirm(activePerk.perk);
       setConfirmed(res);
       onConfirmed();
       showToast(`Redeemed ${res.pointsSpent} pts for ${res.valueLabel}`);
@@ -93,18 +112,27 @@ function RedemptionFlowContent({
       setConfirmError(msg);
       showToast(msg, 'error');
     } finally {
+      submittingRef.current = false;
       setConfirming(false);
+      onConfirmingChange(false);
     }
   };
 
   const thumbVariant =
-    perk.perk === 'All Drinks'
+    activePerk.perk === 'All Drinks'
       ? 'drinks'
-      : perk.perk === 'Free Hours'
+      : activePerk.perk === 'Free Hours'
         ? 'hours'
-        : perk.perk === 'Public Area'
+        : activePerk.perk === 'Public Area'
           ? 'public'
           : 'room';
+
+  const nextActionNote =
+    confirmed?.perk === 'All Drinks'
+      ? 'Your free drink credits are now in your account balance for café counter purchases.'
+      : confirmed?.perk === 'Free Hours'
+        ? 'Your free hours are now in your account balance for public area access.'
+        : null;
 
   return (
     <div className="flex flex-col gap-4">
@@ -112,24 +140,30 @@ function RedemptionFlowContent({
         <div className="w-20 h-14 shrink-0">
           <GeometricThumb
             variant={thumbVariant}
-            tone={perk.redeemChannel === 'in_app' ? 'accent' : 'neutral'}
+            tone={activePerk.redeemChannel === 'in_app' ? 'accent' : 'neutral'}
           />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-bold text-ink">{perk.title}</span>
-            <Badge tone="neutral">
-              {perk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
+            <span className="text-sm font-bold text-ink">{activePerk.title}</span>
+            <Badge tone={activePerk.redeemChannel === 'in_app' ? 'accent' : 'info'}>
+              {activePerk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
             </Badge>
           </div>
-          <div className="text-xs text-ink-secondary mt-0.5">{perk.description}</div>
+          <div className="text-xs text-ink-secondary mt-0.5">{activePerk.description}</div>
         </div>
       </div>
 
-      {!perk.eligible && (
-        <AlertBanner tone="error">
-          {perk.ineligibleReason ?? 'You do not have enough points for this reward yet.'}
-        </AlertBanner>
+      {!activePerk.eligible && !confirmed && (
+        <div className="flex flex-col gap-3">
+          <AlertBanner tone="error">
+            {activePerk.ineligibleReason ??
+              'You do not have enough points for this reward yet.'}
+          </AlertBanner>
+          <Button variant="secondary" fullWidth onClick={onClose}>
+            Close
+          </Button>
+        </div>
       )}
 
       {previewLoading && (
@@ -140,16 +174,29 @@ function RedemptionFlowContent({
         </div>
       )}
 
-      {perk.eligible && previewError && (
-        <AlertBanner tone="error">{previewError}</AlertBanner>
+      {activePerk.eligible && previewError && !confirmed && (
+        <div className="flex flex-col gap-3">
+          <AlertBanner tone="error">{previewError}</AlertBanner>
+          <Button variant="secondary" fullWidth onClick={onClose}>
+            Close
+          </Button>
+        </div>
       )}
 
-      {perk.eligible && !previewLoading && previewData && !confirmed && (
+      {activePerk.eligible && !previewLoading && previewData && !confirmed && (
         <div className="flex flex-col gap-4">
           <div className="p-4 rounded-token-lg bg-surface-subtle border border-token-subtle flex flex-col gap-2.5 text-sm">
             <div className="flex justify-between gap-2">
-              <span className="text-ink-secondary">Value</span>
-              <strong className="text-ink">{previewData.valueLabel}</strong>
+              <span className="text-ink-secondary">Reward</span>
+              <strong className="text-ink text-right">{previewData.valueLabel}</strong>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-ink-secondary">Redemption method</span>
+              <span className="text-ink font-semibold text-right">
+                {activePerk.redeemChannel === 'in_app'
+                  ? 'Instant in-app credit'
+                  : 'Front desk via Membership QR'}
+              </span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-ink-secondary">Points to spend</span>
@@ -160,44 +207,48 @@ function RedemptionFlowContent({
             <div className="flex justify-between gap-2">
               <span className="text-ink-secondary">Remaining balance</span>
               <strong className="text-ink tabular-nums">
-                {currentPoints} → {previewData.pointsLeft} pts
+                {snapshot.points} → {previewData.pointsLeft} pts
               </strong>
             </div>
 
-            {perk.perk === 'All Drinks' && (
+            {activePerk.perk === 'All Drinks' && (
               <div className="flex justify-between gap-2 pt-2 border-t border-token-subtle">
                 <span className="text-ink-secondary">Free drinks credit</span>
                 <strong className="text-status-success-text tabular-nums">
-                  {currentDrinks} → {previewData.freeDrinksCredit}
+                  {snapshot.drinks} → {previewData.freeDrinksCredit}
                 </strong>
               </div>
             )}
 
-            {perk.perk === 'Free Hours' && (
+            {activePerk.perk === 'Free Hours' && (
               <div className="flex justify-between gap-2 pt-2 border-t border-token-subtle">
                 <span className="text-ink-secondary">Free hours credit</span>
                 <strong className="text-status-success-text tabular-nums">
-                  {currentHours}h → {previewData.freeHoursCredit}h
+                  {snapshot.hours}h → {previewData.freeHoursCredit}h
                 </strong>
               </div>
             )}
           </div>
 
-          {perk.redeemChannel === 'front_desk' && (
+          {activePerk.redeemChannel === 'front_desk' && (
             <AlertBanner tone="info" icon={null}>
               <strong>Front-desk check-in required:</strong>{' '}
-              {perk.deskInstruction ??
+              {activePerk.deskInstruction ??
                 'Present your Membership Card QR at the branch front desk so staff can link this discount to your active visit.'}
             </AlertBanner>
           )}
 
           {confirmError && <AlertBanner tone="error">{confirmError}</AlertBanner>}
 
-          <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
+          <div
+            className={`flex gap-2.5 pt-1 ${
+              vp.isMobile ? 'flex-col-reverse' : 'flex-col-reverse sm:flex-row'
+            }`}
+          >
             <Button variant="secondary" fullWidth onClick={onClose} disabled={confirming}>
               Cancel
             </Button>
-            {perk.redeemChannel === 'in_app' ? (
+            {activePerk.redeemChannel === 'in_app' ? (
               <Button
                 variant="primary"
                 fullWidth
@@ -225,10 +276,7 @@ function RedemptionFlowContent({
 
       {confirmed && (
         <div className="flex flex-col gap-4">
-          <AlertBanner
-            tone="success"
-            title={`${confirmed.valueLabel} added`}
-          >
+          <AlertBanner tone="success" title={`${confirmed.valueLabel} added`}>
             <div className="text-xs text-ink-secondary tabular-nums">
               New balance: {confirmed.pointsLeft} pts · Transaction {confirmed.transactionId}
             </div>
@@ -237,9 +285,16 @@ function RedemptionFlowContent({
                 {formatDateTime(confirmed.redeemedAt)}
               </div>
             )}
+            {nextActionNote && (
+              <p className="text-xs text-ink-secondary mt-2">{nextActionNote}</p>
+            )}
           </AlertBanner>
 
-          <div className="flex flex-col sm:flex-row gap-2.5">
+          <div
+            className={`flex gap-2.5 ${
+              vp.isMobile ? 'flex-col' : 'flex-col sm:flex-row'
+            }`}
+          >
             <Button
               variant="secondary"
               fullWidth
@@ -271,9 +326,11 @@ export function RedemptionFlowModal({
   onViewHistory,
 }: RedemptionFlowModalProps) {
   const [confirmedPerkKey, setConfirmedPerkKey] = useState<string | null>(null);
+  const [isConfirming, setIsConfirming] = useState(false);
   const isConfirmed = Boolean(perk && confirmedPerkKey === perk.perk);
 
   const handleClose = () => {
+    if (isConfirming) return;
     setConfirmedPerkKey(null);
     onClose();
   };
@@ -282,6 +339,7 @@ export function RedemptionFlowModal({
     <Modal
       open={Boolean(perk)}
       onClose={handleClose}
+      preventClose={isConfirming}
       title={isConfirmed ? 'Redemption confirmed' : perk?.title ?? 'Reward preview'}
       subtitle={
         isConfirmed
@@ -303,6 +361,7 @@ export function RedemptionFlowModal({
           onPreview={onPreview}
           onConfirm={onConfirm}
           onViewHistory={onViewHistory}
+          onConfirmingChange={setIsConfirming}
           onConfirmed={() => setConfirmedPerkKey(perk.perk)}
         />
       )}

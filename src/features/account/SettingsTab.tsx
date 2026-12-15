@@ -22,7 +22,7 @@ export function SettingsTab({ onSignOut }: { onSignOut: () => void }) {
 
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
-      <Card variant="default" className="p-4 sm:p-5 flex flex-col gap-2">
+      <Card variant="default" className="flex flex-col gap-2">
         <h2 className="text-base font-bold text-ink mb-1">Notifications</h2>
 
         <div className="divide-y divide-divider">
@@ -47,9 +47,9 @@ export function SettingsTab({ onSignOut }: { onSignOut: () => void }) {
         </div>
       </Card>
 
-      <Card variant="subtle" className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <Card variant="subtle" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div>
-          <h2 className="text-sm font-bold text-ink">Sign out</h2>
+          <h2 className="text-base font-bold text-ink">Sign out</h2>
           <p className="text-xs text-ink-muted mt-0.5">
             Ends your current session on this device.
           </p>

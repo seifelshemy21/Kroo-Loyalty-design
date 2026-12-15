@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { KrooLogo } from '../../components/brand/BrandAssets';
+import { KrooLogo, KrooPatternOverlay } from '../../components/brand/BrandAssets';
 import { IconMail, IconShield } from '../../components/icons/Icons';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -22,9 +22,10 @@ export function AuthEmailScreen() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-50px)] bg-canvas flex items-center justify-center px-4 sm:px-6 py-10">
-      <Card variant="elevated" className="w-full max-w-[420px] p-6 sm:p-8">
-        <div className="mb-7">
+    <main className="min-h-[calc(100vh-50px)] bg-canvas relative overflow-hidden flex items-center justify-center px-4 sm:px-6 py-10">
+      <KrooPatternOverlay variant="open" opacity={0.08} />
+      <Card variant="elevated" className="relative z-10 w-full max-w-[420px] p-6 sm:p-8">
+        <div className="mb-7 flex items-center justify-between gap-3">
           <KrooLogo variant="primary" height={28} />
         </div>
 

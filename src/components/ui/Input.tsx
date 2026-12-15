@@ -77,7 +77,7 @@ export function Input({
             type="button"
             onClick={onClear}
             aria-label={clearLabel}
-            className="w-8 h-8 -mr-1 rounded-full inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors shrink-0"
+            className="w-10 h-10 -mr-1.5 rounded-full inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors shrink-0"
           >
             <IconClose size={14} />
           </button>

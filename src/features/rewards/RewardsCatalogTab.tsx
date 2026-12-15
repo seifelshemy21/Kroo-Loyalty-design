@@ -22,6 +22,7 @@ export function RewardsCatalogTab({
   const { viewportPreset } = useLab();
   const vp = useViewportClasses(viewportPreset);
   const [matrixOpen, setMatrixOpen] = useState(false);
+  const matrixPanelId = 'kroo-spend-matrix-panel';
 
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
@@ -54,7 +55,7 @@ export function RewardsCatalogTab({
                     <h2 className="text-base font-bold text-ink leading-snug">
                       {perk.title}
                     </h2>
-                    <Badge tone="neutral">
+                    <Badge tone={perk.redeemChannel === 'in_app' ? 'accent' : 'info'}>
                       {perk.redeemChannel === 'in_app' ? 'Instant credit' : 'Front desk'}
                     </Badge>
                   </div>
@@ -64,12 +65,12 @@ export function RewardsCatalogTab({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-token-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className={`pt-3 border-t border-token-subtle ${vp.stackRow}`}>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-ink">{perk.valueLabel}</div>
                   <div className="text-xs text-ink-muted tabular-nums mt-0.5">
-                    {perk.pointsToSpend > 0
-                      ? `${perk.pointsToSpend} pts`
+                    {perk.eligible
+                      ? `Spends ${perk.pointsToSpend} pts`
                       : perk.ineligibleReason}
                   </div>
                 </div>
@@ -94,8 +95,9 @@ export function RewardsCatalogTab({
         <button
           type="button"
           aria-expanded={matrixOpen}
+          aria-controls={matrixPanelId}
           onClick={() => setMatrixOpen((open) => !open)}
-          className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-surface-subtle transition-colors"
+          className="w-full min-h-[44px] px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-surface-subtle transition-colors"
         >
           <div className="min-w-0">
             <div className="text-sm font-bold text-ink">1–10 Points Guide</div>
@@ -115,7 +117,7 @@ export function RewardsCatalogTab({
         </button>
 
         {matrixOpen && (
-          <div className="border-t border-token-subtle">
+          <div id={matrixPanelId} className="border-t border-token-subtle">
             <ul
               className={`${
                 vp.isMobile ? 'divide-y' : 'md:hidden divide-y'

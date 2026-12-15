@@ -29,12 +29,13 @@ function HomeContent({
       <div className={vp.dashboardSplit}>
         <div className="flex flex-col gap-4 sm:gap-5 min-w-0">
           <PointsHeroCard profile={payload.profile} />
-          <TierSummaryCard profile={payload.profile} />
         </div>
-
         <div className="flex flex-col gap-4 sm:gap-5 min-w-0">
           <QrQuickAccessCard profile={payload.profile} onOpenQr={onOpenQr} />
+
         </div>
+
+        <TierSummaryCard profile={payload.profile} />
       </div>
 
       <RecentActivityPreview items={payload.activity} />

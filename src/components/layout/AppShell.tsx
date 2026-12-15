@@ -136,11 +136,10 @@ export function AppShell({
               <Link
                 key={item.key}
                 to={item.to}
-                className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm w-full transition-colors ${
-                  active
-                    ? 'bg-surface-tint text-accent font-semibold'
-                    : 'text-ink-secondary font-medium hover:bg-canvas hover:text-ink'
-                }`}
+                className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm w-full transition-colors ${active
+                  ? 'bg-surface-tint text-accent font-semibold'
+                  : 'text-ink-secondary font-medium hover:bg-canvas hover:text-ink'
+                  }`}
                 aria-current={active ? 'page' : undefined}
               >
                 {active && (
@@ -160,7 +159,7 @@ export function AppShell({
           <button
             type="button"
             onClick={() => void handleSignOut()}
-            className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-ink-muted hover:bg-canvas hover:text-ink w-full text-left transition-colors"
+            className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm font-medium text-ink-muted hover:bg-canvas hover:text-ink w-full text-left transition-colors"
           >
             <IconSignOut size={18} />
             <span>Sign out</span>
@@ -197,7 +196,7 @@ export function AppShell({
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setDrawerOpen(true)}
-              className={`${tabletMenuVisibility} w-11 h-11 rounded-[10px] bg-surface border border-token-subtle items-center justify-center shrink-0`}
+              className={`${tabletMenuVisibility} w-11 h-11 rounded-token-md bg-surface border border-token-subtle items-center justify-center shrink-0`}
             >
               <IconMenu size={18} />
             </button>
@@ -230,11 +229,10 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className={`w-full max-w-[1120px] mx-auto flex-1 outline-none ${
-            isMobilePreset
-              ? 'px-4 pt-4 pb-24'
-              : 'px-4 pt-4 pb-24 md:px-6 md:pt-3 md:pb-12 lg:px-8'
-          }`}
+          className={`w-full max-w-[1120px] mx-auto flex-1 outline-none ${isMobilePreset
+            ? 'px-4 pt-4 pb-28'
+            : 'px-4 pt-4 pb-28 md:px-6 md:pt-3 md:pb-12 lg:px-8'
+            }`}
         >
           {/* Mobile Visible Page Heading */}
           <div className={`${mobileHeaderVisibility} flex-col mb-4`}>
@@ -258,11 +256,10 @@ export function AppShell({
               <Link
                 key={item.key}
                 to={item.to}
-                className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-1 px-0.5 rounded-[10px] text-[11px] transition-colors ${
-                  active
-                    ? 'text-accent font-semibold bg-surface-tint/60'
-                    : 'text-ink-muted font-medium hover:text-ink'
-                }`}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-1 px-0.5 rounded-token-md text-[11px] transition-colors ${active
+                  ? 'text-accent font-semibold bg-surface-tint/60'
+                  : 'text-ink-muted font-medium hover:text-ink'
+                  }`}
                 aria-current={active ? 'page' : undefined}
               >
                 {item.icon({ size: 19 })}
@@ -314,11 +311,10 @@ export function AppShell({
                     key={item.key}
                     to={item.to}
                     onClick={() => setDrawerOpen(false)}
-                    className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm text-left w-full ${
-                      active
-                        ? 'bg-surface-tint text-accent font-semibold'
-                        : 'text-ink-secondary font-medium hover:bg-canvas'
-                    }`}
+                    className={`relative flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm text-left w-full ${active
+                      ? 'bg-surface-tint text-accent font-semibold'
+                      : 'text-ink-secondary font-medium hover:bg-canvas'
+                      }`}
                     aria-current={active ? 'page' : undefined}
                   >
                     {active && (
@@ -337,7 +333,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-ink-muted hover:bg-canvas w-full text-left"
+              className="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-token-md text-sm font-medium text-ink-muted hover:bg-canvas w-full text-left"
             >
               <IconSignOut size={18} />
               <span>Sign out</span>

@@ -82,7 +82,7 @@ function LabWorkspace() {
         <div
           className={`w-full min-h-[calc(100vh-50px)] bg-canvas text-ink relative ${
             isConstrained
-              ? 'rounded-[18px] border border-token-default shadow-token-lg overflow-hidden min-h-[780px] shrink-0'
+              ? 'rounded-token-xl border border-token-default shadow-token-lg overflow-hidden min-h-[780px] shrink-0'
               : ''
           }`}
           style={

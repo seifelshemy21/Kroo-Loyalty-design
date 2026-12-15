@@ -20,15 +20,15 @@ export function QrQuickAccessCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-ink">Check-In QR</div>
+          <div className="text-sm font-semibold text-ink">Membership QR</div>
           <div className="text-xs text-ink-muted mt-0.5 tabular-nums truncate">
             {profile.memberId} · {profile.branchName}
           </div>
           <Link
             to="/account?tab=card"
-            className="inline-block text-xs font-semibold text-accent hover:underline mt-1"
+            className="inline-flex items-center min-h-[44px] sm:min-h-[32px] -my-1.5 text-xs font-semibold text-accent hover:underline mt-0.5"
           >
-            Card
+            View membership card
           </Link>
         </div>
       </div>
@@ -40,7 +40,7 @@ export function QrQuickAccessCard({
         leftIcon={<IconQr size={16} />}
         onClick={onOpenQr}
       >
-        Show QR
+        Show Membership QR
       </Button>
     </Card>
   );

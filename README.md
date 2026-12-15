@@ -2,7 +2,7 @@
 
 Interactive editorial prototype for the **KROO Loyalty** private member portal built with React 19, TypeScript, Vite, and Tailwind CSS.
 
-> **Scope Boundary:** Phase 1 only (`design-lab/`). Do not modify `app/` (reserved for Phase 2 production implementation). No live API or Supabase instance is connected. Private official assets inside `public/brand/` remain git-ignored.
+> **Scope Boundary:** Phase 1 Design Lab (`design-lab/`). Do not modify `app/` (reserved for Phase 2 production implementation). No live API or Supabase instance is connected. Official KROO brand assets inside `public/brand/` are tracked in Git and approved for Design Lab and production builds.
 
 ---
 

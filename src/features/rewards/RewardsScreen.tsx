@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { KrooPatternOverlay, KrooSymbol } from '../../components/brand/BrandAssets';
 import { AppShell } from '../../components/layout/AppShell';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
@@ -34,16 +35,24 @@ function RewardsContent({
       {/* Contextual balance & credits summary */}
       <Card
         variant="default"
-        className="p-4 sm:p-5 flex flex-row items-center justify-between gap-3 flex-wrap"
+        className="flex flex-row items-center justify-between gap-3 flex-wrap"
       >
-        <div>
-          <div className="text-xs text-ink-muted">Available</div>
-          <div className="text-xl sm:text-2xl font-bold text-ink tabular-nums">
-            {points.availablePoints} pts
+        <KrooPatternOverlay
+          variant="open"
+          opacity={0.07}
+          className="mix-blend-multiply"
+        />
+        <div className="relative flex items-center gap-3">
+          <KrooSymbol variant="full-color" size={24} className="shrink-0" />
+          <div>
+            <div className="text-xs font-semibold text-ink-muted">Available points</div>
+            <div className="text-xl sm:text-2xl font-bold text-ink tabular-nums">
+              {points.availablePoints} pts
+            </div>
           </div>
         </div>
 
-        <Badge tone="neutral" className="tabular-nums shrink-0">
+        <Badge tone="neutral" className="relative tabular-nums shrink-0">
           {profile.freeDrinksCredit} drinks · {profile.freeHoursCredit}h credits
         </Badge>
       </Card>

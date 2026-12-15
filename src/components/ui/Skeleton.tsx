@@ -32,7 +32,7 @@ export function HomeSkeleton() {
           <SkeletonBlock width="70%" height={18} />
         </Card>
         <Card variant="default" className="flex flex-col gap-3 items-center">
-          <SkeletonBlock width={116} height={116} radius={12} />
+          <SkeletonBlock width={116} height={116} radius={10} />
           <SkeletonBlock width="60%" height={14} />
           <SkeletonBlock width="100%" height={40} radius={10} />
         </Card>
@@ -56,9 +56,9 @@ export function HomeSkeleton() {
 export function RewardsSkeleton() {
   return (
     <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading rewards">
-      <Card variant="default" className="flex items-center justify-between gap-4">
+      <Card variant="default" className="flex items-center justify-between gap-4 flex-wrap">
         <SkeletonBlock width="40%" height={26} />
-        <SkeletonBlock width={180} height={38} radius={99} />
+        <SkeletonBlock width="100%" height={38} radius={99} className="max-w-[180px]" />
       </Card>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {Array.from({ length: 4 }).map((_, i) => (
@@ -88,7 +88,7 @@ export function CafeMenuSkeleton() {
       <div className={vp.cafeGrid}>
         {Array.from({ length: 6 }).map((_, i) => (
           <Card key={i} variant="default" className="p-2.5 sm:p-3 flex flex-col gap-2.5">
-            <SkeletonBlock width="100%" height={96} radius={12} />
+            <SkeletonBlock width="100%" height={96} radius={10} />
             <SkeletonBlock width="75%" height={15} />
             <SkeletonBlock width="90%" height={12} />
             <SkeletonBlock width="45%" height={16} />
@@ -120,8 +120,8 @@ export function BookingsSkeleton() {
   return (
     <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading bookings">
       <Card variant="default" className="flex justify-between gap-3 flex-wrap">
-        <SkeletonBlock width={220} height={40} radius={99} />
-        <SkeletonBlock width={240} height={44} radius={10} />
+        <SkeletonBlock width="100%" height={40} radius={99} className="max-w-[220px]" />
+        <SkeletonBlock width="100%" height={44} radius={10} className="max-w-[240px]" />
       </Card>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {Array.from({ length: 2 }).map((_, i) => (
@@ -140,7 +140,7 @@ export function BookingsSkeleton() {
 export function AccountSkeleton() {
   return (
     <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading account">
-      <SkeletonBlock width={320} height={44} radius={99} />
+      <SkeletonBlock width="100%" height={44} radius={99} className="max-w-[320px]" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <Card variant="default" className="flex flex-col gap-3">
           <SkeletonBlock width="50%" height={20} />
@@ -162,7 +162,7 @@ export function ActivitySkeleton() {
       <SkeletonBlock width="100%" height={56} radius={16} />
       <Card variant="default" className="flex flex-col gap-3">
         {Array.from({ length: 5 }).map((_, i) => (
-          <SkeletonBlock key={i} width="100%" height={54} radius={12} />
+          <SkeletonBlock key={i} width="100%" height={54} radius={10} />
         ))}
       </Card>
     </div>

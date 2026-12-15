@@ -176,29 +176,62 @@ export function DesignSystemScreen() {
       {/* 3. Brand Marks */}
       <Card variant="default" className="flex flex-col gap-5">
         <h2 className="text-xl font-bold text-ink">3. Official Brand Assets</h2>
-        <div className={vp.grid3}>
-          <div className="p-6 rounded-token-lg bg-canvas border border-token-subtle flex flex-col gap-3 items-start">
-            <KrooLogo variant="primary" height={28} />
+        <div className={vp.grid4}>
+          <div className="p-5 rounded-token-lg bg-canvas border border-token-subtle flex flex-col gap-3 items-start">
+            <KrooLogo variant="primary" height={24} />
             <span className="text-xs text-ink-muted">
               Logo Primary · Light canvas
             </span>
           </div>
 
-          <div className="p-6 rounded-token-lg bg-accent-primary flex flex-col gap-3 items-start">
-            <KrooLogo variant="white" height={28} />
+          <div className="p-5 rounded-token-lg bg-accent-primary flex flex-col gap-3 items-start">
+            <KrooLogo variant="white" height={24} />
             <span className="text-xs font-semibold text-ink">
               Logo White · Terracotta surface
             </span>
           </div>
 
-          <div className="p-6 rounded-token-lg bg-surface-dark flex flex-col gap-3 items-start relative overflow-hidden">
-            <KrooPatternOverlay variant="open" opacity={0.22} />
-            <div className="relative flex items-center gap-3.5">
-              <KrooSymbol variant="white" size={34} />
-              <KrooSymbol variant="full-color" size={34} />
+          <div className="p-5 rounded-token-lg bg-surface border border-token-subtle flex flex-col gap-3 items-start">
+            <KrooLogo variant="black" height={24} />
+            <span className="text-xs text-ink-muted">
+              Logo Black · High contrast
+            </span>
+          </div>
+
+          <div className="p-5 rounded-token-lg bg-surface-subtle border border-token-subtle flex flex-col gap-3 items-start">
+            <KrooLogo variant="monochrome" height={24} />
+            <span className="text-xs text-ink-muted">
+              Logo Monochrome · Print &amp; minimal
+            </span>
+          </div>
+        </div>
+
+        <div className={vp.grid3}>
+          <div className="p-5 rounded-token-lg bg-surface border border-token-subtle flex flex-col gap-3 items-start">
+            <div className="flex items-center gap-3 flex-wrap">
+              <KrooSymbol variant="full-color" size={32} />
+              <KrooSymbol variant="terracotta" size={32} />
+              <KrooSymbol variant="black" size={32} />
+              <span className="p-1.5 rounded-token-sm bg-surface-dark inline-flex">
+                <KrooSymbol variant="white" size={26} />
+              </span>
             </div>
-            <span className="relative text-xs text-on-dark">
-              Symbol &amp; Cropped Pattern
+            <span className="text-xs text-ink-muted">
+              Symbols · Full Color, Terracotta, Black &amp; White
+            </span>
+          </div>
+
+          <div className="p-5 rounded-token-lg bg-canvas border border-token-subtle flex flex-col gap-3 items-start justify-end min-h-[112px] relative overflow-hidden">
+            <KrooPatternOverlay variant="open" opacity={0.28} />
+            <span className="relative text-xs font-semibold text-ink bg-surface/90 px-2.5 py-1 rounded-token-sm border border-token-subtle">
+              Pattern Open · Hero &amp; backdrop
+            </span>
+          </div>
+
+          <div className="p-5 rounded-token-lg bg-surface-dark flex flex-col gap-3 items-start justify-end min-h-[112px] relative overflow-hidden">
+            <KrooPatternOverlay variant="tile" opacity={0.24} />
+            <span className="relative text-xs font-semibold text-on-dark bg-surface-dark/90 px-2.5 py-1 rounded-token-sm border border-on-dark-subtle">
+              Pattern Alternation Tile · Card &amp; QR pass
             </span>
           </div>
         </div>

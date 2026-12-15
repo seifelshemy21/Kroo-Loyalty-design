@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { KrooLogo } from '../../components/brand/BrandAssets';
+import { KrooPatternOverlay } from '../../components/brand/BrandAssets';
 import { IconArrowLeft, IconMail } from '../../components/icons/Icons';
 import { AlertBanner } from '../../components/ui/AlertBanner';
 import { Button } from '../../components/ui/Button';
@@ -52,8 +52,9 @@ export function AuthOtpScreen() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-50px)] bg-canvas flex flex-col items-center justify-center px-4 sm:px-6 py-8">
-      <div className="w-full max-w-[440px] flex flex-col gap-5">
+    <main className="min-h-[calc(100vh-50px)] bg-canvas relative overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 py-8">
+      <KrooPatternOverlay variant="open" opacity={0.08} />
+      <div className="relative z-10 w-full max-w-[440px] flex flex-col gap-5">
         <div className="flex items-center justify-between">
           <Button
             variant="ghost"
@@ -66,13 +67,12 @@ export function AuthOtpScreen() {
           >
             Back
           </Button>
-          <KrooLogo variant="primary" height={22} />
           <span className="w-16" aria-hidden="true" />
         </div>
 
         <Card variant="elevated" className="py-7 px-5 sm:px-6">
           <div className="flex flex-col items-center text-center gap-2.5">
-            <div className="w-12 h-12 rounded-2xl bg-surface-tint text-accent inline-flex items-center justify-center">
+            <div className="w-12 h-12 rounded-token-lg bg-surface-tint text-accent inline-flex items-center justify-center">
               <IconMail size={24} />
             </div>
 
@@ -93,6 +93,7 @@ export function AuthOtpScreen() {
                 setCode(val);
               }}
               disabled={authLoading}
+              error={authError ?? undefined}
             />
 
             {authError && <AlertBanner tone="error">{authError}</AlertBanner>}
@@ -126,7 +127,7 @@ export function AuthOtpScreen() {
                 clearAuthError();
                 navigate('/auth');
               }}
-              className="text-accent font-semibold text-xs min-h-[36px] px-2 hover:underline"
+              className="text-accent font-semibold text-xs min-h-[44px] sm:min-h-[36px] px-3 hover:underline"
             >
               Change email
             </button>

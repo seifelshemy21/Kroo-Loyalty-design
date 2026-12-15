@@ -29,7 +29,7 @@ export function Toast({
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="w-9 h-9 -mr-1.5 rounded-full inline-flex items-center justify-center opacity-85 hover:opacity-100 hover:bg-surface/10 transition-colors shrink-0"
+        className="w-11 h-11 -mr-2 rounded-full inline-flex items-center justify-center opacity-85 hover:opacity-100 hover:bg-surface/10 transition-colors shrink-0"
       >
         <IconClose size={15} />
       </button>

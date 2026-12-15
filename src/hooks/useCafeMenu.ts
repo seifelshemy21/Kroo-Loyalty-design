@@ -20,7 +20,7 @@ export function useCafeMenu(category: CafeCategoryId, search: string) {
       return { categories, products };
     },
     [category, search, dataVersion],
-    `cafe-menu:${category}:${search}`,
+    'cafe-menu',
   );
 }
 

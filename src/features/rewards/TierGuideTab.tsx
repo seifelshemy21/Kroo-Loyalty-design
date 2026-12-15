@@ -1,3 +1,4 @@
+import { KrooPatternOverlay } from '../../components/brand/BrandAssets';
 import { Badge, TierBadge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { ProgressRing } from '../../components/ui/Progress';
@@ -27,16 +28,19 @@ export function TierGuideTab({
       <div className={vp.grid2}>
         <Card
           variant="elevated"
-          className="p-4 sm:p-5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5"
+          className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5"
         >
-          <ProgressRing
-            percent={pct}
-            size={112}
-            strokeWidth={10}
-            centerLabel={`${pct}%`}
-            centerSublabel={tier.nextTier ? `To ${tier.nextTier}` : 'Top tier'}
-          />
-          <div className="min-w-0 flex-1 flex flex-col items-center sm:items-start">
+          <KrooPatternOverlay variant="open" opacity={0.06} />
+          <div className="relative shrink-0">
+            <ProgressRing
+              percent={pct}
+              size={112}
+              strokeWidth={10}
+              centerLabel={`${pct}%`}
+              centerSublabel={tier.nextTier ? `To ${tier.nextTier}` : 'Top tier'}
+            />
+          </div>
+          <div className="relative min-w-0 flex-1 flex flex-col items-center sm:items-start">
             <TierBadge tier={tier.tierName} />
             <h2 className="text-base font-bold text-ink mt-2">
               {tier.nextTier
@@ -44,7 +48,7 @@ export function TierGuideTab({
                 : 'Visionary benefits active'}
             </h2>
             <p className="text-xs text-ink-secondary mt-1 tabular-nums">
-              {tier.pointsEarnedInWindow} / {target} points earned · {tier.activeDaysInWindow}
+              {tier.pointsEarnedInWindow} / {target} qualifying pts earned · {tier.activeDaysInWindow}
               {tier.requiredActiveDaysForNextTier
                 ? ` / ${tier.requiredActiveDaysForNextTier} active days`
                 : ' active days'}
@@ -53,7 +57,7 @@ export function TierGuideTab({
           </div>
         </Card>
 
-        <Card variant="default" className="p-4 sm:p-5 flex flex-col justify-center gap-2.5">
+        <Card variant="default" className="flex flex-col justify-center gap-2.5">
           <h2 className="text-base font-bold text-ink">Earn points</h2>
           <ul className="text-sm text-ink-secondary flex flex-col gap-2">
             <li className="flex justify-between gap-2">

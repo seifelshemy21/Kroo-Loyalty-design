@@ -1,4 +1,4 @@
-import { KrooLogo } from '../../components/brand/BrandAssets';
+import { KrooLogo, KrooPatternOverlay } from '../../components/brand/BrandAssets';
 import {
   IconArrowRight,
   IconMonitor,
@@ -151,7 +151,8 @@ export function DesignReviewScreen() {
   return (
     <main className="max-w-[1180px] mx-auto px-4 sm:px-6 py-8 pb-16 flex flex-col gap-6">
       <Card variant="elevated" className="p-6 sm:p-7">
-        <div className="flex justify-between items-start gap-5 flex-wrap">
+        <KrooPatternOverlay variant="open" opacity={0.08} />
+        <div className="relative flex justify-between items-start gap-5 flex-wrap">
           <div className="flex flex-col gap-3 max-w-[680px]">
             <div className="flex items-center gap-3 flex-wrap">
               <KrooLogo variant="primary" height={28} />
@@ -299,7 +300,7 @@ export function DesignReviewScreen() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setStateOverride(st.id)}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    className={`min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       active
                         ? st.id === 'normal'
                           ? 'bg-surface-dark text-on-dark border-surface-dark'
@@ -336,7 +337,7 @@ export function DesignReviewScreen() {
                 <Link
                   key={screen.to}
                   to={screen.to}
-                  className="rounded-[20px] p-5 bg-surface border border-token-subtle shadow-token-sm hover:border-token-strong hover:shadow-token-md transition flex flex-col justify-between gap-3"
+                  className="rounded-token-xl p-5 bg-surface border border-token-subtle shadow-token-sm hover:border-token-strong hover:shadow-token-md transition flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="text-base font-bold text-ink">{screen.title}</div>

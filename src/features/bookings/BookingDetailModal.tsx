@@ -10,6 +10,12 @@ const STATUS_TONE: Record<BookingRecord['status'], 'success' | 'neutral' | 'erro
   cancelled: 'error',
 };
 
+const STATUS_LABEL: Record<BookingRecord['status'], string> = {
+  confirmed: 'Confirmed',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
+
 export function BookingDetailModal({
   booking,
   onClose,
@@ -17,23 +23,33 @@ export function BookingDetailModal({
   booking: BookingRecord | null;
   onClose: () => void;
 }) {
+  const discountSavedEgp = booking
+    ? Math.max(0, booking.baseRateEgp - booking.finalRateEgp)
+    : 0;
+
   return (
     <Modal
       open={Boolean(booking)}
       onClose={onClose}
       title={booking?.roomName ?? 'Booking details'}
-      subtitle={booking ? `${booking.reference} · ${booking.branch}` : undefined}
+      subtitle={
+        booking
+          ? `${booking.roomCategory} · ${booking.reference} · ${booking.branch}`
+          : undefined
+      }
     >
       {booking && (
         <div className="flex flex-col gap-5">
-          <div className="p-3.5 rounded-[14px] bg-surface-subtle border border-token-subtle flex flex-col gap-3">
-            <div className="flex justify-between gap-2 text-sm">
+          <div className="p-3.5 rounded-token-lg bg-surface-subtle border border-token-subtle flex flex-col gap-3">
+            <div className="flex justify-between gap-2 text-sm items-center">
               <span className="text-ink-secondary">Status</span>
-              <Badge tone={STATUS_TONE[booking.status]}>{booking.status}</Badge>
+              <Badge tone={STATUS_TONE[booking.status]}>
+                {STATUS_LABEL[booking.status]}
+              </Badge>
             </div>
             <div className="flex justify-between gap-2 text-sm">
               <span className="text-ink-secondary">Schedule</span>
-              <strong className="text-ink text-right">
+              <strong className="text-ink text-right tabular-nums">
                 {booking.dateLabel} · {booking.timeRange}
               </strong>
             </div>
@@ -52,8 +68,9 @@ export function BookingDetailModal({
             {booking.tierDiscountPercent > 0 && (
               <div className="flex justify-between gap-2 text-sm">
                 <span className="text-ink-secondary">Member tier discount</span>
-                <span className="tabular-nums text-status-success-text">
+                <span className="tabular-nums text-status-success-text font-semibold">
                   -{booking.tierDiscountPercent}%
+                  {discountSavedEgp > 0 ? ` (-${formatCurrencyEgp(discountSavedEgp)})` : ''}
                 </span>
               </div>
             )}
@@ -76,7 +93,7 @@ export function BookingDetailModal({
             </div>
           </div>
 
-          <p className="text-xs text-ink-secondary">
+          <p className="text-xs text-ink-secondary leading-relaxed">
             {booking.notes ??
               'To change a booking or apply points, ask the front desk.'}
           </p>

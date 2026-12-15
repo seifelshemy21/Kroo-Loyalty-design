@@ -170,7 +170,7 @@ export function ActivityScreen() {
       <div className="mb-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-semibold text-accent hover:underline"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-accent hover:underline"
         >
           <IconArrowLeft size={14} />
           <span>Back to Home</span>

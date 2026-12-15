@@ -1,6 +1,7 @@
 import {
   KrooLogo,
   KrooPatternOverlay,
+  QrCodeSvg,
 } from '../../components/brand/BrandAssets';
 import { IconQr } from '../../components/icons/Icons';
 import { Badge } from '../../components/ui/Badge';
@@ -21,11 +22,11 @@ export function MembershipCardTab({
   const vp = useViewportClasses(viewportPreset);
 
   return (
-    <div className={vp.grid2}>
+    <div className="max-w-[540px]">
       <Card
         variant="charcoal"
         padding="lg"
-        className="min-h-[240px] flex flex-col justify-between"
+        className="min-h-[240px] flex flex-col justify-between gap-5"
       >
         <KrooPatternOverlay variant="tile" opacity={0.14} />
 
@@ -36,23 +37,29 @@ export function MembershipCardTab({
           </Badge>
         </div>
 
-        <div className="relative mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="min-w-0">
+        <div className="relative flex items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 flex-1">
             <div className="text-lg sm:text-xl font-bold text-on-dark truncate">
               {profile.fullName}
             </div>
-            <div className="text-xs text-on-dark-muted mt-1 tabular-nums">
+            <div className="text-xs text-on-dark-muted mt-1 tabular-nums truncate">
               {profile.memberId} · {profile.branchName}
-            </div>
-            <div className="text-xs text-on-dark-muted mt-0.5">
-              {profile.tier.publicAreaDiscountPercent}% Public Area ·{' '}
-              {profile.tier.roomsDiscountPercent}% Rooms
             </div>
           </div>
 
+          <div
+            className={`p-1.5 sm:p-2 rounded-token-md bg-surface border border-token-default shadow-token-sm shrink-0 ${vp.isMobile ? 'w-[84px]' : 'w-[84px] sm:w-[96px]'
+              }`}
+          >
+            <QrCodeSvg value={profile.qrCodeURL} size={96} />
+          </div>
+        </div>
+
+        <div className="relative">
           <Button
             variant="primary"
-            className="w-full sm:w-auto shrink-0"
+            size="md"
+            fullWidth
             leftIcon={<IconQr size={16} />}
             onClick={onOpenFullQr}
           >
