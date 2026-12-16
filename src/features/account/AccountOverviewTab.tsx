@@ -41,14 +41,52 @@ export function AccountOverviewTab({
   const [draft, setDraft] = useState<ProfileDraft>({
     fullName: profile.fullName,
     email: profile.email,
-    phone: '',
+    phone: profile.phone ?? '',
   });
   const [errors, setErrors] = useState<ProfileFormErrors>({});
 
   const activeOverride = overridesByMember[profile.memberId];
   const displayedFullName = activeOverride?.fullName ?? profile.fullName;
   const displayedEmail = activeOverride?.email ?? profile.email;
-  const displayedPhone = activeOverride?.phone ?? '';
+  const displayedPhone = activeOverride?.phone ?? profile.phone ?? '';
+
+  const detailGroups: Array<{
+    title: string;
+    rows: Array<{
+      label: string;
+      value?: string;
+      tabular?: boolean;
+      breakWords?: boolean;
+      fullSpan?: boolean;
+    }>;
+  }> = [
+    {
+      title: 'Contact',
+      rows: [
+        { label: 'Full name', value: displayedFullName, fullSpan: true },
+        { label: 'Email', value: displayedEmail, breakWords: true, fullSpan: true },
+        { label: 'Phone', value: displayedPhone, tabular: true, fullSpan: true },
+      ],
+    },
+    {
+      title: 'Background',
+      rows: [
+        { label: 'Describes as', value: profile.describesAs },
+        { label: 'Occupation', value: profile.occupation },
+        { label: 'University', value: profile.university, fullSpan: true },
+        { label: 'Company', value: profile.company, fullSpan: true },
+      ],
+    },
+    {
+      title: 'Membership',
+      rows: [
+        { label: 'Referred by', value: profile.referredBy },
+        { label: 'Invoicing name', value: profile.invoicingName },
+        { label: 'Member since', value: formatDateShort(profile.memberSince), tabular: true },
+        { label: 'Signed up at', value: profile.signedUpAt },
+      ],
+    },
+  ];
 
   const openEditModal = () => {
     setDraft({
@@ -97,83 +135,75 @@ export function AccountOverviewTab({
     showToast('Profile information updated');
   };
 
+  const layoutGridClass = vp.isMobile
+    ? 'grid grid-cols-1 gap-4 items-start'
+    : vp.isTablet
+      ? 'grid grid-cols-1 gap-5 items-start'
+      : 'grid grid-cols-1 gap-5 items-start lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]';
+
+  const groupGridClass =
+    viewportPreset === 'mobile-sm'
+      ? 'grid grid-cols-1 gap-3.5'
+      : 'grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-5 gap-y-3.5';
+
   return (
     <>
-      <div className={vp.grid2}>
-        <Card variant="default" className="flex flex-col justify-between gap-4">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-start justify-between gap-2.5 flex-wrap">
-              <div className="min-w-0">
-                <h2 className="text-lg font-bold text-ink">{displayedFullName}</h2>
-                <p className="text-xs text-ink-muted mt-0.5 break-all">{displayedEmail}</p>
-              </div>
+      <div className={layoutGridClass}>
+        <Card variant="default" className="flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+              <h2 className="text-base font-bold text-ink">Details</h2>
               <TierBadge tier={profile.tier.tierName} />
             </div>
-
-            <dl className="grid grid-cols-2 gap-3 pt-3 border-t border-token-subtle text-xs sm:text-sm">
-              <div>
-                <dt className="text-ink-muted">Member ID</dt>
-                <dd className="font-bold text-ink tabular-nums mt-0.5">{profile.memberId}</dd>
-              </div>
-              <div>
-                <dt className="text-ink-muted">Branch</dt>
-                <dd className="font-bold text-ink mt-0.5">{profile.branchName}</dd>
-              </div>
-              <div>
-                <dt className="text-ink-muted">Phone</dt>
-                <dd
-                  className={`mt-0.5 tabular-nums ${displayedPhone
-                    ? 'font-semibold text-ink-secondary'
-                    : 'text-ink-muted'
-                    }`}
-                >
-                  {displayedPhone || 'Not added'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-ink-muted">Member since</dt>
-                <dd className="font-semibold text-ink-secondary tabular-nums mt-0.5">
-                  {formatDateShort(profile.memberSince)}
-                </dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="text-ink-muted">Credits</dt>
-                <dd className="font-semibold text-ink-secondary tabular-nums mt-0.5">
-                  {profile.freeDrinksCredit} drinks · {profile.freeHoursCredit}h
-                </dd>
-              </div>
-            </dl>
-
-            {profile.tier.perksSummary.length > 0 && (
-              <div className="pt-3 border-t border-token-subtle">
-                <div className="text-xs font-semibold text-ink-muted mb-1.5">
-                  {profile.tier.tierName} tier benefits
-                </div>
-                <ul className="flex flex-col gap-1 text-xs text-ink-secondary">
-                  {profile.tier.perksSummary.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-accent-primary mt-1.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          <div className="pt-3 border-t border-token-subtle flex flex-wrap gap-2.5">
             <Button
               variant="secondary"
               size="sm"
-              className="w-full sm:w-auto"
+              aria-label="Edit profile information"
               leftIcon={<IconEdit size={14} />}
               onClick={openEditModal}
+              className="shrink-0"
             >
-              Edit information
+              Edit
             </Button>
+          </div>
+
+          <div className="flex flex-col gap-5">
+            {detailGroups.map((group, idx) => (
+              <section
+                key={group.title}
+                aria-label={group.title}
+                className={idx > 0 ? 'pt-4 border-t border-token-subtle' : ''}
+              >
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-3">
+                  {group.title}
+                </h3>
+                <dl className={groupGridClass}>
+                  {group.rows.map((row) => {
+                    const trimmed = row.value?.trim();
+                    return (
+                      <div
+                        key={row.label}
+                        className={row.fullSpan ? 'col-span-full min-w-0' : 'min-w-0'}
+                      >
+                        <dt className="text-xs text-ink-muted">{row.label}</dt>
+                        <dd
+                          className={[
+                            'text-sm leading-snug mt-0.5',
+                            trimmed ? 'font-semibold text-ink' : 'font-normal text-ink-muted',
+                            row.tabular ? 'tabular-nums' : '',
+                            row.breakWords ? 'break-words' : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                        >
+                          {trimmed || '—'}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </section>
+            ))}
           </div>
         </Card>
 

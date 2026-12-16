@@ -63,9 +63,17 @@ export interface MemberProfileResponse {
   memberId: string;
   email: string;
   fullName: string;
+  phone?: string;
+  describesAs?: string;
+  occupation?: string;
+  university?: string;
+  company?: string;
+  referredBy?: string;
+  invoicingName?: string;
   branch: string;
   branchName: string;
   memberSince: string;
+  signedUpAt?: string;
   points: number;
   freeDrinksCredit: number;
   freeHoursCredit: number;

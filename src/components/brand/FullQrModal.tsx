@@ -3,7 +3,7 @@ import { useLab } from '../../context/labState';
 import { IconCheck, IconCopy } from '../icons/Icons';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
-import { KrooLogo, KrooPatternOverlay, KrooSymbol, QrCodeSvg } from './BrandAssets';
+import { QrCodeSvg } from './BrandAssets';
 
 export function FullQrModal({
   open,
@@ -47,12 +47,6 @@ export function FullQrModal({
       maxWidth={420}
     >
       <div className="flex flex-col items-center gap-4 text-center">
-        <div className="w-full rounded-token-lg bg-surface-dark text-on-dark px-4 py-3 relative overflow-hidden flex items-center justify-between gap-2">
-          <KrooPatternOverlay variant="tile" opacity={0.14} />
-          <KrooLogo variant="white" height={18} className="relative" />
-          <KrooSymbol variant="white" size={18} className="relative" />
-        </div>
-
         <div className="p-3.5 sm:p-4 rounded-token-xl bg-surface border border-token-default shadow-token-sm max-w-full">
           <QrCodeSvg value={qrCodeURL} size={196} />
         </div>
