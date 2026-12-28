@@ -35,6 +35,12 @@ export function getFirstName(fullName: string): string {
   return trimmed.split(/\s+/)[0];
 }
 
+export function getFirstInitial(fullName: string): string {
+  const trimmed = fullName.trim();
+  if (!trimmed) return 'K';
+  return (Array.from(trimmed)[0] ?? 'K').toUpperCase();
+}
+
 export function getInitials(fullName: string): string {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'KR';

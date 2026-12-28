@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAuth } from '../../context/authState';
 import { useLab } from '../../context/labState';
-import { getInitials } from '../../lib/formatters';
 import { Link } from '../../lib/router';
 import { useNavigate } from '../../lib/routerState';
-import { KrooLogo } from '../brand/BrandAssets';
+import { KrooLogo, KrooProfileAvatar } from '../brand/BrandAssets';
 import { IconCalendar, IconClose, IconCoffee, IconGift, IconHome, IconMenu, IconSignOut, IconUser } from '../icons/Icons';
 
 type NavKey = 'home' | 'rewards' | 'cafe' | 'bookings' | 'account';
@@ -180,9 +179,9 @@ export function AppShell({
           <Link
             to="/account"
             aria-label="Open Account"
-            className="w-11 h-11 rounded-full bg-surface-dark text-on-dark text-xs font-bold inline-flex items-center justify-center"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:opacity-90 transition-opacity"
           >
-            {getInitials(me?.fullName ?? 'KROO Member')}
+            <KrooProfileAvatar name={me?.fullName ?? 'KROO Member'} size="md" />
           </Link>
         </header>
 
@@ -213,11 +212,9 @@ export function AppShell({
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/account"
-              className="inline-flex items-center gap-2 min-h-[44px] py-1 pl-1.5 pr-3 rounded-full bg-surface border border-token-subtle hover:bg-surface-subtle transition-colors"
+              className="inline-flex items-center gap-2.5 min-h-[44px] py-1 pl-1.5 pr-3.5 rounded-full bg-surface border border-token-subtle hover:bg-surface-subtle transition-colors"
             >
-              <span className="w-[30px] h-[30px] rounded-full bg-surface-dark text-on-dark text-[11px] font-bold inline-flex items-center justify-center">
-                {getInitials(me?.fullName ?? 'KROO')}
-              </span>
+              <KrooProfileAvatar name={me?.fullName ?? 'KROO'} size="sm" />
               <span className="text-[13px] font-semibold text-ink">
                 {me?.fullName ?? 'Account'}
               </span>

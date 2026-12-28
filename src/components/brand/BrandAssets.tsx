@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { getFirstInitial } from '../../lib/formatters';
 
 interface LogoProps {
   variant?: 'primary' | 'white' | 'black' | 'monochrome';
@@ -97,6 +98,57 @@ export function KrooSymbol({ variant = 'full-color', size = 28, className }: Sym
         pointerEvents: 'none',
       }}
     />
+  );
+}
+
+interface ProfileAvatarProps {
+  name: string;
+  size?: 'sm' | 'md';
+  className?: string;
+}
+
+const AVATAR_SIZES: Record<
+  NonNullable<ProfileAvatarProps['size']>,
+  { container: string; front: string; back: string }
+> = {
+  sm: {
+    container: 'w-[42px] h-[30px]',
+    front: 'w-[30px] h-[30px] text-[13px]',
+    back: 'w-[22px] h-[22px]',
+  },
+  md: {
+    container: 'w-[50px] h-[36px]',
+    front: 'w-[36px] h-[36px] text-[15px]',
+    back: 'w-[26px] h-[26px]',
+  },
+};
+
+/**
+ * KROO member profile avatar: two overlapping circular shapes in KROO
+ * terracotta and burnt-umber tones with the member's initial centered in white.
+ */
+export function KrooProfileAvatar({
+  name,
+  size = 'sm',
+  className = '',
+}: ProfileAvatarProps) {
+  const dims = AVATAR_SIZES[size];
+  const initial = getFirstInitial(name);
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative inline-flex items-center shrink-0 select-none ${dims.container} ${className}`}
+    >
+      <span
+        className={`absolute right-0 bottom-0 rounded-full bg-kroo-terracotta ${dims.back}`}
+      />
+      <span
+        className={`relative z-10 rounded-full bg-kroo-burnt-umber text-on-accent font-bold leading-none inline-flex items-center justify-center ${dims.front}`}
+      >
+        {initial}
+      </span>
+    </span>
   );
 }
 
