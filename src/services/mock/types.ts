@@ -10,6 +10,7 @@ import type {
   PointsSummaryResponse,
   RedeemPointsRequest,
   RedeemPointsResponse,
+  RegistrationFormDraft,
   UnifiedActivityItem,
 } from '../../types/api';
 import type { CafeCategory, CafeMenuQuery, CafeProduct } from '../../types/cafe';
@@ -23,6 +24,11 @@ export interface AuthSession {
 
 export interface AuthService {
   sendOtp(email: string): Promise<{ email: string; expiresInSeconds: number }>;
+  registerMember(draft: RegistrationFormDraft): Promise<{
+    email: string;
+    expiresInMinutes: number;
+    retryAfterSeconds: number;
+  }>;
   verifyOtp(email: string, code: string): Promise<AuthSession>;
   getSession(): AuthSession | null;
   signOut(): Promise<void>;

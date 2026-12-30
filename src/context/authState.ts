@@ -1,11 +1,15 @@
 import { createContext, useContext } from 'react';
-import type { MeResponse } from '../types/api';
+import type { MeResponse, RegistrationFormDraft } from '../types/api';
 import type { SamplePersonaId } from '../types/lab';
+
+export type PendingAuthMode = 'signin' | 'register';
 
 export interface AuthContextValue {
   me: MeResponse | null;
   sessionEmail: string | null;
   pendingOtpEmail: string;
+  pendingAuthMode: PendingAuthMode;
+  pendingRegistration: RegistrationFormDraft | null;
   isAuthenticated: boolean;
   authLoading: boolean;
   authError: string | null;
@@ -13,6 +17,9 @@ export interface AuthContextValue {
   bumpDataVersion: () => void;
   setPendingOtpEmail: (email: string) => void;
   requestOtp: (email: string) => Promise<boolean>;
+  requestRegistration: (draft: RegistrationFormDraft) => Promise<boolean>;
+  resendRegistration: () => Promise<boolean>;
+  clearPendingRegistration: () => void;
   verifyOtpCode: (email: string, code: string) => Promise<boolean>;
   signOut: () => Promise<void>;
   switchSampleMember: (personaId: SamplePersonaId) => Promise<void>;

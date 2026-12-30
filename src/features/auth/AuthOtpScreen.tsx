@@ -13,7 +13,10 @@ import { useNavigate } from '../../lib/routerState';
 export function AuthOtpScreen() {
   const {
     pendingOtpEmail,
+    pendingAuthMode,
     requestOtp,
+    resendRegistration,
+    clearPendingRegistration,
     verifyOtpCode,
     authLoading,
     authError,
@@ -24,6 +27,21 @@ export function AuthOtpScreen() {
 
   const [code, setCode] = useState('482910');
   const [secondsLeft, setSecondsLeft] = useState(45);
+
+  const isRegisterMode = pendingAuthMode === 'register';
+  const hintCopy = isRegisterMode
+    ? 'We sent a code to your email. No code? Check spam.'
+    : 'If this email has a KROO membership, a code is on its way. No code? Check spam, or register.';
+
+  const handleBack = () => {
+    clearAuthError();
+    if (isRegisterMode) {
+      clearPendingRegistration();
+      navigate('/auth/register');
+    } else {
+      navigate('/auth');
+    }
+  };
 
   useEffect(() => {
     if (secondsLeft <= 0) return;
@@ -44,10 +62,17 @@ export function AuthOtpScreen() {
 
   const handleResend = async () => {
     clearAuthError();
-    const ok = await requestOtp(pendingOtpEmail);
+    const ok = isRegisterMode
+      ? await resendRegistration()
+      : await requestOtp(pendingOtpEmail);
     if (ok) {
       setSecondsLeft(45);
-      showToast(`Sent a new 6-digit code to ${pendingOtpEmail}`, 'info');
+      showToast(
+        isRegisterMode
+          ? `Sent a new 6-digit registration code to ${pendingOtpEmail}`
+          : `Sent a new 6-digit code to ${pendingOtpEmail}`,
+        'info',
+      );
     }
   };
 
@@ -60,10 +85,7 @@ export function AuthOtpScreen() {
             variant="ghost"
             size="sm"
             leftIcon={<IconArrowLeft size={16} />}
-            onClick={() => {
-              clearAuthError();
-              navigate('/auth');
-            }}
+            onClick={handleBack}
           >
             Back
           </Button>
@@ -81,6 +103,10 @@ export function AuthOtpScreen() {
               Enter the 6-digit code sent to <strong className="text-ink">{pendingOtpEmail}</strong>
             </p>
           </div>
+
+          <AlertBanner tone="info" className="mt-5">
+            {hintCopy}
+          </AlertBanner>
 
           <form
             onSubmit={(e) => void handleSubmit(e)}
@@ -123,10 +149,7 @@ export function AuthOtpScreen() {
 
             <button
               type="button"
-              onClick={() => {
-                clearAuthError();
-                navigate('/auth');
-              }}
+              onClick={handleBack}
               className="text-accent font-semibold text-xs min-h-[44px] sm:min-h-[36px] px-3 hover:underline"
             >
               Change email

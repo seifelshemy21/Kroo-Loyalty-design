@@ -26,6 +26,7 @@ const SCREEN_PATHS: Record<ScreenId, string> = {
   account: '/account',
   activity: '/activity',
   'auth-email': '/auth',
+  'auth-register': '/auth/register',
   'auth-otp': '/auth/otp',
   'design-review': '/review',
   'design-system': '/design-system',
@@ -48,6 +49,8 @@ function resolveScreenFromPath(pathname: string): ScreenId {
       return 'activity';
     case '/auth':
       return 'auth-email';
+    case '/auth/register':
+      return 'auth-register';
     case '/auth/otp':
       return 'auth-otp';
     case '/review':

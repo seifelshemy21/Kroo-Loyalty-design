@@ -254,7 +254,44 @@ export interface OpenBalanceResponse {
   lastSyncedAt: string;
 }
 
-export type KrooErrorStatus = 401 | 403 | 404 | 422 | 503;
+export type KrooErrorStatus = 401 | 403 | 404 | 422 | 429 | 503;
+
+export type MemberGender = 'Male' | 'Female' | 'Other';
+
+/**
+ * Documented member category labels from Guide PDF p. 3.
+ * UNRESOLVED CONTRACT: Guide PDF p. 3 states "a list from Student, Employee,
+ * Freelancer, Entrepreneur, Consultant" without establishing the JSON wire
+ * representation (single value vs. array vs. delimited string).
+ */
+export type MemberCategory =
+  | 'Student'
+  | 'Employee'
+  | 'Freelancer'
+  | 'Entrepreneur'
+  | 'Consultant';
+
+/**
+ * Design Lab in-memory registration form draft.
+ * Note: `selectedCategories` is for visual preview only; exact API JSON
+ * serialization of `category` remains unresolved until confirmed by API owner.
+ */
+export interface RegistrationFormDraft {
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  hasDifferentWhatsapp: boolean;
+  whatsappNumber: string;
+  gender: MemberGender | null;
+  dob: string;
+  selectedCategories: MemberCategory[];
+  district: string;
+  occupation: string;
+  company: string;
+  eduInstitute: string;
+  awarenessChannel: string;
+}
 
 export interface UnifiedActivityItem {
   id: string;

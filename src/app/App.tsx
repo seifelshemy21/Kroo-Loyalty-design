@@ -6,6 +6,7 @@ import { useLab } from '../context/labState';
 import { AccountScreen } from '../features/account/AccountScreen';
 import { AuthEmailScreen } from '../features/auth/AuthEmailScreen';
 import { AuthOtpScreen } from '../features/auth/AuthOtpScreen';
+import { AuthRegisterScreen } from '../features/auth/AuthRegisterScreen';
 import { BookingsScreen } from '../features/bookings/BookingsScreen';
 import { CafeMenuScreen } from '../features/cafe/CafeMenuScreen';
 import { CafeProductDetailScreen } from '../features/cafe/CafeProductDetailScreen';
@@ -43,6 +44,8 @@ function ScreenRouter() {
       return <DesignSystemScreen />;
     case '/auth':
       return <AuthEmailScreen />;
+    case '/auth/register':
+      return <AuthRegisterScreen />;
     case '/auth/otp':
       return <AuthOtpScreen />;
     case '/activity':

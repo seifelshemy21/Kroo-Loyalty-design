@@ -18,6 +18,7 @@ const SCREEN_OPTIONS: Array<{ id: ScreenId; label: string }> = [
   { id: 'design-review', label: 'Review Hub' },
   { id: 'design-system', label: 'Design System' },
   { id: 'auth-email', label: 'Auth · Email Sign-In' },
+  { id: 'auth-register', label: 'Auth · New Member Registration' },
   { id: 'auth-otp', label: 'Auth · 6-Digit OTP' },
   { id: 'home', label: '01 · Home (/)' },
   { id: 'activity', label: '01a · Full Activity (/activity)' },

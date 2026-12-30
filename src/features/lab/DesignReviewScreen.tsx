@@ -93,6 +93,14 @@ const SCREEN_INVENTORY: InventoryEntry[] = [
       'Minimal sign-in card with official KROO logo, email input, Continue CTA, and security note.',
   },
   {
+    to: '/auth/register',
+    group: 'Authentication & Flows',
+    title: 'New Member Registration',
+    endpoints: 'POST /auth/register · /auth/verify-code',
+    description:
+      'Calm two-tier registration form with required essentials, conditional WhatsApp toggle, collapsed optional profile details, and state previews.',
+  },
+  {
     to: '/auth/otp',
     group: 'Authentication & Flows',
     title: '6-Digit OTP Verification',
@@ -246,6 +254,13 @@ export function DesignReviewScreen() {
               onClick={() => navigateScreen('auth-email')}
             >
               Test Email + OTP Flow
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => navigateScreen('auth-register')}
+            >
+              Preview Registration
             </Button>
           </div>
         </Card>

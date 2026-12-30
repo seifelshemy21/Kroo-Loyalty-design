@@ -2,9 +2,9 @@ import {
   findPersonaByEmail,
   getDatasetByPersona,
 } from '../../mocks/mockStore';
-import { KrooApiError } from '../../types/api';
+import { KrooApiError, type RegistrationFormDraft } from '../../types/api';
 import type { SamplePersonaId } from '../../types/lab';
-import { simulateNetworkDelay } from './mockControl';
+import { getLabStateOverride, simulateNetworkDelay } from './mockControl';
 import type { AuthService, AuthSession } from './types';
 
 let currentSession: AuthSession | null = {
@@ -26,6 +26,55 @@ export const authService: AuthService = {
     return {
       email: trimmed,
       expiresInSeconds: 300,
+    };
+  },
+
+  async registerMember(draft: RegistrationFormDraft) {
+    const trimmedEmail = draft.email.trim().toLowerCase();
+    await simulateNetworkDelay(360);
+
+    const stateOverride = getLabStateOverride();
+    if (stateOverride === 'error_422') {
+      throw new KrooApiError(
+        422,
+        'Check the highlighted details and try again.',
+      );
+    }
+    if (
+      stateOverride === 'error_offline' ||
+      stateOverride === 'error_offline_nocache'
+    ) {
+      throw new KrooApiError(
+        503,
+        'Unable to reach KROO right now. Check your connection and try again.',
+      );
+    }
+
+    if (
+      !trimmedEmail ||
+      !trimmedEmail.includes('@') ||
+      !trimmedEmail.includes('.') ||
+      !draft.firstName.trim() ||
+      !draft.lastName.trim() ||
+      !draft.phoneNumber.trim()
+    ) {
+      throw new KrooApiError(
+        422,
+        'Complete all required fields with valid details.',
+      );
+    }
+
+    if (trimmedEmail === 'ratelimit@kroo.test') {
+      throw new KrooApiError(
+        429,
+        'Too many registration requests right now. Wait a moment before trying again.',
+      );
+    }
+
+    return {
+      email: trimmedEmail,
+      expiresInMinutes: 10,
+      retryAfterSeconds: 60,
     };
   },
 

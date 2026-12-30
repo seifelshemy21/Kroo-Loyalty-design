@@ -9,6 +9,7 @@ export type ScreenId =
   | 'account'
   | 'activity'
   | 'auth-email'
+  | 'auth-register'
   | 'auth-otp'
   | 'design-review'
   | 'design-system';

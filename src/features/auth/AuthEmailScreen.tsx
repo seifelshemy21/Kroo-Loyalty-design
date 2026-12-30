@@ -62,10 +62,25 @@ export function AuthEmailScreen() {
           </Button>
         </form>
 
-        <p className="mt-5 pt-4 border-t border-token-subtle flex items-center justify-center gap-1.5 text-xs text-ink-muted">
-          <IconShield size={13} />
-          <span>Your account is protected.</span>
-        </p>
+        <div className="mt-5 pt-4 border-t border-token-subtle flex flex-col items-center gap-2">
+          <p className="text-xs text-ink-secondary">
+            New to KROO?{' '}
+            <button
+              type="button"
+              onClick={() => {
+                clearAuthError();
+                navigate('/auth/register');
+              }}
+              className="text-accent font-semibold min-h-[44px] sm:min-h-[36px] px-1 hover:underline"
+            >
+              Create an account
+            </button>
+          </p>
+          <p className="flex items-center justify-center gap-1.5 text-xs text-ink-muted">
+            <IconShield size={13} />
+            <span>Your account is protected.</span>
+          </p>
+        </div>
       </Card>
     </main>
   );
